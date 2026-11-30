@@ -2,7 +2,7 @@
 title: "Pele 使用筆記：在 Obsidian 顯示 Mermaid 圖表"
 slug: obsidian-pele
 date: 2026-10-26T22:03:30+08:00
-lastmod: 2026-11-01T00:00:00+08:00
+lastmod: 2026-11-30T20:26:39+08:00
 draft: false
 categories:
 - "筆記"
@@ -41,7 +41,7 @@ description: "認識 Obsidian 的 Pele 圖表引擎，確認適用版本、使�
 2. 版本已包含 Pele 時，直接使用 Mermaid 程式碼區塊即可，不必在社群外掛清單尋找或安裝名為 Pele 的外掛。
 3. 尚未包含 Pele 的版本，仍可使用原有的 Mermaid 功能。若沒有使用搶先體驗版的需求，可等待所用更新管道提供相應版本。
 
-`npm install pele` 是把函式庫加進網站或應用程式專案的做法；它不會升級 Obsidian，也不會替某個 vault 啟用圖表引擎。
+網站或應用程式開發者可用 `npm install pele` 加入函式庫。在 Obsidian 裡繪圖時，則使用應用程式版本內建的引擎。
 
 ## 在筆記裡放入圖表
 

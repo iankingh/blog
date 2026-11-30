@@ -6,7 +6,7 @@
 - 使用者要求安裝到目前專案；本輪將 Pele 接入 Hugo，讓文章中的 Mermaid fence 顯示圖表，保留可展開來源及載入／語法錯誤時的文字退路。
 - 沿用 RPG 主題與深淺色設定；使用固定版本、同源靜態腳本，不調整 CSP 或 Goldmark unsafe，不修改主題子模組。
 - 本輪新需求取代上一輪「不新增 Mermaid 渲染器」的範圍限制；Markdown 與 Mermaid 分篇、新網址及無轉址的既有結果維持。
-- 不操作使用者的 Obsidian 應用程式或私人 vault，不安裝第三方 Obsidian 外掛，不提交、推送或部署。
+- 不操作Obsidian 應用程式，不安裝第三方 Obsidian 外掛，不提交、推送或部署。
 
 ## 驗收
 

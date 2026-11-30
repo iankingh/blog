@@ -2,6 +2,7 @@
 
 本站是繁體中文 Hugo 技術筆記部落格；專案結構、啟動與內容慣例見 `readme.md`。
 Hugo Extended 版本以 `.github/workflows/deploy.yml` 為準。
+網站文章、README 與儲存庫文件只描述可公開的內容與成果。個人筆記的儲存位置、目錄對照與整理流程留在站外。
 本站的 RPG 版面與資源放在 `layouts/`、`static/`，可直接使用 Hugo Extended 建置。
 
 ## 開工與交班

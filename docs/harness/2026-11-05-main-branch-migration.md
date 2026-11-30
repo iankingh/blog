@@ -18,5 +18,5 @@
 
 - 起始主分支為 `84ac925d331382288f5bfe0473d898f5dc884c87`，工作目錄乾淨。
 - `codex/harness-engineering` 的提交 `6c918ed6` 已包含於主分支，GitHub 上也已無該分支。
-- GitHub 更名後，PR #5 的目標已更新為 `main`。合併提交 `db66531c` 包含 `codex/vault-blog-writing` 的提交 `e8a291ed`。
+- GitHub 更名後，PR #5 的目標已更新為 `main`。合併提交 `db66531c` 包含提交 `e8a291ed`。
 - 以 GitHub 分支列表和網站驗證報告確認結果。推送遷移提交後，核對同一來源 SHA 的 Actions、Pages 發布及部署版本紀錄。
