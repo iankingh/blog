@@ -5,7 +5,6 @@
 .topbar .brand-emblem { width: 36px; height: 36px; }
 .topbar .brand-emblem .icon { width: 25px; height: 25px; }
 .topbar-actions { justify-content: flex-end; gap: 12px; padding: 0; border: 0; background: none; }
-.world-status { margin-right: auto; }
 .quest-card h3 { min-height: 3.2em; }
 .quest-card > p { min-height: 3.6em; }
 .quest-bottom { min-height: 50px; }

@@ -122,13 +122,7 @@ button:disabled {
   gap:28px;
 }
 
-.world-status {
-  font-size:12px;
-  color:var(--muted);
-  letter-spacing:1px;
-}
-
-.world-status i,.scene-caption i,.quest-toolbar i {
+.quest-toolbar i {
   display:inline-block;
   width:5px;
   height:5px;
@@ -471,19 +465,6 @@ h1>span {
   margin-left:17px;
 }
 
-.location {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  font-size:12px;
-  color:var(--muted);
-}
-
-.location .icon {
-  width:14px;
-  height:14px;
-}
-
 .hero {
   position:relative;
   min-height:322px;
@@ -497,12 +478,6 @@ h1>span {
   padding:32px 0 28px 32px;
   position:relative;
   z-index:1;
-}
-
-.hero-label {
-  font:12px var(--mono);
-  letter-spacing:1.8px;
-  color:var(--gold);
 }
 
 .hero :is(h1, h2) {
@@ -582,73 +557,6 @@ h1>span {
   mask-image:linear-gradient(90deg,transparent,#000 18%);
 }
 
-.scene-caption {
-  position:relative;
-  margin:0 0 22px auto;
-  padding-right:22px;
-  text-align:right;
-  font:12px var(--mono);
-  letter-spacing:1px;
-  color:#b9bd9e;
-}
-
-.scene-caption i {
-  background:#e5b16b;
-  box-shadow:0 0 8px #e5b16b88;
-}
-
-.scene-caption span {
-  display:block;
-  font-size:12px;
-  letter-spacing:.7px;
-  color:#949e88;
-  margin-top:6px;
-}
-
-.world-stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  margin:21px 0 31px;
-  border:1px solid var(--line);
-  border-radius:4px;
-  background:var(--panel);
-}
-
-.world-stats>div {
-  display:flex;
-  align-items:center;
-  gap:17px;
-  margin:18px 0;
-  padding:0 25px;
-}
-
-.world-stats>div+div {
-  border-left:1px solid var(--line);
-}
-
-.world-stats .icon {
-  color:var(--gold-dim);
-  width:25px;
-  height:25px;
-}
-
-.world-stats>div>span {
-  font-size:12px;
-  color:var(--muted);
-}
-
-.world-stats b {
-  display:block;
-  font:24px/1.5 var(--serif);
-  color:var(--text);
-}
-
-.world-stats b small {
-  font:12px -apple-system,BlinkMacSystemFont,sans-serif;
-  color:var(--muted);
-  margin-left:5px;
-}
-
 .section-heading {
   display:flex;
   align-items:center;
@@ -690,81 +598,6 @@ h1>span {
 .section-heading>a .icon {
   width:14px;
   height:14px;
-}
-
-.skill-grid {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:11px;
-  margin-bottom:33px;
-}
-
-.skill-card {
-  display:flex;
-  align-items:center;
-  gap:11px;
-  padding:14px 13px;
-  border:1px solid var(--line);
-  border-radius:4px;
-  background:var(--panel);
-}
-
-.skill-icon {
-  width:31px;
-  height:34px;
-  display:grid;
-  place-items:center;
-  background:#34362777;
-  color:#c1ad78;
-  border-radius:3px;
-}
-
-.skill-icon .icon {
-  width:18px;
-  height:18px;
-}
-
-.skill-card:nth-child(2) .skill-icon {
-  color:#9aba9f;
-  background:#2c3c3277;
-}
-
-.skill-card:nth-child(3) .skill-icon {
-  color:#a5abbf;
-  background:#31374377;
-}
-
-.skill-card:nth-child(4) .skill-icon {
-  color:#c09880;
-  background:#41332b77;
-}
-
-.skill-card>span:nth-child(2) {
-  min-width:0;
-}
-
-.skill-card b {
-  display:block;
-  font:12px/1.6 var(--mono);
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-
-.skill-card small {
-  font-size:12px;
-  color:var(--muted);
-}
-
-.skill-arrow {
-  font-size:12px;
-  margin-left:auto;
-  color:var(--muted);
-}
-
-.skill-card:hover {
-  border-color:#746a4a;
-  background:var(--surface-hover);
 }
 
 .quest-toolbar {
@@ -1076,6 +909,20 @@ dialog::backdrop {
   background:var(--surface-hover);
 }
 
+.search-result.is-active {
+  background:var(--accent-surface);
+  outline:1px solid var(--gold-dim);
+  outline-offset:-1px;
+}
+
+.search-result mark {
+  background:var(--accent-surface);
+  color:var(--gold);
+  padding:0 3px;
+  border-radius:2px;
+  font-weight:600;
+}
+
 .search-result strong {
   display:block;
   font-size:15px;
@@ -1154,20 +1001,6 @@ a:hover.profile-link,.section-heading>a:hover {
   .hero-copy>p {
     font-size:12px;
   }
-  .skill-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-  .world-stats>div {
-    padding:0 15px;
-    gap:10px;
-  }
-  .world-stats .icon {
-    width:19px;
-    height:19px;
-  }
-  .location {
-    display:none;
-  }
   .quest-card {
     padding:17px;
   }
@@ -1178,9 +1011,6 @@ a:hover.profile-link,.section-heading>a:hover {
   .profile-link {
     margin-left:-15px;
     margin-right:-15px;
-  }
-  .scene-caption {
-    font-size:12px;
   }
   .rpg-footer {
     flex-wrap:wrap;
@@ -1209,9 +1039,6 @@ a:hover.profile-link,.section-heading>a:hover {
   .brand-emblem .icon {
     width:25px;
     height:25px;
-  }
-  .world-status {
-    display:none;
   }
   .shell {
     display:block;
@@ -1265,32 +1092,6 @@ a:hover.profile-link,.section-heading>a:hover {
   }
   .hero-art>img {
     width:100%;
-  }
-  .world-stats>div {
-    padding:0 18px;
-  }
-  .world-stats {
-    margin-bottom:28px;
-  }
-  .world-stats .icon {
-    width:24px;
-    height:24px;
-  }
-  .skill-grid {
-    grid-template-columns:repeat(4,minmax(0,1fr));
-  }
-  .skill-card {
-    padding:12px 10px;
-    gap:8px;
-  }
-  .skill-icon {
-    display:none;
-  }
-  .skill-card b {
-    font-size:12px;
-  }
-  .skill-card small {
-    font-size:12px;
   }
 }
 
@@ -1356,10 +1157,7 @@ a:hover.profile-link,.section-heading>a:hover {
   }
   .hero-copy {
     padding:25px 23px 135px;
-  }
-  .hero-label {
-    font-size:12px;
-    letter-spacing:1px;
+    z-index:1;
   }
   .hero :is(h1, h2) {
     font-size:32px;
@@ -1387,42 +1185,6 @@ a:hover.profile-link,.section-heading>a:hover {
     opacity:.63;
     mask-image:linear-gradient(180deg,transparent,#000 55%);
   }
-  .scene-caption {
-    position:absolute;
-    bottom:0;
-    right:0;
-    margin-bottom:17px;
-    font-size:12px;
-  }
-  .hero-copy {
-    z-index:1;
-  }
-  .scene-caption span {
-    font-size:12px;
-  }
-  .world-stats {
-    margin-top:15px;
-    margin-bottom:28px;
-  }
-  .world-stats>div {
-    padding:0 10px;
-    margin:14px 0;
-    gap:0;
-    justify-content:center;
-  }
-  .world-stats .icon {
-    display:none;
-  }
-  .world-stats>div>span {
-    font-size:12px;
-  }
-  .world-stats b {
-    font-size:23px;
-  }
-  .world-stats b small {
-    font-size:12px;
-    margin-left:2px;
-  }
   .section-heading h2 {
     font-size:19px;
     gap:7px;
@@ -1435,22 +1197,6 @@ a:hover.profile-link,.section-heading>a:hover {
   .section-heading>a {
     font-size:12px;
     gap:5px;
-  }
-  .skill-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-    margin-bottom:29px;
-  }
-  .skill-card {
-    padding:12px;
-  }
-  .skill-icon {
-    display:grid;
-    width:29px;
-    height:31px;
-  }
-  .skill-card b {
-    font-size:12px;
   }
   .quest-grid {
     grid-template-columns:1fr;
@@ -1542,19 +1288,14 @@ a:hover.profile-link,.section-heading>a:hover {
 .hero-copy > p { font-size: 16px; line-height: 1.9; }
 .hero { min-height: 365px; }
 .hero-copy { padding-top: 32px; padding-bottom: 32px; }
-.hero-label { font-size: 11px; letter-spacing: 1.2px; }
 .hero-footnote { letter-spacing: 0; }
 .button-primary { min-height: 44px; font-size: 14px; background: #d6b577; color: #25291c; }
 .quest-card { padding: 23px; }
 .quest-card h3 { font-size: 20px; }
 .quest-card > p { font-size: 16px; line-height: 1.8; }
 .quest-tags a, .reading-time, .quest-meta, .quest-category { font-size: 13px; }
-.skill-card b { font-size: 15px; }
-.skill-card small { font-size: 12px; }
 .section-heading h2 { font-size: 23px; line-height: 1.5; }
 .section-heading > a { font-size: 13px; }
-.world-stats > div > span, .world-stats b small { font-size: 13px; }
-.world-stats b { font-size: 28px; }
 .search-result strong { font-size: 17px; }
 .search-result span { font-size: 14px; }
 .search-result small, .search-status, .search-hint { font-size: 12px; }
@@ -1614,18 +1355,6 @@ a:hover.profile-link,.section-heading>a:hover {
 .sheet-creed { margin: 0; padding: 20px 24px; border-top: 1px solid var(--line); font: 18px/1.9 var(--serif); text-align: center; color: var(--text); }
 .sheet-creed cite { display: block; font: 13px/1.8 -apple-system, BlinkMacSystemFont, sans-serif; color: var(--gold-dim); margin-top: 8px; }
 .section-description { font-size: 14px; color: var(--muted); margin: -3px 0 16px; }
-.skill-record-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.skill-record { padding: 17px 20px; }
-.skill-record > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.skill-record > div > span { display: flex; align-items: center; gap: 10px; font: 15px/1.6 var(--mono); }
-.skill-record .icon { color: var(--gold); width: 17px; height: 17px; }
-.skill-record b { font-size: 13px; color: var(--muted); font-weight: 400; white-space: nowrap; }
-.skill-record b > span { margin-left: 9px; color: var(--gold); }
-.skill-record progress { appearance: none; display: block; width: 100%; height: 5px; margin-top: 12px; border: 0; border-radius: 1px; background: var(--track); overflow: hidden; }
-.skill-record progress::-webkit-progress-bar { background: var(--track); }
-.skill-record progress::-webkit-progress-value { background: var(--green); }
-.skill-record progress::-moz-progress-bar { background: var(--green); }
-.skill-record:hover { border-color: var(--gold-dim); background: var(--surface-hover); }
 .milestone-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .milestone { display: flex; align-items: center; gap: 12px; padding: 20px 16px; }
 .milestone-emblem { width: 34px; height: 38px; flex-shrink: 0; display: grid; place-items: center; color: var(--gold); background: var(--accent-surface); border: 1px solid var(--line); border-radius: 3px; }
@@ -1642,8 +1371,6 @@ a:hover.profile-link,.section-heading>a:hover {
 .recent-list a:hover { color: var(--gold); }
 
 @media (max-width: 1100px) {
-  .world-status { display: none; }
-  .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sheet-identity { flex-wrap: wrap; gap: 20px; }
   .sheet-avatar img { width: 100px; height: 100px; }
   .sheet-level { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 9px 16px; }
@@ -1668,11 +1395,6 @@ a:hover.profile-link,.section-heading>a:hover {
   .hero-copy > p { font-size: 16px; }
   .hero-art > img { height: 44%; opacity: .9; }
   .hero-footnote { font-size: 12px; }
-  .world-stats > div { padding: 0 8px; }
-  .world-stats > div > span { font-size: 12px; }
-  .world-stats b small { display: block; font-size: 12px; }
-  .world-stats b { font-size: 27px; }
-  .skill-card b { font-size: 14px; }
   .quest-card > p { font-size: 16px; }
   .section-heading h2 { font-size: 21px; }
   .section-heading h2 small { font-size: 10px; letter-spacing: .6px; }
@@ -1700,7 +1422,6 @@ a:hover.profile-link,.section-heading>a:hover {
   .bio-panel, .equipment-panel { padding: 21px; }
   .panel-title { font-size: 21px; }
   .panel-title > span { font-size: 9px; }
-  .skill-record-grid { grid-template-columns: 1fr; }
   .recent-list { padding: 0 18px; }
   .recent-list a { flex-wrap: wrap; gap: 5px 12px; }
   .recent-list time { width: 100%; }

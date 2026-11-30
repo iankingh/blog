@@ -8,6 +8,14 @@ const path = require('node:path');
 const repoRoot = path.resolve(__dirname, '../..');
 const source = fs.readFileSync(path.join(repoRoot, 'static/js/rpg-home.js'), 'utf8');
 
+class TextNode {
+  constructor(text) {
+    this.nodeType = 3;
+    this.textContent = String(text);
+  }
+  contains() { return false; }
+}
+
 class Element {
   constructor(tag = 'div') {
     this.tagName = tag.toUpperCase();
@@ -18,9 +26,17 @@ class Element {
     this.isConnected = true;
     this.dataset = {};
     this.value = '';
-    this.textContent = '';
+    this._textContent = '';
+    this.clicked = 0;
     const values = new Set();
     this.classList = { remove: name => values.delete(name), toggle: (name, enabled) => enabled ? values.add(name) : values.delete(name), contains: name => values.has(name) };
+  }
+  get textContent() {
+    return this.children.length ? this.children.map(child => child.textContent).join('') : this._textContent;
+  }
+  set textContent(value) {
+    this.children = [];
+    this._textContent = String(value);
   }
   addEventListener(type, callback) { (this.listeners[type] ||= []).push(callback); }
   dispatch(type, props = {}) {
@@ -28,8 +44,14 @@ class Element {
     for (const callback of this.listeners[type] || []) callback(event);
     return event;
   }
+  click() {
+    this.clicked += 1;
+    return this.dispatch('click');
+  }
   setAttribute(name, value) { this.attributes[name] = String(value); }
   getAttribute(name) { return this.attributes[name]; }
+  removeAttribute(name) { delete this.attributes[name]; }
+  scrollIntoView() {}
   append(...children) { children.forEach(child => { child.parent = this; this.children.push(child); }); }
   replaceChildren(...children) { this.children = []; this.append(...children); }
   contains(other) { return other === this || this.children.some(child => child.contains(other)); }
@@ -38,7 +60,7 @@ class Element {
   set innerHTML(_) { throw new Error('HTML injection is not allowed'); }
 }
 
-function harness() {
+function harness(extraContext = {}) {
   const document = new Element();
   const dialog = new Element('dialog');
   dialog.open = false;
@@ -71,6 +93,7 @@ function harness() {
     element.focus = () => { document.activeElement = element; };
     return element;
   };
+  document.createTextNode = text => new TextNode(text);
   for (const element of Object.values(bySelector).concat(opener, sideLink)) element.focus = () => { document.activeElement = element; };
   document.activeElement = opener;
   const requests = [];
@@ -78,16 +101,17 @@ function harness() {
     assert.equal(url, '/blog/search-index.json');
     return new Promise((resolve, reject) => requests.push({ resolve, reject }));
   };
-  vm.runInNewContext(source, { document, fetch, Promise, Error });
+  vm.runInNewContext(source, { document, fetch, Promise, Error, RegExp, Set, ...extraContext });
   return { document, dialog, input, results, status, retry, close, opener, menu, sidebar, sideLink, requests };
 }
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const fixture = [
-  { title: '<img src=x onerror=alert(1)> Hikari', url: '/blog/hikari/', tags: ['Java'], summary: 'Short excerpt', content: 'connectionTimeout FULLTEXT_ONLY', date: '2024.07.02', lastmod: '2026.03.26' },
+  { title: '<img src=x onerror=alert(1)> Hikari', url: '/blog/hikari/', tags: ['Java'], summary: 'Short excerpt', content: 'Intro text before connectionTimeout FULLTEXT_ONLY and trailing details.', date: '2024.07.02', lastmod: '2026.03.26' },
   { title: 'Other', url: '/blog/other/', tags: [], summary: 'Other summary', content: 'Other body', date: '2026.10.04' }
 ];
 const respond = (h, data = fixture) => h.requests.at(-1).resolve({ ok: true, json: async () => data });
-const type = (h, value) => { h.input.value = value; h.input.dispatch('input'); };
+const type = (h, value, props = {}) => { h.input.value = value; h.input.dispatch('input', props); };
+const marksOf = el => el.children.filter(child => child.tagName === 'MARK').map(child => child.textContent);
 
 (async () => {
   const h = harness();
@@ -104,12 +128,19 @@ const type = (h, value) => { h.input.value = value; h.input.dispatch('input'); }
   await tick();
   assert.equal(h.results.children.length, 1);
   assert.equal(h.results.children[0].children[0].textContent, fixture[0].title);
-  assert.equal(h.results.children[0].children[1].textContent, 'Short excerpt');
+  assert(h.results.children[0].children[1].textContent.includes('connectionTimeout'), 'Body-only match must render matched snippet');
+  assert.deepEqual(marksOf(h.results.children[0].children[1]), ['connectionTimeout'], 'Matched snippet must wrap query word in <mark>');
   assert.equal(h.results.children[0].children[2].textContent, '更新 2026.03.26 · Java');
   assert.equal(h.results.getAttribute('aria-busy'), 'false');
   type(h, 'JAvA FULLTEXT_ONLY');
   await tick();
   assert.equal(h.results.children.length, 1, 'All words must match case-insensitively across title/tags/full text');
+  assert.deepEqual(marksOf(h.results.children[0].children[1]), ['FULLTEXT_ONLY']);
+  type(h, 'Hikari');
+  await tick();
+  assert.equal(h.results.children[0].children[0].textContent, fixture[0].title);
+  assert.deepEqual(marksOf(h.results.children[0].children[0]), ['Hikari'], 'Title match must highlight matched term safely without innerHTML');
+  assert.equal(h.results.children[0].children[1].textContent, 'Short excerpt', 'Title-only match must fall back to summary');
   type(h, 'Other');
   await tick();
   assert.equal(h.results.children[0].children[2].textContent, '更新 2026.10.04', 'An older index without lastmod must fall back to its publication date');
@@ -128,6 +159,97 @@ const type = (h, value) => { h.input.value = value; h.input.dispatch('input'); }
   await tick();
   assert.equal(h.results.children.length, 0);
   assert(h.status.textContent.includes('輸入關鍵字'));
+
+  // Weighted relevance ranking: title > tags > summary > body, tie-break by lastmod desc
+  const ranking = harness();
+  const rankFixture = [
+    { title: 'Body only older', url: '/blog/body-old/', tags: [], summary: 'Plain', content: 'Contains spring in body', date: '2024.01.01', lastmod: '2025.01.01' },
+    { title: 'Body only newer', url: '/blog/body-new/', tags: [], summary: 'Plain', content: 'Contains spring in body', date: '2024.01.01', lastmod: '2026.05.01' },
+    { title: 'Summary match', url: '/blog/summary/', tags: [], summary: 'Notes about spring config', content: 'Details', date: '2024.01.01', lastmod: '2025.02.01' },
+    { title: 'Tag match', url: '/blog/tag/', tags: ['Spring'], summary: 'Plain', content: 'Details', date: '2024.01.01', lastmod: '2024.06.01' },
+    { title: 'Spring Boot Guide', url: '/blog/title/', tags: [], summary: 'Plain', content: 'Details', date: '2024.01.01', lastmod: '2023.01.01' }
+  ];
+  ranking.opener.dispatch('click');
+  type(ranking, 'spring');
+  respond(ranking, rankFixture);
+  await tick();
+  assert.deepEqual(
+    ranking.results.children.map(item => item.href),
+    ['/blog/title/', '/blog/tag/', '/blog/summary/', '/blog/body-new/', '/blog/body-old/'],
+    'Results must rank title > tags > summary > body with lastmod desc tie-break'
+  );
+
+  // Result cap at 30 with count summary
+  const capped = harness();
+  const manyPosts = Array.from({ length: 42 }, (_, i) => ({
+    title: `Spring Note ${i + 1}`,
+    url: `/blog/note-${i + 1}/`,
+    tags: ['Java'],
+    summary: `Summary ${i + 1}`,
+    content: `Body ${i + 1}`,
+    date: '2026.01.01',
+    lastmod: `2026.01.${String(i + 1).padStart(2, '0')}`
+  }));
+  capped.opener.dispatch('click');
+  type(capped, 'Spring');
+  respond(capped, manyPosts);
+  await tick();
+  assert.equal(capped.results.children.length, 30, 'Rendered results must be capped at 30');
+  assert.equal(capped.status.textContent, '找到 42 筆，顯示前 30 筆');
+
+  // Keyboard navigation: Cmd/Ctrl + K, ArrowDown, ArrowUp, Enter, Escape
+  const keys = harness();
+  keys.document.dispatch('keydown', { key: 'k', metaKey: true, target: keys.opener });
+  assert(keys.dialog.open, 'Cmd+K must open search dialog');
+  type(keys, 'spring');
+  respond(keys, rankFixture);
+  await tick();
+  keys.document.dispatch('keydown', { key: 'ArrowDown', target: keys.input });
+  assert(keys.results.children[0].classList.contains('is-active'));
+  assert.equal(keys.results.children[0].getAttribute('aria-selected'), 'true');
+  assert.equal(keys.input.getAttribute('aria-activedescendant'), 'search-result-0');
+  keys.document.dispatch('keydown', { key: 'ArrowDown', target: keys.input });
+  assert(!keys.results.children[0].classList.contains('is-active'));
+  assert(keys.results.children[1].classList.contains('is-active'));
+  keys.document.dispatch('keydown', { key: 'ArrowUp', target: keys.input });
+  assert(keys.results.children[0].classList.contains('is-active'));
+  keys.document.dispatch('keydown', { key: 'Enter', target: keys.input });
+  assert.equal(keys.results.children[0].clicked, 1, 'Enter must activate the highlighted result');
+  keys.document.dispatch('keydown', { key: 'Escape', target: keys.input });
+  assert(!keys.dialog.open);
+  keys.document.dispatch('keydown', { key: 'K', ctrlKey: true, target: keys.opener });
+  assert(keys.dialog.open, 'Ctrl+K must open search dialog');
+
+  // Debounce coalesces rapid trusted user input while clearing immediately
+  let timerSeq = 0;
+  const scheduled = new Map();
+  const debounced = harness({
+    setTimeout: (fn, ms) => {
+      const id = ++timerSeq;
+      scheduled.set(id, { fn, ms });
+      return id;
+    },
+    clearTimeout: id => { scheduled.delete(id); }
+  });
+  debounced.opener.dispatch('click');
+  respond(debounced);
+  await tick();
+  type(debounced, 'O', { isTrusted: true });
+  type(debounced, 'Ot', { isTrusted: true });
+  type(debounced, 'Other', { isTrusted: true });
+  assert.equal(scheduled.size, 1, 'Rapid trusted inputs must coalesce into a single debounced timer');
+  assert.equal([...scheduled.values()][0].ms, 120);
+  assert.equal(debounced.results.children.length, 0, 'Debounced search must wait before rendering');
+  const [onlyTimer] = [...scheduled.values()];
+  scheduled.clear();
+  onlyTimer.fn();
+  await tick();
+  assert.equal(debounced.results.children.length, 1);
+  type(debounced, '   ', { isTrusted: true });
+  await tick();
+  assert.equal(scheduled.size, 0, 'Clearing input must not be delayed by debounce');
+  assert.equal(debounced.results.children.length, 0);
+  assert(debounced.status.textContent.includes('輸入關鍵字'));
 
   const race = harness();
   race.opener.dispatch('click');
@@ -219,5 +341,5 @@ const type = (h, value) => { h.input.value = value; h.input.dispatch('input'); }
   assert(!mobile.sidebar.classList.contains('is-open'), 'Tabbing outside dismisses the mobile menu');
   respond(mobile);
   await tick();
-  console.log('PASS: lazy load/cache, full text, rapid input and close/reopen races, HTTP/network/malformed retry, safe text rendering, and search/mobile focus.');
+  console.log('PASS: lazy load/cache, relevance ranking, snippet/highlight rendering, result cap, keyboard nav, debounce, full text, rapid input and close/reopen races, HTTP/network/malformed retry, safe text rendering, and search/mobile focus.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

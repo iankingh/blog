@@ -15,10 +15,6 @@ toc: true
 draft: true
 ---
 
-
-
-# 這是範本的使用（標題）
-
 <!-- 簡介 -->
 <!--more-->
 ## 前言（各章節）
@@ -45,7 +41,7 @@ draft: true
 
 ### 程式碼的部分
 
-****ex.****
+**ex.**
 
 ```javascript
 const s = "範本應用"
@@ -56,4 +52,3 @@ alert(s);
 
 ## 參考
 
-[範本 (notion.so)](https://www.notion.so/98b881454a694080a84fb7988c2b3d8a)

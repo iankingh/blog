@@ -1,6 +1,6 @@
 {{ define "main_inner_class" }}article-page{{ end }}
 {{ define "main" }}
-<nav class="breadcrumbs" aria-label="頁面位置"><a href="{{ .Site.BaseURL }}">冒險大廳</a><span>/</span><a href="{{ "archives/" | relURL }}">任務日誌</a><span>/</span><span>探索筆記</span></nav>
+<nav class="breadcrumbs" aria-label="頁面位置"><a href="{{ .Site.BaseURL }}">冒險大廳</a><span>/</span><a href="{{ "post/" | relURL }}">任務日誌</a><span>/</span><span>探索筆記</span></nav>
 <article class="article-panel panel{{ if .Params.wideTables }} article-wide-tables{{ end }}" itemscope itemtype="https://schema.org/Article">
   <header class="article-header">
     <p class="eyebrow">探索筆記</p>
@@ -14,7 +14,7 @@
   <footer class="article-footer">
     <p>✦ 本次探索已記錄，繼續前往下一個未知。</p>
     {{ if .Site.Params.creativeCommons.post }}<p class="article-license">本文採 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0{{ partial "rpg/external-mark.html" . }}</a> 授權。</p>{{ end }}
-    <a href="{{ "archives/" | relURL }}">← 返回任務日誌</a>
+    <a href="{{ "post/" | relURL }}">← 返回任務日誌</a>
   </footer>
 </article>
 <nav class="article-neighbors" aria-label="其他探索筆記">

@@ -1,7 +1,5 @@
 <!-- 留言區用 -->
 <div id="disqus_thread"></div>
-<script src="{{ partial "rpg/asset-url.html" "js/rpg-comments.js" }}" data-shortname="{{ .Site.Config.Services.Disqus.Shortname }}" defer></script>
-<noscript>Please enable JavaScript to view the
-    <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
-</noscript>
-<a href="https://disqus.com/" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+<script src="{{ partialCached "rpg/asset-url.html" "js/rpg-comments.js" "js/rpg-comments.js" }}" data-shortname="{{ .Site.Config.Services.Disqus.Shortname }}" defer></script>
+<noscript>請啟用 JavaScript，以讀取並發表由 <a href="https://disqus.com/?ref_noscript">Disqus</a> 提供的留言。</noscript>
+<a href="https://disqus.com/" class="dsq-brlink">留言由 <span class="logo-disqus">Disqus</span> 提供</a>

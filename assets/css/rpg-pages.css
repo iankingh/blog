@@ -136,7 +136,7 @@
 .diagram-source summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 .diagram-source .highlight { margin-top: 6px; }
 .article-body .diagram-status { color: var(--muted); font-size: 14px; }
-.article-body blockquote, .article-body .note, .article-body [class^="post-alert-"] { margin: 24px 0; padding: 14px 20px; border-left: 3px solid var(--gold); border-radius: 0 4px 4px 0; background: var(--accent-surface); }
+.article-body blockquote { margin: 24px 0; padding: 14px 20px; border-left: 3px solid var(--gold); border-radius: 0 4px 4px 0; background: var(--accent-surface); }
 .article-body blockquote p { margin: 8px 0; }
 .article-body hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
 .article-footer { border-top: 1px solid var(--line); padding-top: 23px; margin-top: 38px; font-size: 14px; color: var(--muted); }

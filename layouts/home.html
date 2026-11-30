@@ -1,19 +1,12 @@
-{{- $posts := (where (where .Site.RegularPages "Section" "in" .Site.Params.mainSections) "Draft" false).ByLastmod.Reverse -}}
-{{- $paginator := .Paginate $posts -}}
-{{- $count := len $posts -}}
+{{ define "head_extra" }}
+  {{- $homeCss := resources.Get "css/rpg-home-polish.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $homeCss.RelPermalink }}" integrity="{{ $homeCss.Data.Integrity }}">
+{{ end }}
+{{ define "body_attrs" }} class="home-refined"{{ end }}
+{{ define "main" }}
+{{- $paginator := .Store.Get "rpgPaginator" -}}
+{{- $count := .Store.Get "rpgPostCount" -}}
 {{- $skills := partialCached "rpg/skills-data.html" .Site .Site.Language.Lang -}}
-<!DOCTYPE html>
-<html lang="{{ .Site.Language.Locale | default "zh-TW" }}">
-<head>
-  {{ partial "rpg/head.html" (dict "page" . "title" "Ian Huang｜全端工程師・AI 規劃師" "canonical" ($paginator.URL | absURL)) }}
-  <link rel="stylesheet" href="{{ partial "rpg/asset-url.html" "css/rpg-home-polish.css" }}">
-</head>
-<body class="home-refined">
-<a class="skip-link" href="#main">跳至主要內容</a>
-{{ partial "rpg/header.html" . }}
-<div class="shell">
-  {{ partial "rpg/sidebar.html" . }}
-  <main id="main" class="main-content">
     <section class="hero panel" aria-labelledby="hero-title">
       <div class="hero-copy"><h1 id="hero-title">我是 Ian<br><span>全端工程師<br>AI 規劃師</span></h1><p>這裡整理 Java、Spring、Angular 與 Vue 的開發筆記，記下實作步驟、遇到的問題和解法。</p><div class="hero-actions"><a class="button-primary" href="https://github.com/iankingh" target="_blank" rel="noopener noreferrer">查看我的 GitHub{{ partial "rpg/external-mark.html" . }}</a><a class="button-secondary" href="{{ .Site.BaseURL }}#quests">{{ partial "rpg/icon.html" "book" }}閱讀筆記</a></div><span class="hero-footnote">用來複習，也留給遇到相同問題的人。</span></div>
       <div class="hero-art"><img src="{{ "images/rpg-camp.svg" | relURL }}" alt="像素風的森林營地：冒險者在營火旁休息" width="600" height="390"></div>
@@ -26,14 +19,9 @@
         <div class="featured-grid">{{ range first 3 . }}{{ partial "rpg/featured-card.html" . }}{{ end }}</div>
       </section>
       {{ end }}{{ end }}
-      <div class="quest-toolbar"><span><i></i> 最近更新 <small>依最後更新排序 · 共 {{ $count }} 篇筆記 · 第 {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }} 頁</small></span><button data-search-open>{{ partial "rpg/icon.html" "search" }}搜尋筆記</button></div>
+      <div class="quest-toolbar"><span><i></i> 最近更新 <small>依最後更新排序 · 共 {{ $count }} 篇筆記 · 第 {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }} 頁</small></span><button type="button" data-search-open>{{ partial "rpg/icon.html" "search" }}搜尋筆記</button></div>
       <div class="quest-grid">{{ range $paginator.Pages }}{{ partial "rpg/quest-card.html" . }}{{ end }}</div>
       {{ partial "rpg/pagination.html" (dict "paginator" $paginator "anchor" "quests") }}
     </section>
     <div class="learning-summary panel"><span>持續累積的學習紀錄</span><a href="{{ "archives/" | relURL }}">{{ $count }} 篇公開筆記</a><a href="{{ "skills/" | relURL }}">{{ len $skills }} 項技能領域</a><a href="{{ "tags/" | relURL }}">{{ len .Site.Taxonomies.tags }} 個筆記標籤</a><a href="{{ "categories/" | relURL }}">{{ len .Site.Taxonomies.categories }} 個文章分類</a></div>
-    {{ partial "rpg/footer.html" . }}
-  </main>
-</div>
-{{ partial "rpg/search.html" . }}
-</body>
-</html>
+{{ end }}

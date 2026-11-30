@@ -9,6 +9,7 @@ const require = createRequire(import.meta.url);
 const sharp = require(process.argv[2] || 'sharp');
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const directory = path.join(root, 'static/images');
+const svgOutputPath = path.join(root, '.github/assets/ian-java-share.svg');
 const art = (await fs.readFile(path.join(directory, 'rpg-camp.svg'), 'utf8'))
   .replace(/<svg[^>]*>/, '<svg x="550" y="0" width="650" height="630" viewBox="0 0 600 390" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">');
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
@@ -25,6 +26,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
 <line x1="59" y1="472" x2="380" y2="472" stroke="#56634e"/>
 <text x="59" y="520" fill="#b3bbac" font-family="monospace" font-size="19">iankingh.github.io/blog</text>
 </svg>`;
-await fs.writeFile(path.join(directory, 'ian-java-share.svg'), svg);
+await fs.mkdir(path.dirname(svgOutputPath), { recursive: true });
+await fs.writeFile(svgOutputPath, svg);
 await sharp(Buffer.from(svg)).png().toFile(path.join(directory, 'ian-java-share.png'));
 console.log('Generated 1200 × 630 social card.');

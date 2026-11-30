@@ -6,5 +6,5 @@
 {{ range slice (dict "id" "core" "title" "主要開發技能" "description" "以 Java 後端與前端開發為主，持續累積解題與實作紀錄。") (dict "id" "ops" "title" "部署與維運" "description" "從版本控制、容器到部署，累積讓實作持續運作的經驗。") (dict "id" "ai" "title" "AI 探索方向" "description" "探索 AI 應用、提示詞設計與開發協作，從第一篇筆記開始累積。") }}
 <section class="codex-section" aria-labelledby="codex-{{ .id }}"><div class="section-heading"><h2 id="codex-{{ .id }}">{{ partial "rpg/icon.html" "code" }}{{ .title }}</h2></div><p class="section-description">{{ .description }}</p><div class="codex-grid">{{ range where $skills "group" .id }}{{ partial "rpg/skill-card.html" (dict "skill" . "expanded" true) }}{{ end }}</div></section>
 {{ end }}
-<script src="{{ partial "rpg/asset-url.html" "js/rpg-skills.js" }}" defer></script>
+<script src="{{ partialCached "rpg/asset-url.html" "js/rpg-skills.js" "js/rpg-skills.js" }}" defer></script>
 {{ end }}

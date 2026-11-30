@@ -1,10 +1,5 @@
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-{{ if .Site.Params.darkmode }}
-<meta name="theme-color" content="{{ .Site.Params.themeColor.dark }}" media="(prefers-color-scheme: dark)" />
-{{ else }}
-<meta name="theme-color" content="{{ .Site.Params.themeColor.light }}" media="(prefers-color-scheme: light)" />
-{{ end }}
+<meta name="viewport" content="width=device-width, initial-scale=1">
 {{ hugo.Generator }}
 {{- $faviconIcon := .Site.Params.favicon.icon | strings.TrimPrefix "/" -}}
 {{- $faviconSmall := .Site.Params.favicon.small | strings.TrimPrefix "/" -}}

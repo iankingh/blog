@@ -1,8 +1,18 @@
 {{- $canonical := .Permalink -}}
-{{- if and (in (slice "section" "term") .Kind) (ne .Section "skills") -}}
+{{- $title := .Title -}}
+{{- if .IsHome -}}
+  {{- $posts := (where (where .Site.RegularPages "Section" "in" .Site.Params.mainSections) "Draft" false).ByLastmod.Reverse -}}
+  {{- $paginator := .Paginate $posts -}}
+  {{- .Store.Set "rpgPaginator" $paginator -}}
+  {{- .Store.Set "rpgPostCount" (len $posts) -}}
+  {{- $canonical = $paginator.URL | absURL -}}
+  {{- $title = "Ian Huang｜全端工程師・AI 規劃師" -}}
+{{- else if eq .Kind "404" -}}
+  {{- $title = "找不到頁面" -}}
+{{- else if and (in (slice "section" "term") .Kind) (ne .Section "skills") -}}
   {{- $pages := .RegularPages.ByDate.Reverse -}}
   {{- if eq .Kind "section" -}}
-    {{- $pages = (where .Site.RegularPages "Section" "in" .Site.Params.mainSections).ByDate.Reverse -}}
+    {{- $pages = (where (where .Site.RegularPages "Section" "in" .Site.Params.mainSections) "Draft" false).ByDate.Reverse -}}
     {{- if ne .Section "archives" -}}{{- $pages = where $pages "Section" "eq" .Section -}}{{- end -}}
   {{- end -}}
   {{- if ne .Section "archives" -}}{{- $pages = $pages.ByLastmod.Reverse -}}{{- end -}}
@@ -13,9 +23,10 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Locale | default "zh-TW" }}">
 <head>
-  {{ partial "rpg/head.html" (dict "page" . "title" .Title "canonical" $canonical) }}
+  {{ partial "rpg/head.html" (dict "page" . "title" $title "canonical" $canonical) }}
+  {{ block "head_extra" . }}{{ end }}
 </head>
-<body{{ if and .IsPage (eq .Section "post") }} class="reading-layout"{{ end }}>
+<body{{ block "body_attrs" . }}{{ if and .IsPage (eq .Section "post") }} class="reading-layout"{{ end }}{{ end }}>
 <a class="skip-link" href="#main">跳至主要內容</a>
 {{ partial "rpg/header.html" . }}
 <div class="shell">
@@ -26,10 +37,10 @@
   </main>
 </div>
 {{ partial "rpg/search.html" . }}
-{{ if .IsPage }}<script src="{{ partial "rpg/asset-url.html" "js/rpg-article.js" }}" defer></script>{{ end }}
+{{ if .IsPage }}<script src="{{ partialCached "rpg/asset-url.html" "js/rpg-article.js" "js/rpg-article.js" }}" defer></script>{{ end }}
 {{ if .Store.Get "rpgHasMermaid" }}
-<script src="{{ partial "rpg/asset-url.html" "lib/pele/pele.global.js" }}" defer></script>
-<script src="{{ partial "rpg/asset-url.html" "js/rpg-diagrams.js" }}" defer></script>
+<script src="{{ partialCached "rpg/asset-url.html" "lib/pele/pele.global.js" "lib/pele/pele.global.js" }}" defer></script>
+<script src="{{ partialCached "rpg/asset-url.html" "js/rpg-diagrams.js" "js/rpg-diagrams.js" }}" defer></script>
 {{ end }}
 </body>
 </html>

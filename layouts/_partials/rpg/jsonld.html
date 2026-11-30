@@ -1,0 +1,59 @@
+{{- if ne .Kind "404" -}}
+  {{- $lang := .Site.Language.Locale | default "zh-TW" -}}
+  {{- $author := dict "@type" "Person" "name" (.Params.author | default .Site.Params.author) "url" ("about/" | absURL) -}}
+  {{- if .IsHome -}}
+    {{- $website := dict
+      "@context" "https://schema.org"
+      "@type" "WebSite"
+      "name" .Site.Title
+      "url" .Site.BaseURL
+      "description" .Site.Params.description
+      "inLanguage" $lang
+      "author" $author
+    -}}
+<script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
+  {{- else if and .IsPage (eq .Section "post") -}}
+    {{- $desc := .Scratch.Get "metaDescription" | default (partial "rpg/meta-description.html" .) -}}
+    {{- $post := dict
+      "@context" "https://schema.org"
+      "@type" "BlogPosting"
+      "headline" .Title
+      "description" $desc
+      "url" .Permalink
+      "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+      "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+      "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+      "inLanguage" $lang
+      "author" $author
+      "publisher" (dict "@type" "Person" "name" .Site.Params.author "url" .Site.BaseURL)
+    -}}
+    {{- with (.Scratch.Get "metaImage") -}}
+      {{- with .url -}}
+        {{- $post = merge $post (dict "image" .) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with .Params.tags -}}
+      {{- $post = merge $post (dict "keywords" .) -}}
+    {{- end -}}
+<script type="application/ld+json">{{ $post | jsonify | safeJS }}</script>
+  {{- end -}}
+  {{- if not .IsHome -}}
+    {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "冒險大廳" "item" .Site.BaseURL) -}}
+    {{- if and .IsPage (eq .Section "post") -}}
+      {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" "任務日誌" "item" ("post/" | absURL)) -}}
+      {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) -}}
+    {{- else if eq .Kind "term" -}}
+      {{- $pluralName := cond (eq .Data.Plural "categories") "探索地圖" "筆記標籤" -}}
+      {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" $pluralName "item" (printf "%s/" .Data.Plural | absURL)) -}}
+      {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) -}}
+    {{- else -}}
+      {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" (.Title | default .Site.Title) "item" .Permalink) -}}
+    {{- end -}}
+    {{- $breadcrumb := dict
+      "@context" "https://schema.org"
+      "@type" "BreadcrumbList"
+      "itemListElement" $crumbs
+    -}}
+<script type="application/ld+json">{{ $breadcrumb | jsonify | safeJS }}</script>
+  {{- end -}}
+{{- end -}}

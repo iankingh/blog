@@ -20,9 +20,7 @@
 [data-theme="dark"] .theme-toggle:hover { border-color: #d6b577; color: #d6b577; }
 [data-theme="dark"] .theme-sun { display: block; }
 [data-theme="dark"] .theme-moon { display: none; }
-.rpg-global-theme { position: fixed; top: 16px; right: 20px; z-index: 100; }
 @media (max-width: 540px) {
   .theme-toggle { min-height: 40px; width: 40px; padding: 8px; }
   .theme-toggle span { display: none; }
-  .rpg-global-theme { top: 12px; right: 14px; }
 }

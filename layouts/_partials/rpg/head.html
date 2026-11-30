@@ -1,22 +1,28 @@
 {{- $page := .page -}}
 {{- $page.Scratch.Set "metaTitle" (.title | default $page.Title | default $page.Site.Title) -}}
 {{- $page.Scratch.Set "metaCanonical" (.canonical | default $page.Permalink) -}}
+{{- $rpgCss := slice
+  (resources.Get "css/rpg-home.css")
+  (resources.Get "css/rpg-pages.css")
+  (resources.Get "css/rpg-portfolio.css")
+  (resources.Get "css/rpg-exploration.css")
+  (resources.Get "css/rpg-theme.css")
+  (resources.Get "css/rpg-ux.css")
+  | resources.Concat "css/rpg-bundle.css"
+  | minify
+  | fingerprint
+-}}
 {{ partialCached "rpg/check-hugo-version.html" hugo.Version }}
 {{ partial "rpg/security-policy.html" $page }}
 {{ partial "head/meta.html" $page }}
 {{ partial "head/opengraph.html" $page }}
 {{ partial "head/twitter.html" $page }}
 <title>{{ .title }} · {{ $page.Site.Title }}</title>
-<meta name="theme-color" content="#141916" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
-<link rel="canonical" href="{{ .canonical }}">
+<meta name="theme-color" content="#fafaf7">
+{{ if eq $page.Kind "404" }}<meta name="robots" content="noindex">{{ else }}<link rel="canonical" href="{{ .canonical }}">{{ end }}
 {{ with $page.Site.Home.OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ $page.Site.Title }}" href="{{ .Permalink }}">{{ end }}
-<script src="{{ partial "rpg/asset-url.html" "js/rpg-theme.js" }}"></script>
-<link rel="stylesheet" href="{{ partial "rpg/asset-url.html" "css/rpg-home.css" }}">
-<link rel="stylesheet" href="{{ partial "rpg/asset-url.html" "css/rpg-pages.css" }}">
-<link rel="stylesheet" href="{{ partial "rpg/asset-url.html" "css/rpg-portfolio.css" }}">
-<link rel="stylesheet" href="{{ partial "rpg/asset-url.html" "css/rpg-exploration.css" }}">
-<link rel="stylesheet" href="{{ partial "rpg/asset-url.html" "css/rpg-theme.css" }}">
-<link rel="stylesheet" href="{{ partial "rpg/asset-url.html" "css/rpg-ux.css" }}">
-<script src="{{ partial "rpg/asset-url.html" "js/rpg-home.js" }}" defer></script>
-{{ if not hugo.IsServer }}{{ with $page.Site.Params.analytics.google }}<script src="{{ partial "rpg/asset-url.html" "js/rpg-analytics.js" }}" data-measurement-id="{{ . }}" defer></script>{{ end }}{{ end }}
+<script src="{{ partialCached "rpg/asset-url.html" "js/rpg-theme.js" "js/rpg-theme.js" }}"></script>
+<link rel="stylesheet" href="{{ $rpgCss.RelPermalink }}" integrity="{{ $rpgCss.Data.Integrity }}">
+<script src="{{ partialCached "rpg/asset-url.html" "js/rpg-home.js" "js/rpg-home.js" }}" defer></script>
+{{ if not hugo.IsServer }}{{ with $page.Site.Params.analytics.google }}<script src="{{ partialCached "rpg/asset-url.html" "js/rpg-analytics.js" "js/rpg-analytics.js" }}" data-measurement-id="{{ . }}" defer></script>{{ end }}{{ end }}
+{{ partial "rpg/jsonld.html" $page }}

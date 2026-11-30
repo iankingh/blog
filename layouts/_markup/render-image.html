@@ -1,5 +1,15 @@
 {{- $destination := .Destination -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
 {{- if not (or (strings.HasPrefix $destination "http:") (strings.HasPrefix $destination "https:") (strings.HasPrefix $destination "//") (strings.HasPrefix $destination "data:")) -}}
+  {{- $cleanPath := (urls.Parse $destination).Path | strings.TrimPrefix "/" -}}
+  {{- $staticPath := printf "static/%s" $cleanPath -}}
+  {{- if and (ne $cleanPath "") (not (strings.HasSuffix (strings.ToLower $cleanPath) ".svg")) (fileExists $staticPath) -}}
+    {{- with imageConfig $staticPath -}}
+      {{- $width = .Width -}}
+      {{- $height = .Height -}}
+    {{- end -}}
+  {{- end -}}
   {{- $destination = $destination | strings.TrimPrefix "/" | relURL -}}
 {{- end -}}
-<img src="{{ $destination | safeURL }}" alt="{{ .Text }}" loading="lazy" decoding="async"{{ with .Title }} title="{{ . }}"{{ end }}>
+<img src="{{ $destination | safeURL }}" alt="{{ .Text }}"{{ if and $width $height }} width="{{ $width }}" height="{{ $height }}"{{ end }} loading="lazy" decoding="async"{{ with .Title }} title="{{ . }}"{{ end }}>
