@@ -13,7 +13,7 @@
   {{ partial "rpg/ability-links.html" . }}
   <footer class="article-footer">
     <p>✦ 本次探索已記錄，繼續前往下一個未知。</p>
-    {{ if .Site.Params.creativeCommons.post }}<p class="article-license">本文採 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0{{ partial "rpg/external-mark.html" . }}</a> 授權。</p>{{ end }}
+    {{ if .Site.Params.creativeCommons.post }}<p class="article-license">本文原創文字與原創範例採 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0{{ partial "rpg/external-mark.html" . }}</a> 授權。引用內容與圖像請依各自的權利聲明使用。</p>{{ end }}
     <a href="{{ "post/" | relURL }}">← 返回任務日誌</a>
   </footer>
 </article>

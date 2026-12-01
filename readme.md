@@ -71,7 +71,8 @@ rm -rf .local-public
 - `content/projects.md`：本站作品案例，獨立於技術筆記數與 EXP；Markdown 圖片使用實際首頁截圖。
 - `archetypes/default.md`：新文章的 front matter 與內容範本。
 - `layouts/`：本站版面、Markdown 渲染模板與共用 partial。
-- `static/`：圖片、CSS、JavaScript 等直接複製的靜態資源。
+- `static/`：圖片、JavaScript 等直接複製的靜態資源。
+- `assets/css/` 存放 RPG 樣式原始檔。共用頁首 `layouts/_partials/rpg/head.html` 將六份共用樣式（含 `assets/css/rpg-ux.css`）合併、壓縮，並在輸出檔名加入內容雜湊。首頁與其分頁另由 `layouts/home.html` 載入獨立壓縮、帶內容雜湊的 `assets/css/rpg-home-polish.css`。
 - `i18n/zh-tw.yaml`：繁體中文翻譯覆寫。
 
 ### Markdown 原始 HTML 信任邊界
@@ -83,10 +84,9 @@ rm -rf .local-public
 共用頁首在載入資源前套用 CSP，禁止內嵌 JavaScript、`eval`、外掛物件與
 表單送出，並限制脚本來源。語法高亮仍需內嵌 CSS，因此只在 `style-src`
 保留 `'unsafe-inline'`。GitHub Pages 不支援自訂 HTTP 標頭，這裡使用 CSP meta；
-它無法提供 `frame-ancestors` 防護，若改用能設定 HTTP 標頭的主機，再補上該指令。
+它無法提供 `frame-ancestors` 防護，主機遷移時，依[HTTP 回應標頭與網址驗收條件](docs/harness/2026-12-01-repository-quality.md#主機遷移驗收條件)檢查。
 
-Google Analytics 與 Disqus 使用獨立腳本載入，保留既有服務；本機預覽不載入
-Analytics，loopback 主機不載入 Disqus。不蒜子計數已停用。新增外部服務時，需
+文章與留言板在讀者按下「載入 Disqus 留言」後才會連線到 Disqus。讀者可直接閱讀文章，留言載入失敗時可重試。Google Analytics 另行載入；本機預覽停用 Analytics，loopback 主機停用 Disqus。不蒜子計數已停用。新增外部服務時，需
 同步審查 CSP 的來源清單。文章與主題來源仍需審核，CSP 不會取代內容審查。
 
 ### Mermaid 圖表與 Pele
@@ -115,20 +115,20 @@ npm run test:diagrams
 - `layouts/character.html`：關於頁的角色檔案、主要技能、技能紀錄與寫作里程碑；文字內容仍由 `content/about.md` 維護。
 - `layouts/baseof.html`：文章及列表頁共用的頁首、角色側欄與搜尋。
 - `layouts/page.html`：文章閱讀面板、可收合目錄、分類標籤、相鄰文章與留言。
-- `layouts/guestbook.html`、`static/js/rpg-guestbook.js`：想法營地與 Disqus 載入狀態。留言板使用固定的 `disqusIdentifier`，請勿隨意更換，以免分離既有討論；本機只預覽版面，正式站台提供留言。留言區使用固定淺色底，避免切換網站主題時影響正在編輯的留言。
+- `layouts/guestbook.html`、`static/js/rpg-comments.js`：想法營地與 Disqus 載入狀態。留言板使用固定的 `disqusIdentifier`，請勿隨意更換，以免分離既有討論；本機只預覽版面，正式站台提供留言。留言區使用固定淺色底，避免切換網站主題時影響正在編輯的留言。
 - `layouts/section.html`、`layouts/term.html`、`layouts/taxonomy.html`：文章列表、文章分類與筆記標籤列表；任務卡片顯示更新日期，列表明示依最後更新排序。
 - `layouts/archives/section.html`、`layouts/404.html`：依年份整理的冒險歷程與迷途頁面。
 - `layouts/_partials/rpg/`：共用頁首、導覽、搜尋、頁尾及主題切換；頂部功能列與主內容共用版面寬度，右上角保留 GitHub Corners 折角與揮手動畫，使用既有 githubBanner 設定連至個人 GitHub，窄螢幕會預留空間避免遮住操作按鈕。
-- `static/css/rpg-home.css`、`static/js/rpg-home.js`：首頁樣式、搜尋視窗及手機選單；首頁直接以 Hero H1 開始，營火 SVG 保留 crispEdges 並使用 pixelated，圖片寬度為容器的 100%。
-- `static/css/rpg-home-polish.css`：僅首頁載入的細節修整，保留角色側欄、營火 Hero、三張精選與雙欄任務卡；微調標題字距、換行與手機 44px 控制尺寸。首頁文案使用實際筆記主題，移除重複的英文標籤與口號。
-- `static/css/rpg-pages.css`、`static/js/rpg-article.js`：全站列表與文章排版、程式碼複製；圖片原生延遲載入，表格與程式碼可水平捲動。
-- `static/js/rpg-theme.js`、`static/css/rpg-theme.css`：全站的「夜間紮營／白晝探索」主題切換，預設白晝；使用獨立的儲存鍵記住選擇，儲存功能被停用時仍可切換。
-- `static/css/rpg-exploration.css`：與主內容網格對齊、靠右排列且無外層框線的頂部控制列、卡片日期與底部高度及技能雷達圖排版。1600px 以上任務列表採較寬版面（上限 1920px），每列最多兩篇、手機採單欄；文章內頁將 MENU 與 1080px 閱讀區整組置中，頂部功能列使用相同寬度，避免右側留下空網格。
+- `assets/css/rpg-home.css`、`static/js/rpg-home.js`：首頁樣式、搜尋視窗及手機選單；首頁直接以 Hero H1 開始，營火 SVG 保留 crispEdges 並使用 pixelated，圖片寬度為容器的 100%。
+- `assets/css/rpg-home-polish.css`：僅首頁載入的細節修整，保留角色側欄、營火 Hero、三張精選與雙欄任務卡；微調標題字距、換行與手機 44px 控制尺寸。首頁文案使用實際筆記主題，移除重複的英文標籤與口號。
+- `assets/css/rpg-pages.css`、`static/js/rpg-article.js`：全站列表與文章排版、程式碼複製；圖片原生延遲載入，表格與程式碼可水平捲動。
+- `static/js/rpg-theme.js`、`assets/css/rpg-theme.css`：全站的「夜間紮營／白晝探索」主題切換，預設白晝；使用獨立的儲存鍵記住選擇，儲存功能被停用時仍可切換。
+- `assets/css/rpg-exploration.css`：與主內容網格對齊、靠右排列且無外層框線的頂部控制列、卡片日期與底部高度及技能雷達圖排版。1600px 以上任務列表採較寬版面（上限 1920px），每列最多兩篇、手機採單欄；文章內頁將 MENU 與 1080px 閱讀區整組置中，頂部功能列使用相同寬度，避免右側留下空網格。
 - 統計名稱：技能圖鑑的自訂分組稱為「技能領域」，Hugo tags 稱為「筆記標籤」，categories 稱為「文章分類」。數字由資料動態計算；一項技能領域可涵蓋多個標籤，三種統計不互相加總。
-- `layouts/_partials/rpg/asset-url.html`：CSS／JavaScript 網址附上檔案內容雜湊，修改資源後自動更新瀏覽器快取。
+- `layouts/_partials/rpg/asset-url.html`：靜態 JavaScript 網址附上檔案內容雜湊，修改資源後自動更新瀏覽器快取。
 - `layouts/_partials/rpg/pagination.html`：首頁、筆記、標籤／分類列表及年份歸檔使用數字分頁器與上一頁／下一頁，統一依 `config.yaml` 的 `pagination.pagerSize: 10` 每頁顯示最多 10 篇；切換後直接定位到列表，不需 JavaScript。
 - `layouts/_partials/rpg/skill-radar.html`、`static/js/rpg-skills.js`：技能圖鑑使用原生 SVG 雷達圖呈現公開筆記數，各軸使用同一尺度。按鈕支援滑鼠、Enter、方向鍵、Home／End 選擇，顯示技能進度與文章入口；圖形含螢幕閱讀器文字描述。DevOps 對應既有版本控制、容器與部署筆記，不另設能力評分。
-- `static/css/rpg-portfolio.css`：作品、精選文章、專業定位與共用導覽的樣式，沿用既有 RPG 色彩。
+- `assets/css/rpg-portfolio.css`：作品、精選文章、專業定位與共用導覽的樣式，沿用既有 RPG 色彩。
 - `static/images/rpg-camp.svg`：像素營地插畫，無需外部圖片服務。
 - 角色等級依已發布文章數計算，每 10 篇升一級。技能圖鑑位於 `/skills/`，與 `/tags/` 的文章標籤分開；首頁技能數量、角色檔案和圖鑑共用技能資料，技能等級與進度顯示於角色檔案和圖鑑。
 - `data/skills.json`：維護技能名稱、分組、描述及對應的文章標籤；`layouts/skills/section.html` 呈現 Lv. 與 EXP 進度條。每篇相關公開筆記累積 1 EXP（多個匹配標籤只計一次），每 10 EXP 升一級；進度條顯示距下一級的累積值。Lv. 表示筆記累積，不是專業能力評分。沒有筆記的技能仍顯示 Lv. 1、0 / 10，圖鑑可展開閱讀相關紀錄。
@@ -197,6 +197,15 @@ node .github/scripts/create-share-card.mjs /path/to/node_modules/sharp
 
 ### 驗證
 
+PR 的網站驗證會執行 Node.js 互動檢查、Python 單元測試與 Hugo 建置。JDK 25 教學範例另由下方隔離指令執行。PR 的獨立 Python 品質工作以 Ruff 檢查兩個驗證目錄，並對 `verify-blog.py` 的步驟、子程序結果與報告執行 mypy 嚴格型別檢查。從儲存庫根目錄可重跑相同檢查。
+
+```bash
+python3 -m venv /tmp/blog-quality-venv
+/tmp/blog-quality-venv/bin/python -m pip install --only-binary=:all: -r .github/scripts/requirements-quality.txt
+/tmp/blog-quality-venv/bin/ruff check .github/scripts docs/verification
+/tmp/blog-quality-venv/bin/mypy
+```
+
 ```bash
 # 搜尋載入、快取、競態、失敗重試與焦點（Node.js，無外部套件）
 node .github/scripts/check-search.cjs
@@ -246,7 +255,16 @@ python3 .github/scripts/check-site-security.py .local-public
 ## 已知注意事項
 
 - `config.yaml` 內含留言、分析、搜尋等可選整合；啟用前應逐項填入自己的服務設定。
-- 本儲存庫未提供授權檔，不能由此 README 推定內容或程式碼的再利用授權。
+
+## 授權與再利用
+
+| 範圍 | 適用條款 |
+| --- | --- |
+| Ian Huang 自行撰寫的 Hugo 模板、CSS、JavaScript、建置與驗證腳本 | [MIT 授權全文](LICENSE)。散布程式碼或其重要部分時，請保留著作權與授權聲明。 |
+| 文章中 Ian Huang 的原創文字與隨文原創範例 | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant)。轉載時請標示作者、來源及授權；改作時須註明變更，限非商業使用並採相同授權。 |
+| 引文、轉錄、第三方程式碼、圖片與截圖 | 請查閱各項素材附帶的聲明及原始來源。本站的 MIT 與文章授權僅及於作者有權授權的部分；未另行標示的圖像，請向權利人確認使用條件。 |
+
+- 隨站散布的 Pele 保留[上游 MIT 授權](static/lib/pele/LICENSE)。
 - XML 索引模板沿用 [Hugo NexT v4.8.3](https://github.com/hugo-next/hugo-theme-next/blob/c9624feed2861f65baf8116250b5aeaccbf15f40/layouts/list.localindexes.xml)，授權見 [MIT 授權全文](docs/licenses/hugo-next-MIT.txt)。
 
 
