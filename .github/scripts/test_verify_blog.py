@@ -1,10 +1,10 @@
 """Prove failed, missing and timed-out checks cannot become a green report."""
 import importlib.util
 import os
-from pathlib import Path
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location("verify_blog", Path(__file__).with_name("verify-blog.py"))
@@ -51,11 +51,11 @@ class VerificationTests(unittest.TestCase):
 
     def test_interruption_stops_remaining_work_and_keeps_checkpoint(self):
         completed = []
-        with patch.object(verify, "run_step", return_value={"name": "first", "status": "interrupted"}) as runner:
-            with tempfile.TemporaryDirectory() as directory:
-                results = verify.execute_plan([
-                    verify.Step("first", ("unused",)), verify.Step("second", ("unused",)),
-                ], Path(directory), Path(directory), 5, {}, completed.append)
+        interrupted = {"name": "first", "status": "interrupted"}
+        with patch.object(verify, "run_step", return_value=interrupted) as runner, tempfile.TemporaryDirectory() as directory:
+            results = verify.execute_plan([
+                verify.Step("first", ("unused",)), verify.Step("second", ("unused",)),
+            ], Path(directory), Path(directory), 5, {}, completed.append)
         self.assertEqual(runner.call_count, 1)
         self.assertEqual([r["status"] for r in results], ["interrupted", "skipped"])
         self.assertEqual(completed, results)

@@ -1,10 +1,10 @@
 """Exercise actual Hugo ability relations, compatibility and publication boundaries."""
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -36,7 +36,7 @@ class AdventurerTests(unittest.TestCase):
 
     def build(self, root, *flags):
         return subprocess.run(["hugo", "--source", str(root), "--noBuildLock", *flags],
-                              text=True, capture_output=True, timeout=30)
+                              check=False, text=True, capture_output=True, timeout=30)
 
     def test_tag_and_duplicate_ability_associations_count_once_and_old_notes_work(self):
         root = self.fixture()

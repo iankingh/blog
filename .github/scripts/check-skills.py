@@ -1,12 +1,12 @@
 """Recheck Skills install snippets and built pages without old snapshots or plugins."""
 import argparse
-from html.parser import HTMLParser
 import json
-from pathlib import Path
 import re
 import shlex
 import subprocess
 import tempfile
+from html.parser import HTMLParser
+from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -64,10 +64,10 @@ def check_copy_snippet(block):
                 target.write_text("keep file\n")
             elif scenario.endswith("symlink"):
                 target.symlink_to(root / "missing" if scenario == "broken-symlink" else kept)
-            script, count = re.subn(r"^ub_skill_dir=.*$", lambda _: "ub_skill_dir=" + shlex.quote(str(target)),
-                                    block, count=1, flags=re.M)
+            script, count = re.subn(r"^ub_skill_dir=.*$", lambda _, destination=target: "ub_skill_dir=" + shlex.quote(str(destination)),
+                                    block, count=1, flags=re.MULTILINE)
             require(count == 1, "Install snippet must assign ub_skill_dir before copying")
-            run = subprocess.run(["sh"], input=script, cwd=root, text=True,
+            run = subprocess.run(["sh"], check=False, input=script, cwd=root, text=True,
                                  capture_output=True, timeout=10)
             require(run.returncode == 0, f"Install {scenario}: {run.stderr.strip()}")
             if scenario == "new":
@@ -87,10 +87,10 @@ def check_copy_snippet(block):
 
 def check_source(root):
     article = (root / "content/post/ub-mode-guide.md").read_text()
-    blocks = re.findall(r"```sh\n(.*?)\n```", article, re.S)
+    blocks = re.findall(r"```sh\n(.*?)\n```", article, re.DOTALL)
     require(blocks, "ub-mode article has no shell snippets")
     for number, block in enumerate(blocks, 1):
-        run = subprocess.run(["sh", "-n"], input=block, text=True, capture_output=True, timeout=10)
+        run = subprocess.run(["sh", "-n"], check=False, input=block, text=True, capture_output=True, timeout=10)
         require(run.returncode == 0, f"Shell snippet {number}: {run.stderr.strip()}")
     copies = [block for block in blocks if "cp ub-mode-source/SKILL.md" in block]
     require(len(copies) == 1, "Expected one install-copy snippet in ub-mode article")
@@ -102,10 +102,10 @@ def expected_featured(root, entries):
     selected = []
     for path in (root / "content/post").rglob("*.md"):
         front = path.read_text().split("---", 2)[1]
-        order = re.search(r"^featuredOrder:\s*(\d+)\s*$", front, re.M)
-        if not order or re.search(r"^draft:\s*true\s*$", front, re.M):
+        order = re.search(r"^featuredOrder:\s*(\d+)\s*$", front, re.MULTILINE)
+        if not order or re.search(r"^draft:\s*true\s*$", front, re.MULTILINE):
             continue
-        title = re.search(r'^title:\s*(.+?)\s*$', front, re.M)[1]
+        title = re.search(r'^title:\s*(.+?)\s*$', front, re.MULTILINE)[1]
         title = json.loads(title) if title.startswith('"') else title.strip("'")
         urls = [urlsplit(entry["url"]).path for entry in entries if entry["title"] == title]
         require(len(urls) == 1, f"Featured note must appear once in search: {title}")
@@ -133,7 +133,7 @@ def check_site(root, site):
         require(sum(urlsplit(entry["url"]).path == f"/blog/post/{name}/" for entry in entries) == 1,
                 f"{name}: search must contain exactly one entry")
     atlas = (site / "skills/index.html").read_text()
-    title = re.search(r"<h1\b[^>]*>(.*?)</h1>", atlas, re.S)
+    title = re.search(r"<h1\b[^>]*>(.*?)</h1>", atlas, re.DOTALL)
     require(title and "技能圖鑑" in re.sub(r"<[^>]+>", "", title[1]) and "codex-card" in atlas,
             "Skills atlas was replaced by the collection page")
     print("PASS Skills pages: configured featured order, page 2, mutual links, search and atlas")

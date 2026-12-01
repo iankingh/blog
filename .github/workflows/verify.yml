@@ -8,6 +8,26 @@ permissions:
   contents: read
 
 jobs:
+  python-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Python quality tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/blog-quality"
+          "$RUNNER_TEMP/blog-quality/bin/python" -m pip install --only-binary=:all: -r .github/scripts/requirements-quality.txt
+
+      - name: Lint verification scripts
+        run: '"$RUNNER_TEMP/blog-quality/bin/ruff" check .github/scripts docs/verification'
+
+      - name: Type check the verification runner
+        run: '"$RUNNER_TEMP/blog-quality/bin/mypy"'
+
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 10

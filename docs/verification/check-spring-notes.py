@@ -5,11 +5,11 @@ Usage: python3 docs/verification/check-spring-notes.py /tmp/blog-spring-lab
 """
 import argparse
 import json
-from pathlib import Path
 import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / '.github/scripts'))

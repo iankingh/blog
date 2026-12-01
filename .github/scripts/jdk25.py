@@ -1,9 +1,9 @@
 """Shared checks for native JDK 25 article compilation."""
-from pathlib import Path
 import re
 import shutil
 import struct
 import subprocess
+from pathlib import Path
 
 
 def require_jdk25():
@@ -13,7 +13,7 @@ def require_jdk25():
         if not executable:
             raise RuntimeError(f'{command} is missing; install JDK 25 and check PATH')
         result = subprocess.run(
-            [executable, '-version'], capture_output=True, text=True, timeout=30,
+            [executable, '-version'], check=False, capture_output=True, text=True, timeout=30,
         )
         output = result.stdout + result.stderr
         pattern = r'(?:openjdk|java) version "([^"]+)"' if command == 'java' else r'javac\s+(\S+)'

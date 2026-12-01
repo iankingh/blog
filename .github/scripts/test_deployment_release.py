@@ -1,8 +1,8 @@
 """No network or releases are created by these deployment lifecycle tests."""
 import importlib.util
-from pathlib import Path
 import subprocess
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location(
@@ -171,9 +171,9 @@ class PublishTests(unittest.TestCase):
 
     def test_pages_failure_never_reaches_release(self):
         github = self.github()
-        with patch.object(release, 'wait_for_pages', side_effect=RuntimeError('failed')):
-            with self.assertRaisesRegex(RuntimeError, 'failed'):
-                release.publish(github, SOURCE, '42')
+        wait = patch.object(release, 'wait_for_pages', side_effect=RuntimeError('failed'))
+        with wait, self.assertRaisesRegex(RuntimeError, 'failed'):
+            release.publish(github, SOURCE, '42')
         self.assertFalse(any('tags/' in call for call in github.calls))
 
     def test_other_publisher_is_rejected(self):
@@ -201,10 +201,9 @@ class CLITests(unittest.TestCase):
         with patch.object(release.subprocess, 'run', return_value=subprocess.CompletedProcess(
                 [], 1, '', 'gh: Not Found (HTTP 404)')):
             self.assertIsNone(client.api('releases/tags/tag', missing_ok=True))
-        with patch.object(release.subprocess, 'run', return_value=subprocess.CompletedProcess(
-                [], 1, '', 'gh: Forbidden (HTTP 403)')):
-            with self.assertRaisesRegex(RuntimeError, 'HTTP 403'):
-                client.api('releases/tags/tag', missing_ok=True)
+        forbidden = subprocess.CompletedProcess([], 1, '', 'gh: Forbidden (HTTP 403)')
+        with patch.object(release.subprocess, 'run', return_value=forbidden), self.assertRaisesRegex(RuntimeError, 'HTTP 403'):
+            client.api('releases/tags/tag', missing_ok=True)
 
     def test_create_uses_notes_file_and_target_or_verified_existing_tag(self):
         calls = []

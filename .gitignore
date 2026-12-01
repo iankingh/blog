@@ -58,3 +58,7 @@ Desktop.ini
 
 # Node.js verification dependencies
 node_modules/
+
+# Python 靜態檢查快取
+.mypy_cache/
+.ruff_cache/

@@ -1,8 +1,8 @@
 """Version mismatches and non-LTS builds cannot silently pass verification."""
 import importlib.util
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("tool_version", Path(__file__).with_name("check-tool-version.py"))
 versions = importlib.util.module_from_spec(spec)

@@ -3,28 +3,28 @@
 Redis Lua is documentation-only here: this script does not start Redis or a cluster.
 """
 import argparse
-from datetime import datetime, timezone
 import json
-from pathlib import Path
 import re
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / '.github/scripts'))
-from jdk25 import require_jdk25, check_class_versions
+from jdk25 import check_class_versions, require_jdk25
 
 
 def block(article, language):
-    matches = re.findall(r'^```' + language + r'\n(.*?)^```\s*$', article, re.M | re.S)
+    matches = re.findall(r'^```' + language + r'\n(.*?)^```\s*$', article, re.MULTILINE | re.DOTALL)
     if len(matches) != 1:
         raise ValueError(f'Expected exactly one {language} example')
     return matches[0]
 
 
 def run(command, directory):
-    result = subprocess.run(command, cwd=directory, text=True, capture_output=True, timeout=60)
+    result = subprocess.run(command, check=False, cwd=directory, text=True, capture_output=True, timeout=60)
     if result.returncode:
         raise RuntimeError(f'{command}: {result.stdout}\n{result.stderr}')
     return result.stdout.strip()

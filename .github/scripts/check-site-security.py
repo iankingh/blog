@@ -56,9 +56,9 @@ class Page(HTMLParser):
         for name, value in attrs:
             if name.startswith("on"):
                 self.errors.append(f"inline event handler: {name}")
-            if name in ("href", "src", "action") and value:
-                if urlsplit(value).scheme.lower() in ("javascript", "vbscript"):
-                    self.errors.append("executable URL")
+            if (name in ("href", "src", "action") and value
+                    and urlsplit(value).scheme.lower() in ("javascript", "vbscript")):
+                self.errors.append("executable URL")
         if tag == "script":
             source = attributes.get("src")
             if not source and attributes.get("type", "").lower() not in (

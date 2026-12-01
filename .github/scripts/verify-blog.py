@@ -1,16 +1,20 @@
 """Run the blog's checks and retain evidence outside the source tree (stdlib)."""
+from __future__ import annotations
+
 import argparse
-from dataclasses import dataclass
-from datetime import datetime, timezone
 import hashlib
 import json
 import os
-from pathlib import Path
 import signal
 import subprocess
 import sys
 import tempfile
 import time
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import TypedDict
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -18,12 +22,50 @@ ROOT = Path(__file__).resolve().parents[2]
 @dataclass(frozen=True)
 class Step:
     name: str
-    command: tuple
-    needs: tuple = ()
+    command: tuple[str, ...]
+    needs: tuple[str, ...] = ()
 
 
-def source_state(root):
-    def git(*args):
+class SourceState(TypedDict):
+    commit: str
+    dirty: bool
+    fingerprint: str
+    submodules: list[str]
+
+
+class CheckSummary(TypedDict):
+    name: str
+    command: list[str]
+    status: str
+
+
+class CheckResult(CheckSummary, total=False):
+    log: str
+    exit_code: int | None
+    seconds: float
+    warnings: list[str]
+    error: str
+    reason: str
+
+
+class Report(TypedDict, total=False):
+    schema_version: int
+    scope: str
+    root: str
+    output: str
+    started_at: str
+    finished_at: str
+    status: str
+    checks: list[CheckResult]
+    limitations: list[str]
+    source_before: SourceState
+    source_after: SourceState
+    source_unchanged: bool
+    error: str
+
+
+def source_state(root: Path) -> SourceState:
+    def git(*args: str) -> bytes:
         return subprocess.check_output(["git", *args], cwd=root)
 
     head = git("rev-parse", "HEAD").decode().strip()
@@ -53,9 +95,9 @@ def source_state(root):
             "submodules": submodules.decode().splitlines()}
 
 
-def run_step(step, root, output, timeout, env):
+def run_step(step: Step, root: Path, output: Path, timeout: float, env: Mapping[str, str]) -> CheckResult:
     log_path = output / "logs" / (step.name + ".log")
-    result = {"name": step.name, "command": list(step.command),
+    result: CheckResult = {"name": step.name, "command": list(step.command),
               "log": str(log_path), "status": "failed", "exit_code": None}
     started = time.monotonic()
     with log_path.open("w", encoding="utf-8") as log:
@@ -65,7 +107,8 @@ def run_step(step, root, output, timeout, env):
                                        start_new_session=(os.name == "posix"))
             try:
                 code = process.wait(timeout=timeout)
-                result.update(exit_code=code, status="passed" if code == 0 else "failed")
+                result["exit_code"] = code
+                result["status"] = "passed" if code == 0 else "failed"
             except (subprocess.TimeoutExpired, KeyboardInterrupt) as error:
                 # Kill descendants too, so a failed check cannot leave a server running.
                 if os.name == "posix":
@@ -77,11 +120,14 @@ def run_step(step, root, output, timeout, env):
                     process.kill()
                 process.wait()
                 if isinstance(error, KeyboardInterrupt):
-                    result.update(status="interrupted", error="Verification interrupted")
+                    result["status"] = "interrupted"
+                    result["error"] = "Verification interrupted"
                 else:
-                    result.update(status="timed_out", error=f"Exceeded {timeout:g} seconds")
+                    result["status"] = "timed_out"
+                    result["error"] = f"Exceeded {timeout:g} seconds"
         except OSError as error:
-            result.update(status="unavailable", error=str(error))
+            result["status"] = "unavailable"
+            result["error"] = str(error)
             log.write(str(error) + "\n")
     result["seconds"] = round(time.monotonic() - started, 3)
     warnings = [line.removeprefix("WARNING: ") for line in log_path.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -91,14 +137,18 @@ def run_step(step, root, output, timeout, env):
     return result
 
 
-def execute_plan(steps, root, output, timeout, env, on_result=None):
-    results, statuses = [], {}
+def execute_plan(
+    steps: Sequence[Step], root: Path, output: Path, timeout: float, env: Mapping[str, str],
+    on_result: Callable[[CheckResult], None] | None = None,
+) -> list[CheckResult]:
+    results: list[CheckResult] = []
+    statuses: dict[str, str] = {}
     interrupted = False
     (output / "logs").mkdir()
     for step in steps:
         missing = [name for name in step.needs if statuses.get(name) != "passed"]
         if missing or interrupted:
-            result = {"name": step.name, "command": list(step.command),
+            result: CheckResult = {"name": step.name, "command": list(step.command),
                       "status": "skipped", "reason": "Verification interrupted" if interrupted else
                       "Prerequisite not passed: " + ", ".join(missing)}
         else:
@@ -114,7 +164,7 @@ def execute_plan(steps, root, output, timeout, env, on_result=None):
     return results
 
 
-def site_plan(output):
+def site_plan(output: Path) -> list[Step]:
     scripts = ".github/scripts/"
     site = str(output / "site")
     return [
@@ -124,6 +174,7 @@ def site_plan(output):
         Step("note-source", (sys.executable, scripts + "check-note-content.py")),
         Step("skills-source", (sys.executable, scripts + "check-skills.py")),
         Step("search", ("node", scripts + "check-search.cjs"), ("node-version",)),
+        Step("comments", ("node", scripts + "check-comments.cjs"), ("node-version",)),
         Step("diagrams", ("node", scripts + "check-diagrams.cjs"), ("node-version",)),
         Step("python-unit-tests", (sys.executable, "-m", "unittest", "discover",
                                    "-s", scripts, "-p", "test_*.py")),
@@ -138,17 +189,17 @@ def site_plan(output):
     ]
 
 
-def all_passed(results):
+def all_passed(results: Sequence[CheckResult]) -> bool:
     return bool(results) and all(row["status"] == "passed" for row in results)
 
 
-def save_report(output, report):
+def save_report(output: Path, report: Report) -> None:
     temporary = output / "report.json.tmp"
     temporary.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     temporary.replace(output / "report.json")
 
 
-def main(argv=None):
+def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="New directory outside this repository; never reused")
     parser.add_argument("--timeout", type=float, default=300, help="Positive per-check timeout in seconds")
@@ -166,7 +217,7 @@ def main(argv=None):
             parser.error(f"Cannot create a fresh output directory: {error}")
     else:
         output = Path(tempfile.mkdtemp(prefix="blog-harness-")).resolve()
-    report = {"schema_version": 1, "scope": "site", "root": str(root),
+    report: Report = {"schema_version": 1, "scope": "site", "root": str(root),
               "started_at": datetime.now(timezone.utc).isoformat(),
               "output": str(output), "status": "running", "checks": [],
               "limitations": ["Does not rerun Java, Spring, Vue or Angular tutorial examples",
@@ -176,7 +227,8 @@ def main(argv=None):
     env = os.environ.copy()
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     env["HUGO_RESOURCEDIR"] = str(output / "resources")
-    def checkpoint(result):
+
+    def checkpoint(result: CheckResult) -> None:
         report["checks"].append(result)
         save_report(output, report)
 

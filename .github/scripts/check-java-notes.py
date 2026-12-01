@@ -15,15 +15,14 @@ import argparse
 import difflib
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 from jdk25 import check_class_versions, require_jdk25
-
 
 ROOT = Path(__file__).resolve().parents[2]
 ARTICLES = (
@@ -59,7 +58,7 @@ def extract_example(path, class_name):
 
 def run_command(command, directory):
     result = subprocess.run(
-        command, cwd=directory, capture_output=True, text=True,
+        command, check=False, cwd=directory, capture_output=True, text=True,
         encoding="utf-8", timeout=30,
     )
     if result.returncode != 0:

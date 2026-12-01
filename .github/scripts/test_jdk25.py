@@ -1,9 +1,9 @@
 """Reject mismatched JDKs and downgraded or preview bytecode."""
-from pathlib import Path
 import struct
 import subprocess
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from jdk25 import check_class_versions, require_jdk25

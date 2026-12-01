@@ -2,13 +2,15 @@
 Usage: python3 docs/verification/prepare-spring-lab.py /tmp/blog-spring-lab
 Never writes to the source articles. Generated labs use local H2, not a real DB.
 """
-from pathlib import Path
 import re
-import sys
 import shutil
+import sys
+from pathlib import Path
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / '.github/scripts'))
 from jdk25 import require_jdk25
+
 require_jdk25()
 LAB = Path(sys.argv[1]).resolve()
 if LAB == ROOT or ROOT in LAB.parents:
@@ -22,7 +24,7 @@ files = [
  'spring/spring-data-Jpa-Notes.md', 'spring/spring-transactional.md'
 ]
 def blocks(path):
-    return re.findall(r'^```(\w+)\s*\n(.*?)^```\s*$',path.read_text(),re.M|re.S)
+    return re.findall(r'^```(\w+)\s*\n(.*?)^```\s*$',path.read_text(),re.MULTILINE|re.DOTALL)
 pom = next(c for l,c in blocks(ROOT / 'content/post' / files[0]) if l == 'xml')
 if '<java.version>25</java.version>' not in pom:
     raise SystemExit('The article Maven project must target Java 25')

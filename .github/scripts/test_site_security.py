@@ -1,7 +1,7 @@
 """Ensure published links keep the reviewed new-window and external-mark conventions."""
 import importlib.util
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 spec = importlib.util.spec_from_file_location(
     'site_security', Path(__file__).with_name('check-site-security.py'))

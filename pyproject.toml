@@ -1,0 +1,6 @@
+[tool.ruff]
+target-version = "py39"
+
+[tool.mypy]
+files = [".github/scripts/verify-blog.py"]
+strict = true

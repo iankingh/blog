@@ -1,12 +1,18 @@
 """Run six Java lessons, Python IP output and Git export in temporary directories.
 Requires JDK 25 and Git/Python. Optional first argument writes a JSON result file.
 """
+import json
+import re
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
-import re,subprocess,json,tempfile,sys
+
 from jdk25 import check_class_versions, require_jdk25
+
 root=Path(__file__).resolve().parents[2];results={}
 versions=require_jdk25()
-def blocks(s):return re.findall(r'^```(\w+)\s*\n(.*?)^```\s*$',s,re.M|re.S)
+def blocks(s):return re.findall(r'^```(\w+)\s*\n(.*?)^```\s*$',s,re.MULTILINE|re.DOTALL)
 with tempfile.TemporaryDirectory(prefix='blog-java-review-') as tmp:
  for p in sorted((root/'content/post/java').glob('*.md')):
   if p.name in ['HikariPool-1-error.md','java-DecimalFormat.md','polymorphism.md','Java-heap-space.md']:continue

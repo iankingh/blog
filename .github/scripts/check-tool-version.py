@@ -1,9 +1,9 @@
 """Check the running tools against the project's Node pin and CI Hugo version."""
 import argparse
 import json
-from pathlib import Path
 import re
 import subprocess
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 

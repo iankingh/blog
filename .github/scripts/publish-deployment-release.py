@@ -5,12 +5,12 @@ never prints credentials. Unit tests inject a fake client and clock.
 """
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
 import tempfile
 import time
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 
@@ -21,7 +21,7 @@ class GitHub:
     def api(self, endpoint, missing_ok=False):
         result = subprocess.run(
             ['gh', 'api', f'repos/{self.repository}/{endpoint}'],
-            text=True, capture_output=True, timeout=45,
+            check=False, text=True, capture_output=True, timeout=45,
         )
         if result.returncode:
             if missing_ok and re.search(r'\bHTTP 404\b', result.stderr):

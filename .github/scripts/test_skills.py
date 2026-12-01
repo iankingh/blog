@@ -1,10 +1,10 @@
 """Catch broken install guards and generated Skills navigation regressions."""
 import importlib.util
 import json
-from pathlib import Path
 import re
 import tempfile
 import unittest
+from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("skills_check", Path(__file__).with_name("check-skills.py"))
 skills = importlib.util.module_from_spec(spec)
@@ -73,7 +73,7 @@ class SkillsChecksTests(unittest.TestCase):
 
     def test_install_fixture_detects_missing_broken_symlink_guard(self):
         article = (skills.ROOT / "content/post/ub-mode-guide.md").read_text()
-        block = next(block for block in re.findall(r"```sh\n(.*?)\n```", article, re.S)
+        block = next(block for block in re.findall(r"```sh\n(.*?)\n```", article, re.DOTALL)
                      if "cp ub-mode-source/SKILL.md" in block)
         broken = block.replace(' || [ -L "$ub_skill_dir" ]', '')
         self.assertNotEqual(broken, block)
