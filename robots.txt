@@ -1,1 +1,2 @@
 User-agent: *
+Sitemap: https://iankingh.github.io/blog/sitemap.xml

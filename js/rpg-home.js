@@ -1,4 +1,9 @@
 (() => {
+  const MAX_RESULTS = 30;
+  const DEBOUNCE_MS = 120;
+  const SNIPPET_BEFORE = 40;
+  const SNIPPET_AFTER = 100;
+
   const dialog = document.querySelector('#search-dialog');
   const input = document.querySelector('#quest-search');
   const results = document.querySelector('.search-results');
@@ -10,6 +15,107 @@
   let indexRequest;
   let searchRevision = 0;
   let searchOpener;
+  let debounceTimer;
+  let activeIndex = -1;
+
+  const escapeRegExp = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const buildMatcher = words => {
+    const unique = [...new Set(words.filter(Boolean))].sort((a, b) => b.length - a.length);
+    return unique.length ? new RegExp(unique.map(escapeRegExp).join('|'), 'gi') : null;
+  };
+
+  const appendHighlighted = (parent, text, matcher) => {
+    if (!text) return;
+    if (!matcher) {
+      parent.append(document.createTextNode(text));
+      return;
+    }
+    matcher.lastIndex = 0;
+    let lastIndex = 0;
+    let match;
+    while ((match = matcher.exec(text)) !== null) {
+      if (!match[0]) break;
+      if (match.index > lastIndex) {
+        parent.append(document.createTextNode(text.slice(lastIndex, match.index)));
+      }
+      const mark = document.createElement('mark');
+      mark.textContent = match[0];
+      parent.append(mark);
+      lastIndex = match.index + match[0].length;
+    }
+    if (lastIndex < text.length) {
+      parent.append(document.createTextNode(text.slice(lastIndex)));
+    }
+  };
+
+  const extractSnippet = (post, words) => {
+    const summaryMatches = post.summary && words.some(word => post.summaryLower.includes(word));
+    if (summaryMatches || !post.content) return post.summary;
+
+    let firstIdx = -1;
+    for (const word of words) {
+      const idx = post.contentLower.indexOf(word);
+      if (idx !== -1 && (firstIdx === -1 || idx < firstIdx)) firstIdx = idx;
+    }
+    if (firstIdx === -1) return post.summary;
+
+    const start = Math.max(0, firstIdx - SNIPPET_BEFORE);
+    const end = Math.min(post.content.length, firstIdx + SNIPPET_AFTER);
+    const raw = post.content.slice(start, end).replace(/\s+/g, ' ').trim();
+    return `${start > 0 ? '…' : ''}${raw}${end < post.content.length ? '…' : ''}`;
+  };
+
+  const scorePost = (post, words, queryLower) => {
+    let score = 0;
+    if (post.titleLower === queryLower) score += 50;
+    if (words.length > 1 && post.titleLower.includes(queryLower)) score += 20;
+    for (const word of words) {
+      if (post.titleLower.includes(word)) {
+        score += 100;
+        if (post.titleLower.startsWith(word)) score += 30;
+      }
+      if (post.tagsLower.some(tag => tag === word)) {
+        score += 50;
+      } else if (post.tagsLower.some(tag => tag.includes(word))) {
+        score += 35;
+      }
+      if (post.summaryLower.includes(word)) score += 15;
+      if (post.contentLower.includes(word)) score += 5;
+    }
+    return score;
+  };
+
+  const setActiveIndex = nextIndex => {
+    const items = results.children;
+    if (!items.length || nextIndex < 0 || nextIndex >= items.length) {
+      activeIndex = -1;
+      for (let i = 0; i < items.length; i += 1) {
+        items[i].classList.toggle('is-active', false);
+        items[i].setAttribute('aria-selected', 'false');
+      }
+      input.removeAttribute('aria-activedescendant');
+      return;
+    }
+    activeIndex = nextIndex;
+    for (let i = 0; i < items.length; i += 1) {
+      const isActive = i === activeIndex;
+      items[i].classList.toggle('is-active', isActive);
+      items[i].setAttribute('aria-selected', String(isActive));
+      if (isActive) {
+        input.setAttribute('aria-activedescendant', items[i].id);
+        if (typeof items[i].scrollIntoView === 'function') {
+          items[i].scrollIntoView({ block: 'nearest' });
+        }
+      }
+    }
+  };
+
+  const clearDebounce = () => {
+    if (debounceTimer !== undefined && typeof clearTimeout === 'function') {
+      clearTimeout(debounceTimer);
+    }
+    debounceTimer = undefined;
+  };
 
   const loadIndex = () => {
     if (posts) return Promise.resolve(posts);
@@ -25,7 +131,15 @@
           !Array.isArray(post.tags) || post.tags.some(tag => typeof tag !== 'string'))) {
           throw new Error('Invalid search index');
         }
-        posts = data.map(post => ({ ...post, searchText: `${post.title} ${post.tags.join(' ')} ${post.summary} ${post.content}`.toLocaleLowerCase() }));
+        posts = data.map(post => ({
+          ...post,
+          titleLower: post.title.toLocaleLowerCase(),
+          tagsLower: post.tags.map(tag => tag.toLocaleLowerCase()),
+          summaryLower: post.summary.toLocaleLowerCase(),
+          contentLower: post.content.toLocaleLowerCase(),
+          sortDate: post.lastmod || post.date || '',
+          searchText: `${post.title} ${post.tags.join(' ')} ${post.summary} ${post.content}`.toLocaleLowerCase()
+        }));
         return posts;
       }).finally(() => { indexRequest = undefined; });
     }
@@ -33,22 +147,38 @@
   };
 
   const renderMatches = loadedPosts => {
-    const words = input.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    const queryLower = input.value.trim().toLocaleLowerCase();
+    const words = queryLower.split(/\s+/).filter(Boolean);
     results.replaceChildren();
+    setActiveIndex(-1);
     if (!words.length) {
       status.textContent = '輸入關鍵字，探索所有筆記。';
       return;
     }
-    const matches = loadedPosts.filter(post => words.every(word => post.searchText.includes(word)));
-    status.textContent = matches.length ? `找到 ${matches.length} 個任務` : '尚未找到任務，試試其他技能或關鍵字。';
-    matches.forEach(post => {
+    const matches = loadedPosts
+      .filter(post => words.every(word => post.searchText.includes(word)))
+      .map(post => ({ post, score: scorePost(post, words, queryLower) }))
+      .sort((a, b) => b.score - a.score || b.post.sortDate.localeCompare(a.post.sortDate));
+
+    if (!matches.length) {
+      status.textContent = '尚未找到任務，試試其他技能或關鍵字。';
+      return;
+    }
+    status.textContent = matches.length > MAX_RESULTS
+      ? `找到 ${matches.length} 筆，顯示前 ${MAX_RESULTS} 筆`
+      : `找到 ${matches.length} 個任務`;
+
+    const matcher = buildMatcher(words);
+    matches.slice(0, MAX_RESULTS).forEach(({ post }, index) => {
       const link = document.createElement('a');
       link.className = 'search-result';
+      link.id = `search-result-${index}`;
       link.href = post.url;
+      link.setAttribute('aria-selected', 'false');
       const title = document.createElement('strong');
-      title.textContent = post.title;
+      appendHighlighted(title, post.title, matcher);
       const description = document.createElement('span');
-      description.textContent = post.summary;
+      appendHighlighted(description, extractSnippet(post, words), matcher);
       const meta = document.createElement('small');
       const dates = `更新 ${post.lastmod || post.date}`;
       meta.textContent = `${dates}${post.tags.length ? ` · ${post.tags.join(' / ')}` : ''}`;
@@ -60,6 +190,7 @@
   const updateSearch = async () => {
     const revision = ++searchRevision;
     results.replaceChildren();
+    setActiveIndex(-1);
     results.setAttribute('aria-busy', 'true');
     retry.hidden = true;
     status.textContent = '正在載入筆記…';
@@ -76,7 +207,21 @@
     }
   };
 
+  const scheduleSearch = event => {
+    clearDebounce();
+    if (activeIndex >= 0) setActiveIndex(-1);
+    if (!input.value.trim() || typeof setTimeout !== 'function' || event?.isTrusted === false) {
+      updateSearch();
+      return;
+    }
+    debounceTimer = setTimeout(() => {
+      debounceTimer = undefined;
+      updateSearch();
+    }, DEBOUNCE_MS);
+  };
+
   const openSearch = trigger => {
+    clearDebounce();
     if (!dialog.open) {
       searchOpener = trigger || document.activeElement;
       dialog.showModal();
@@ -85,7 +230,9 @@
     updateSearch();
   };
   const restoreSearchFocus = () => {
+    clearDebounce();
     ++searchRevision;
+    setActiveIndex(-1);
     results.setAttribute('aria-busy', 'false');
     if (searchOpener?.isConnected) searchOpener.focus({ preventScroll: true });
     searchOpener = undefined;
@@ -105,9 +252,35 @@
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeSearch();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && dialog.open) {
+    // Some IMEs report 229 on the confirmation key after compositionend.
+    if (event.isComposing || event.keyCode === 229) return;
+    if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') {
       event.preventDefault();
-      closeSearch();
+      openSearch();
+      return;
+    }
+    if (dialog.open) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeSearch();
+        return;
+      }
+      if (event.target !== input) return;
+      if (event.key === 'ArrowDown' && results.children.length) {
+        event.preventDefault();
+        setActiveIndex(activeIndex < results.children.length - 1 ? activeIndex + 1 : 0);
+        return;
+      }
+      if (event.key === 'ArrowUp' && results.children.length) {
+        event.preventDefault();
+        setActiveIndex(activeIndex > 0 ? activeIndex - 1 : results.children.length - 1);
+        return;
+      }
+      if (event.key === 'Enter' && activeIndex >= 0 && results.children[activeIndex]) {
+        event.preventDefault();
+        results.children[activeIndex].click();
+        return;
+      }
       return;
     }
     if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target.closest('input, textarea, select, [contenteditable]')) {
@@ -115,8 +288,8 @@
       openSearch();
     }
   });
-  input.addEventListener('input', updateSearch);
-  retry.addEventListener('click', () => { input.focus(); updateSearch(); });
+  input.addEventListener('input', scheduleSearch);
+  retry.addEventListener('click', () => { clearDebounce(); input.focus(); updateSearch(); });
 
   const closeMenu = (restoreFocus = false) => {
     if (menu.getAttribute('aria-expanded') !== 'true') return;
