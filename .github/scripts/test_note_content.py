@@ -1,8 +1,8 @@
 """Ensure new notes cannot bypass manifest coverage or exact pagination checks."""
 import importlib.util
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 spec = importlib.util.spec_from_file_location(
     'note_content', Path(__file__).with_name('check-note-content.py'))
@@ -34,9 +34,19 @@ class NoteContentTests(unittest.TestCase):
             for number, size in enumerate(notes.pagination_sizes(count), 1):
                 p = root / section / ('index.html' if number == 1 else f'page/{number}/index.html')
                 p.parent.mkdir(parents=True, exist_ok=True)
-                p.write_text('<article class="quest-card"></article>' * size)
+                jump = '' if section else '<a href="#quests">閱讀筆記</a>'
+                p.write_text(jump + '<article class="quest-card"></article>' * size)
                 pages[p.resolve()] = notes.Page(p.read_text())
         return pages
+
+    def test_home_page_two_must_link_to_its_own_journal(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pages = self.fixture(root, 11)
+            p = root / 'page/2/index.html'
+            pages[p.resolve()] = notes.Page(p.read_text().replace('href="#quests"', 'href="/blog/#quests"'))
+            with self.assertRaisesRegex(ValueError, 'home page 2: missing same-page link'):
+                notes.check_pagination(root, pages, 11)
 
     def test_partial_last_page_requires_exact_card_count(self):
         with tempfile.TemporaryDirectory() as directory:

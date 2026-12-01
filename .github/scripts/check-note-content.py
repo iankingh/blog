@@ -6,11 +6,11 @@ This checks structure and links, not the accuracy of every technical statement.
 """
 import argparse
 import json
-from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
-from urllib.parse import urlsplit, unquote, urljoin
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -78,6 +78,8 @@ def check_pagination(site, pages, note_count):
             p = site / section / ('index.html' if number == 1 else f'page/{number}/index.html')
             if not p.exists() or len(pages[p.resolve()].cards) != expected:
                 fail(f'{section or "home"} page {number}: expected {expected} quest cards')
+            if not section and '#quests' not in pages[p.resolve()].links:
+                fail(f'home page {number}: missing same-page link to #quests')
         for p in (site / section / 'page').glob('*/index.html'):
             if p.parent.name.isdigit() and int(p.parent.name) > len(sizes):
                 fail(f'{section or "home"}: unexpected page {p.parent.name}')
@@ -106,15 +108,12 @@ def check_site(site, note_count):
                 continue
             relative = unquote(url.path[len('/blog/'):])
             target = (site / relative).resolve()
-            if target.is_dir():
+            if target.is_dir() or (not target.exists() and not target.suffix):
                 target = target / 'index.html'
-            elif not target.exists() and not target.suffix:
-                target = target / 'index.html'
-            if not target.exists():
+            missing_anchor = (url.fragment and target.suffix == '.html' and target in pages
+                              and unquote(url.fragment) not in pages[target].ids)
+            if not target.exists() or missing_anchor:
                 broken.append((str(filename.relative_to(site.resolve())), raw))
-            elif url.fragment and target.suffix == '.html' and target in pages:
-                if unquote(url.fragment) not in pages[target].ids:
-                    broken.append((str(filename.relative_to(site.resolve())), raw))
     if broken:
         fail('Broken internal links/assets/anchors:\n' + '\n'.join(map(str, sorted(set(broken))[:50])))
     check_pagination(site, pages, note_count)
@@ -132,15 +131,15 @@ def main():
     for row in rows:
         p = ROOT / row['path']
         text = p.read_text()
-        match = re.match(r'\A---\n(.*?)\n---\n(.*)\Z', text, re.S)
+        match = re.match(r'\A---\n(.*?)\n---\n(.*)\Z', text, re.DOTALL)
         if not match:
             fail(f'{p}: invalid front matter boundary')
         front, body = match.groups()
         for key in ('title', 'description', 'date', 'lastmod', 'categories', 'tags'):
-            value = re.search(r'^' + key + r':[^\n]*', front, re.M)
+            value = re.search(r'^' + key + r':[^\n]*', front, re.MULTILINE)
             if not value or (key in ('title', 'description') and re.search(r':\s*[\"\']{2}\s*$', value[0])):
                 fail(f'{p}: missing {key}')
-        date = re.search(r'^date:\s*(.*)$', front, re.M)[1].strip('"\'')
+        date = re.search(r'^date:\s*(.*)$', front, re.MULTILINE)[1].strip('"\'')
         if date != row['originalDate']:
             fail(f'{p}: original publication date changed')
         if row['title'] not in front:
@@ -149,29 +148,29 @@ def main():
             if source not in body:
                 fail(f'{p}: original reference removed: {source}')
         prose = fences(body, row['path'])
-        if re.search(r'^## 查核範圍\s*$|^### 原始筆記(?:保留的來源|的其他連結)\s*$', prose, re.M):
+        if re.search(r'^## 查核範圍\s*$|^### 原始筆記(?:保留的來源|的其他連結)\s*$', prose, re.MULTILINE):
             fail(f'{p}: validation/source bookkeeping belongs in docs, not article sections')
         if '/note-review' in prose:
             fail(f'{p}: retired note-review page is still linked')
-        if len(re.findall(r'^## 參考資料\s*$', prose, re.M)) != 1:
+        if len(re.findall(r'^## 參考資料\s*$', prose, re.MULTILINE)) != 1:
             fail(f'{p}: expected one reference section')
         bibliography = prose.split('## 參考資料', 1)[1]
-        urls = re.findall(r'^- .*?\]\((https?://[^\s]+)\)', bibliography, re.M)
+        urls = re.findall(r'^- .*?\]\((https?://[^\s]+)\)', bibliography, re.MULTILINE)
         if len(urls) != len(set(urls)):
             fail(f'{p}: duplicate URLs in reference list')
-        lastmod = re.search(r'^lastmod:\s*(.*)$', front, re.M)[1].strip('"\'')
+        lastmod = re.search(r'^lastmod:\s*(.*)$', front, re.MULTILINE)[1].strip('"\'')
         if lastmod.split('T')[0] != row['lastmod']:
             fail(f'{p}: lastmod date differs from the manifest')
         if row.get('presentationUpdatedAt') and lastmod != row['presentationUpdatedAt']:
             fail(f'{p}: presentation revision time differs from lastmod')
-        if re.search(r'^(?:<<<<<<<|=======|>>>>>>>|#+\s*(?:TODO|TBD|待補|未完成)\s*$)', prose, re.M):
+        if re.search(r'^(?:<<<<<<<|=======|>>>>>>>|#+\s*(?:TODO|TBD|待補|未完成)\s*$)', prose, re.MULTILINE):
             fail(f'{p}: conflict/template marker')
         if '適用' not in prose or not row['context'] or not row['sources'] or not row['verification']:
             fail(f'{p}: missing context/source/validation scope')
         for reference in re.findall(r'{{< ref "([^"]+)" >}}', prose):
             if not (ROOT / 'content' / reference.lstrip('/')).exists():
                 fail(f'{p}: unresolved ref {reference}')
-        if not row['published'] or row['status'] != 'complete' or not re.search(r'^draft:\s*false\s*$', front, re.M):
+        if not row['published'] or row['status'] != 'complete' or not re.search(r'^draft:\s*false\s*$', front, re.MULTILINE):
             fail(f'{p}: review or publication incomplete')
     print(f'PASS {len(rows)} manifest entries: dates retained, summaries/context/sources, code fences and refs')
     if args.site:

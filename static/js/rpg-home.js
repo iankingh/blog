@@ -209,6 +209,7 @@
 
   const scheduleSearch = event => {
     clearDebounce();
+    if (activeIndex >= 0) setActiveIndex(-1);
     if (!input.value.trim() || typeof setTimeout !== 'function' || event?.isTrusted === false) {
       updateSearch();
       return;
@@ -251,6 +252,8 @@
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeSearch();
   });
   document.addEventListener('keydown', event => {
+    // Some IMEs report 229 on the confirmation key after compositionend.
+    if (event.isComposing || event.keyCode === 229) return;
     if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       openSearch();
@@ -262,6 +265,7 @@
         closeSearch();
         return;
       }
+      if (event.target !== input) return;
       if (event.key === 'ArrowDown' && results.children.length) {
         event.preventDefault();
         setActiveIndex(activeIndex < results.children.length - 1 ? activeIndex + 1 : 0);

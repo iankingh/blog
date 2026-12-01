@@ -213,6 +213,23 @@ const marksOf = el => el.children.filter(child => child.tagName === 'MARK').map(
   assert(keys.results.children[1].classList.contains('is-active'));
   keys.document.dispatch('keydown', { key: 'ArrowUp', target: keys.input });
   assert(keys.results.children[0].classList.contains('is-active'));
+  for (const target of [keys.close, keys.results.children[1]]) {
+    target.focus();
+    for (const key of ['ArrowDown', 'ArrowUp', 'Enter']) {
+      const event = keys.document.dispatch('keydown', { key, target });
+      assert(!event.defaultPrevented, `${key} must retain its native behavior on ${target.tagName}`);
+    }
+    assert.equal(keys.results.children[0].clicked, 0);
+  }
+  keys.input.focus();
+  for (const ime of [{ isComposing: true }, { isComposing: false, keyCode: 229 }]) {
+    for (const key of ['ArrowDown', 'ArrowUp', 'Enter', 'Escape']) {
+      const event = keys.document.dispatch('keydown', { key, target: keys.input, ...ime });
+      assert(!event.defaultPrevented, `IME must handle ${key} during composition`);
+    }
+    assert(keys.dialog.open);
+    assert.equal(keys.results.children[0].clicked, 0);
+  }
   keys.document.dispatch('keydown', { key: 'Enter', target: keys.input });
   assert.equal(keys.results.children[0].clicked, 1, 'Enter must activate the highlighted result');
   keys.document.dispatch('keydown', { key: 'Escape', target: keys.input });
@@ -245,6 +262,11 @@ const marksOf = el => el.children.filter(child => child.tagName === 'MARK').map(
   onlyTimer.fn();
   await tick();
   assert.equal(debounced.results.children.length, 1);
+  debounced.document.dispatch('keydown', { key: 'ArrowDown', target: debounced.input });
+  type(debounced, 'Other筆', { isTrusted: true });
+  const confirm = debounced.document.dispatch('keydown', { key: 'Enter', target: debounced.input });
+  assert(!confirm.defaultPrevented, 'Editing a query must release the previous result before debounce completes');
+  assert.equal(debounced.results.children[0].clicked, 0);
   type(debounced, '   ', { isTrusted: true });
   await tick();
   assert.equal(scheduled.size, 0, 'Clearing input must not be delayed by debounce');
