@@ -65,6 +65,17 @@ def validate_manifest_paths(rows, actual):
     if not paths or len(paths) != len(set(paths)) or set(paths) != actual:
         fail('Manifest must cover every note exactly once')
 
+def check_revision_date(front, row):
+    field = re.search(r'^lastmod:[ \t]*(.*)$', front, re.MULTILINE)
+    lastmod = field[1].strip().strip('"\'') if field else None
+    if field and not lastmod:
+        fail(f'{row["path"]}: empty lastmod')
+    revision_day = lastmod.split('T')[0] if lastmod else None
+    if revision_day != row.get('lastmod'):
+        fail(f'{row["path"]}: lastmod date differs from the manifest')
+    if row.get('presentationUpdatedAt') and lastmod != row['presentationUpdatedAt']:
+        fail(f'{row["path"]}: presentation revision time differs from lastmod')
+
 def pagination_sizes(note_count, page_size=10):
     if note_count <= 0 or page_size <= 0:
         fail('Note count and page size must be positive')
@@ -97,6 +108,7 @@ def check_site(site, note_count):
             or not {note['url'] for note in entries}.issubset(xml_urls)):
         fail('XML search index must contain every published note at its original URL')
     pages = {p.resolve(): Page(p.read_text()) for p in site.rglob('*.html')}
+    site_entries = {entry.name for entry in site.iterdir()}
     broken = []
     for filename, page in pages.items():
         base = 'https://iankingh.github.io/blog/' + str(filename.relative_to(site.resolve())).replace('index.html', '')
@@ -104,7 +116,13 @@ def check_site(site, note_count):
             if raw.startswith(('mailto:', 'tel:', 'data:', 'javascript:')):
                 continue
             url = urlsplit(urljoin(base, raw))
-            if url.netloc != 'iankingh.github.io' or not url.path.startswith('/blog/'):
+            if url.hostname != 'iankingh.github.io':
+                continue
+            if not url.path.startswith('/blog/'):
+                # Absolute links can intentionally point to the profile or another Pages project.
+                first_segment = unquote(url.path).strip('/').partition('/')[0]
+                if not urlsplit(raw).netloc or first_segment in site_entries:
+                    broken.append((str(filename.relative_to(site.resolve())), raw, 'missing /blog/ prefix'))
                 continue
             relative = unquote(url.path[len('/blog/'):])
             target = (site / relative).resolve()
@@ -135,7 +153,7 @@ def main():
         if not match:
             fail(f'{p}: invalid front matter boundary')
         front, body = match.groups()
-        for key in ('title', 'description', 'date', 'lastmod', 'categories', 'tags'):
+        for key in ('title', 'description', 'date', 'categories', 'tags'):
             value = re.search(r'^' + key + r':[^\n]*', front, re.MULTILINE)
             if not value or (key in ('title', 'description') and re.search(r':\s*[\"\']{2}\s*$', value[0])):
                 fail(f'{p}: missing {key}')
@@ -158,11 +176,7 @@ def main():
         urls = re.findall(r'^- .*?\]\((https?://[^\s]+)\)', bibliography, re.MULTILINE)
         if len(urls) != len(set(urls)):
             fail(f'{p}: duplicate URLs in reference list')
-        lastmod = re.search(r'^lastmod:\s*(.*)$', front, re.MULTILINE)[1].strip('"\'')
-        if lastmod.split('T')[0] != row['lastmod']:
-            fail(f'{p}: lastmod date differs from the manifest')
-        if row.get('presentationUpdatedAt') and lastmod != row['presentationUpdatedAt']:
-            fail(f'{p}: presentation revision time differs from lastmod')
+        check_revision_date(front, row)
         if re.search(r'^(?:<<<<<<<|=======|>>>>>>>|#+\s*(?:TODO|TBD|待補|未完成)\s*$)', prose, re.MULTILINE):
             fail(f'{p}: conflict/template marker')
         if '適用' not in prose or not row['context'] or not row['sources'] or not row['verification']:

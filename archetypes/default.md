@@ -6,49 +6,20 @@ description: ""
 # lastmod: 2026-10-05T21:00:00+08:00
 # 精選文章可加入正整數，數字越小越靠前；一般筆記不需此欄位。
 # featuredOrder: 1
-categories:
-- "筆記"
-tags:
-- "tag1"
-- "tag2"
+categories: []
+tags: []
 toc: true
 draft: true
 ---
 
-<!-- 簡介 -->
-<!--more-->
-## 前言（各章節）
+## 適用情境
 
-### 環境
+<!-- 說明讀者遇到的問題，以及適用的版本或環境。 -->
 
-- java版本:
-- 後端框架：Spring Boot
-- 前端框架：Angular
-- 資料庫  ：MySQL
-- 專案管理：Maven
-- 開發工具：Visual Studio Code
-- 開發環境：Windows
+## 正文
 
-## 用 H2 作為各章節的標題
+<!-- 將本節改為符合主題的標題，寫下做法與實際結果。 -->
 
-### 用 H3作為各章節的分段
+## 參考資料
 
-## 標題2
-
-### 標題2-2-2
-
-## 程式碼
-
-### 程式碼的部分
-
-**ex.**
-
-```javascript
-const s = "範本應用"
-alert(s);
-```
-
-## Summary
-
-## 參考
-
+<!-- 列出實際引用的來源與連結。 -->

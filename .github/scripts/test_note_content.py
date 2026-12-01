@@ -11,6 +11,27 @@ spec.loader.exec_module(notes)
 
 
 class NoteContentTests(unittest.TestCase):
+    def test_first_publication_and_recorded_revision(self):
+        front = 'date: 2024-02-01\n# lastmod: optional\n'
+        row = {'path': 'note.md'}
+        notes.check_revision_date(front, row)
+        notes.check_revision_date(front, dict(row, lastmod=None))
+        for revision in ('2024-03-02', '"2024-03-02T21:35:00+08:00"'):
+            with self.subTest(revision=revision):
+                notes.check_revision_date(front + 'lastmod: ' + revision, dict(row, lastmod='2024-03-02'))
+
+    def test_revision_requires_matching_article_and_manifest(self):
+        row = {'path': 'note.md', 'lastmod': '2024-03-02'}
+        for front, record in [
+            ('', row),
+            ('lastmod: 2024-03-01', row),
+            ('lastmod: 2024-03-02', {'path': 'note.md'}),
+            ('lastmod:  \ndraft: false', {'path': 'note.md'}),
+            ('lastmod: 2024-03-02', dict(row, presentationUpdatedAt='2024-03-02T12:45:00+08:00')),
+        ]:
+            with self.subTest(front=front, record=record), self.assertRaisesRegex(ValueError, 'lastmod'):
+                notes.check_revision_date(front, record)
+
     def test_manifest_requires_exact_unique_coverage(self):
         actual = {'a.md', 'b.md'}
         notes.validate_manifest_paths([{'path': p} for p in sorted(actual)], actual)
@@ -80,6 +101,32 @@ class NoteContentTests(unittest.TestCase):
                 '<search><entry><url>/post/note/</url></entry></search>')
             with self.assertRaisesRegex(ValueError, 'XML search index'):
                 notes.check_site(root, 1)
+
+    def test_generated_links_respect_project_base_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.fixture(root, 1)
+            (root / 'search-index.json').write_text('[{"url":"/blog/post/note/"}]')
+            (root / 'searchindexes.xml').write_text('<search><entry><url>/blog/post/note/</url></entry></search>')
+            (root / 'images').mkdir()
+            (root / 'images/note.png').touch()
+            note = root / 'post/note/index.html'
+            note.parent.mkdir()
+            home = root / 'index.html'
+            home.write_text(home.read_text() + '<div id="quests"></div><a href="/blog/post/note/">筆記</a>')
+            valid = ('<a href="https://iankingh.github.io/">作者首頁</a>'
+                     '<a href="https://iankingh.github.io/another-project/">其他專案</a>'
+                     '<a href="https://example.org/post/note/">來源</a>'
+                     '<img alt="範例" src="../../images/note.png">')
+            note.write_text(valid)
+            notes.check_site(root, 1)
+            for link in ('<a href="/post/missing/">筆記</a>', '<img alt="" src="/images/note.png">',
+                         '<a href="https://iankingh.github.io/post/note/">筆記</a>',
+                         '<a href="../../../post/note/">筆記</a>'):
+                with self.subTest(link=link):
+                    note.write_text(valid + link)
+                    with self.assertRaisesRegex(ValueError, 'missing /blog/ prefix'):
+                        notes.check_site(root, 1)
 
     def test_search_requires_exact_count_and_unique_urls(self):
         import json

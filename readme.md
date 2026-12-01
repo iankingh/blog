@@ -2,15 +2,26 @@
 
 這是 `https://iankingh.github.io/blog/` 的 Hugo 原始碼，內容以繁體中文技術筆記為主。本站的 RPG 冒險面板由 Hugo Extended 直接建置。
 
-## 專案關係
+## 本機預覽
 
-- 本儲存庫的 `main` 分支保存網站設定、文章與版面。
-- `public/` 是 Hugo 預設的本機建置輸出，已由 `.gitignore` 排除；正式部署使用暫存產物。
-- [`iankingh/hugo-theme-next-starter`](https://github.com/iankingh/hugo-theme-next-starter) 是可重用的主題範例，不是此站的部署來源。
-- [`iankingh/iankingh.github.io`](https://github.com/iankingh/iankingh.github.io) 的根頁面會將瀏覽器導向本部落格。
-- [`iankingh/iankingh`](https://github.com/iankingh/iankingh) 是 GitHub 個人檔案 README，並非網站建置的一部分。
+預覽與建置需要 Hugo Extended 0.167.0 以上。完整驗證另需 Git、Python 3 與 Node.js 26.13.0 LTS。Hugo 部署版本見 [部署工作流程](.github/workflows/deploy.yml)，Node.js 版本見 [.nvmrc](.nvmrc)。
 
-## AI 開發與統一驗證
+```bash
+git clone https://github.com/iankingh/blog.git
+cd blog
+hugo server -D
+```
+
+開啟終端顯示的網址，通常是 `http://localhost:1313/blog/`。`-D` 會包含草稿。只需建置時，執行 `hugo --minify --destination .local-public`。Git 會忽略 `public/`、`.local-public/`、`.hugo_build.lock` 與 `resources/_gen/`。
+
+## 撰寫與發布文章
+
+1. 在儲存庫根目錄執行 `hugo new content/post/other/my-note.md`，將分類與檔名換成文章主題。新檔預設為草稿，用 `hugo server -D` 預覽。
+2. 填妥標題、摘要（`description`）、分類、標籤、適用情境、正文與參考資料。站內文章連結使用 Hugo `ref` 或 `relref`。
+3. 在 [逐篇檢核清單](docs/note-review.json) 新增一筆。用 `path`、`title`、`originalDate` 對應文章路徑、標題與原始 `date`，並填寫 `context`、`sources` 與 `verification`，記下實際查核範圍。首次發布時，文章與清單都省略 `lastmod`。日後實際修訂時，保留 `date`，在文章填寫 `lastmod`，並將同一天以 `YYYY-MM-DD` 記入清單。
+4. 完成適用的教學驗證後，把文章設為 `draft: false`，清單設為 `published: true`、`status: "complete"`，再執行下方的整站驗證。PR 與部署會檢查 `content/post/` 的每篇筆記，留有草稿或缺少清單紀錄都會失敗。
+
+## 驗證網站
 
 共用開發入口見 [AGENTS.md](AGENTS.md)，多步驟任務與失敗恢復見
 [Harness 操作指南](docs/harness/README.md) 及 [任務範本](docs/harness/task-template.md)。
@@ -24,43 +35,13 @@ python3 .github/scripts/verify-blog.py
 PR 與部署的 build job 使用相同入口。Java／Spring／Vue／Angular 教學範例與瀏覽器外觀
 仍需依變更另做適用驗證，詳見 [隔離範例驗證](docs/verification/README.md)。
 
-## 環境需求
+## 專案關係
 
-- 預覽與建置只需要 Hugo **Extended 0.167.0 以上**，目前部署固定使用 `0.167.0`。
-- 完整驗證另需 Git、Python 3 與 Node.js **26.13.0 LTS（Lithium）**。重建 Pele 靜態資源時使用 npm 11.20.0。
-
-此 Hugo 版本包含文章渲染與主題檔案存取的安全修正。建議本機使用與
-`.github/workflows/deploy.yml` 相同的 Hugo Extended 版本。
-舊版 Hugo 會在建置時報錯，避免誤用尚未修補的版本發布。
-
-## 取得原始碼
-
-```bash
-git clone https://github.com/iankingh/blog.git
-cd blog
-```
-
-## 預覽與建置
-
-```bash
-# 包含草稿的本機預覽
-hugo server -D
-```
-
-網站的 `baseURL` 含有 `/blog/`，預覽網址通常是
-`http://localhost:1313/blog/`；請以 Hugo 啟動時顯示的網址為準。
-
-```bash
-# 與自動部署相同的壓縮建置；使用獨立的本機輸出目錄
-hugo --minify --destination .local-public
-
-# 驗證完成後移除本機輸出
-rm -rf .local-public
-```
-
-直接執行 `hugo` 會把預設輸出寫到 `public/`。`public/` 與 `.local-public/`
-都是可重新產生且由 Git 忽略的本機輸出，一般維護與部署不需提交。
-`.hugo_build.lock` 與 `resources/_gen/` 同樣是 Hugo 執行時產物，不納入版本控制。
+- 本儲存庫的 `main` 分支保存網站設定、文章與版面。
+- `public/` 是 Hugo 預設的本機建置輸出，已由 `.gitignore` 排除；正式部署使用暫存產物。
+- [`iankingh/hugo-theme-next-starter`](https://github.com/iankingh/hugo-theme-next-starter) 是可重用的主題範例，不是此站的部署來源。
+- [`iankingh/iankingh.github.io`](https://github.com/iankingh/iankingh.github.io) 的根頁面會將瀏覽器導向本部落格。
+- [`iankingh/iankingh`](https://github.com/iankingh/iankingh) 是 GitHub 個人檔案 README，並非網站建置的一部分。
 
 ## 內容與設定
 
@@ -73,7 +54,6 @@ rm -rf .local-public
 - `layouts/`：本站版面、Markdown 渲染模板與共用 partial。
 - `static/`：圖片、JavaScript 等直接複製的靜態資源。
 - `assets/css/` 存放 RPG 樣式原始檔。共用頁首 `layouts/_partials/rpg/head.html` 將六份共用樣式（含 `assets/css/rpg-ux.css`）合併、壓縮，並在輸出檔名加入內容雜湊。首頁與其分頁另由 `layouts/home.html` 載入獨立壓縮、帶內容雜湊的 `assets/css/rpg-home-polish.css`。
-- `i18n/zh-tw.yaml`：繁體中文翻譯覆寫。
 
 ### Markdown 原始 HTML 信任邊界
 
@@ -95,7 +75,7 @@ rm -rf .local-public
 圖表配合晝夜主題與容器寬度；原始碼可展開，腳本未載入或個別圖表繪製失敗時仍可閱讀。
 只有實際含圖表的文章載入 `static/lib/pele/` 的同源腳本，CSP 與 Goldmark unsafe 不需調整。
 
-根目錄的 npm 依賴只用於維護瀏覽器資源，與 `docs/verification/` 的教學驗證環境分開。
+重建使用 npm 11.20.0。根目錄的 npm 依賴只用於維護瀏覽器資源，與 `docs/verification/` 的教學驗證環境分開。
 一般 Hugo 建置使用已提交的靜態檔，不需要執行 npm 或連接 CDN。重建固定版本資源：
 
 ```bash
@@ -150,16 +130,14 @@ Java 技能卡依序收錄多型、HikariPool 與 DecimalFormat。三篇的範�
 
 ### 全部筆記的內容維護
 
-`content/post/` 的 130 篇筆記已逐篇整理，原 57 篇草稿在內容與適用驗證完成後公開。保留原始 `date`、檔案路徑與文章網址；`lastmod` 記錄實際內容修訂日期。教學、排錯、清單與閱讀筆記按用途整理，不要求所有文章套同一組章節。
-
 - [逐篇檢核清單](docs/note-review.json)：原公開狀態、原發布日期、缺漏、修訂項目、版本情境、來源與實際驗證範圍。
-- [整理與驗證報告](docs/note-review.md)：130 篇結果與平台限制，僅留存在專案內，不產生站內頁面。
+- [整理與驗證報告](docs/note-review.md)：歷次整理的篇數、實測結果與平台限制。
 - [來源網址檢查](docs/source-checks.json)：記錄 HTTP 狀態。成功開啟只證明入口可讀，不能取代技術內容查核；保留的失效／逾時來源明確列於報告。
 - [隔離範例重跑方式](docs/verification/README.md)：固定 npm 鎖檔、Java／Python／Git 及 Spring 測試。
 
 修改文章時先確認技術版本與原情境，增加官方來源與可觀察的結果，舊版另標替代路線。程式碼註明語言，不保留空白範例、合併衝突或待補標題。文章間連結使用 Hugo `ref`，草稿完成內容及可適用的驗證後才改 `draft: false`；平台未實測時如實標記，不把模擬當成實機。文章只保留與操作相關的限制；制式查核範圍留在內部紀錄。參考資料統一為單一區塊，官方文件在前，再列其他來源；合併相同網址並保留說明。
 
-Vue 00 是環境與系列目錄，15 是路由共同骨架；各章包含先備條件和前後章連結。Java 00–04 的基礎練習與多型／格式／連線池排錯也互相連結。新增文章時須同步維護檢核清單；130 是 2026-10-07 整理基線；2026-10-20 新增兩篇 Fred 影片筆記後為 132 篇，2026-10-25 新增 AI Skills 技能目錄後為 133 篇，2026-10-26 新增 Pele／Obsidian 使用筆記後為 134 篇，2026-10-30 新增 npm 鎖檔設定筆記後為 135 篇，2026-10-31 新增 Skills 清單與 ub-mode、pstack 教學後為 138 篇。檢查器從完整且不重複的檢核清單推導預期筆數與頁數，仍要求每頁最多 10 篇，尾頁核對實際剩餘篇數。
+Vue 00 是環境與系列目錄，15 是路由共同骨架；各章包含先備條件和前後章連結。Java 00–04 的基礎練習與多型／格式／連線池排錯也互相連結。檢查器從完整且不重複的檢核清單推導預期筆數與頁數，仍要求每頁最多 10 篇，尾頁核對實際剩餘篇數。
 
 ```bash
 python3 .github/scripts/check-note-content.py
@@ -169,25 +147,11 @@ hugo --minify --destination /tmp/blog-review-output
 python3 .github/scripts/check-note-content.py --site /tmp/blog-review-output
 ```
 
-### 正式部署與版本查核紀錄
-
-推送 `main` 或手動啟動部署後，工作流程先建置、檢查內容／搜尋／安全，再發布至 `gh-pages`。部署不取消進行中的工作；即使產物相同也建立帶有來源 SHA 的產物提交，以確認每次發布的來源。查核紀錄只留在專案，不產生獨立的站內查核頁面。
-
-發布後每 15 秒查詢 GitHub Pages 建置，最多等待 10 分鐘；必須是本次 `gh-pages` SHA 的 `built` 結果才建立 Tag／Release。Tag 為 `deploy-YYYYMMDD-<run_id>`，日期使用原工作流程啟動時間的臺灣日期，指向本次來源 SHA；重跑跨日也沿用同一 Tag。既有 Tag 指向其他 SHA 時失敗，不覆寫版本。
-
-Release 提供正式站台、來源提交、站台產物提交、工作流程，以及該來源 SHA 下的完整報告和 JSON 證據。本次建置檢查與既有技術查核分開列出，沒有宣稱每次部署重跑所有技術範例。Pages 失敗／逾時不建立 Release；Release 建立失敗會回報部署工作流程失敗，但已更新的站台不會回滾，可重跑恢復。已有相同 SHA 的正式 Release 時直接沿用；僅有 Tag 的情況可補建 Release。
-
-此流程從下一次正式部署開始留存，不補建歷史版本。GitHub Actions 的部署 job 使用 `contents: write`、`pages: read` 與 `actions: read` 權限，憑證只從 `GH_TOKEN` 環境變數取得。模擬測試不連 GitHub，也不建立任何版本：
-
-```bash
-python3 -m unittest discover -s .github/scripts -p 'test_deployment_release.py'
-```
-
 ### 搜尋摘要與分享圖
 
 共用 metadata 輸出標準 description、Open Graph 與 Twitter card，摘要與圖片共用來源。`params.sharingImage` 指向 1200×630 的 `static/images/ian-java-share.png`；文章可用 `images` 清單中的第一張覆蓋，空清單使用網站預設。支援 static 圖片、文章 bundle 圖片與外部 URL；外部圖不會填入未知的尺寸或 MIME。
 
-分享圖沿用營地插畫，向量來源為 `static/images/ian-java-share.svg`。如已安裝 `sharp`，可重新產生：
+分享圖腳本讀取 [營地插畫](static/images/rpg-camp.svg)，將組合後的向量圖寫入 [.github/assets/ian-java-share.svg](.github/assets/ian-java-share.svg)，再產生網站使用的 PNG。安裝 `sharp` 後可執行下列命令。
 
 ```bash
 node .github/scripts/create-share-card.mjs
@@ -223,34 +187,9 @@ hugo --minify --destination .local-public
 python3 .github/scripts/check-site-security.py .local-public
 ```
 
-建立文章：
-
-```bash
-hugo new content/post/<分類>/<文章名稱>.md
-```
-
-新檔預設為草稿；完成後再將 front matter 的 `draft` 改為 `false`。
-
 ## 部署
 
-推送至 `main` 後，`.github/workflows/deploy.yml` 會：
-
-1. 唯讀的 `build` job 取出原始碼，且不保留 Git 憑證；
-2. 安裝 Hugo Extended `0.167.0`，執行統一驗證入口（含搜尋、Python 測試與 `hugo --minify`）；
-3. 確認生成內容與 HTML 安全檢查通過，上傳建置產物，並保留當輪 report 與 logs；
-4. 獨立 `deploy` job 取出發布腳本、下載通過檢查的產物，發布至 `gh-pages` 分支；
-5. 確認本次 GitHub Pages 建置完成，再自動建立指向來源提交的 Tag／Release。
-
-工作流程也可由 GitHub Actions 頁面手動執行，只有 `main` 能發布。
-僅發布 job 具有 `contents: write`；正式站台產物由工作流程發布，本機建置輸出由 Git 忽略。
-Actions 固定為官方 release 對應的完整 commit SHA，由 Dependabot 每週提出
-更新 PR。Hugo 版本需另外檢查正式 release，升級時同步修改 workflow 與本文件。
-
-本機可用相同的安全檢查：
-
-```bash
-python3 .github/scripts/check-site-security.py .local-public
-```
+推送到 `main` 或從 Actions 手動執行該分支的工作流程後，建置工作會執行整站驗證。部署工作使用通過驗證的產物更新 `gh-pages`，並在 GitHub Pages 確認建置完成後，為對應的來源提交建立 Tag 與 Release。發布條件與重跑行為可查閱[部署工作流程](.github/workflows/deploy.yml)、[版本腳本](.github/scripts/publish-deployment-release.py)與[部署驗證紀錄](docs/note-review.md#呈現調整與版本留存)。
 
 ## 已知注意事項
 
