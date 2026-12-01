@@ -149,6 +149,7 @@
 .article-neighbors small { display: block; color: var(--gold); font-size: 12px; margin-bottom: 7px; }
 .article-neighbors span { font-size: 15px; overflow-wrap: anywhere; }
 .article-comments { padding: 24px; margin-bottom: 25px; }
+[data-comments] [hidden] { display: none; }
 .article-comments h2 { font: 22px var(--serif); margin: 0 0 18px; }
 .article-comments h2 .icon { color: var(--gold); margin-right: 8px; }
 .not-found { text-align: center; padding: 60px 24px; margin-bottom: 30px; }

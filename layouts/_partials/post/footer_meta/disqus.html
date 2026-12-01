@@ -1,5 +1,10 @@
-<!-- 留言區用 -->
-<div id="disqus_thread"></div>
-<script src="{{ partialCached "rpg/asset-url.html" "js/rpg-comments.js" "js/rpg-comments.js" }}" data-shortname="{{ .Site.Config.Services.Disqus.Shortname }}" defer></script>
-<noscript>請啟用 JavaScript，以讀取並發表由 <a href="https://disqus.com/?ref_noscript">Disqus</a> 提供的留言。</noscript>
-<a href="https://disqus.com/" class="dsq-brlink">留言由 <span class="logo-disqus">Disqus</span> 提供</a>
+{{- $guestbook := eq .Layout "guestbook" -}}
+<div data-comments data-shortname="{{ .Site.Config.Services.Disqus.Shortname }}"
+  {{ if $guestbook }}class="guestbook-embed" data-guestbook data-thread-id="{{ .Params.disqusIdentifier }}" data-page-url="{{ .Permalink }}" data-page-title="{{ .Title }}"{{ end }}>
+  <p data-comment-status role="status"{{ if $guestbook }} class="guestbook-status"{{ end }}></p>
+  <button type="button" class="button-secondary{{ if $guestbook }} guestbook-retry{{ end }}" data-comment-load hidden>載入 Disqus 留言</button>
+  <div id="disqus_thread" aria-busy="false"></div>
+  <noscript>請啟用 JavaScript 以讀取留言。</noscript>
+  {{ if $guestbook }}<a class="guestbook-public-link" href="{{ .Site.Params.guestbookURL }}" hidden>前往公開留言板 ↗</a>{{ end }}
+</div>
+<script src="{{ partialCached "rpg/asset-url.html" "js/rpg-comments.js" "js/rpg-comments.js" }}" defer></script>
