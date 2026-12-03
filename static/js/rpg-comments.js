@@ -20,14 +20,14 @@
 
   let timeout;
   let script;
-  button.hidden = false;
-  button.addEventListener('click', () => {
+  function loadComments() {
     if (button.disabled) return;
     if (script) {
       location.reload();
       return;
     }
     button.disabled = true;
+    button.hidden = guestbook;
     status.textContent = '正在載入留言…';
     thread.setAttribute('aria-busy', 'true');
     window.disqus_config = function () {
@@ -53,14 +53,19 @@
       thread.setAttribute('aria-busy', 'false');
       status.textContent = '留言載入失敗。';
       button.textContent = '重試載入留言';
+      button.hidden = false;
       button.disabled = false;
     });
     timeout = setTimeout(() => {
       thread.setAttribute('aria-busy', 'false');
       status.textContent = '留言載入時間較長，你可以繼續等待或重新整理。';
       button.textContent = '重新整理頁面';
+      button.hidden = false;
       button.disabled = false;
     }, 15000);
     document.head.append(script);
-  });
+  }
+  button.addEventListener('click', loadComments);
+  if (guestbook) loadComments();
+  else button.hidden = false;
 })();

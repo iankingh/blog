@@ -42,8 +42,8 @@ function harness({ guestbook = false, hostname = 'example.org', shortname = 'blo
 for (const guestbook of [false, true]) {
   test(guestbook ? 'guestbook keeps the stable identifier' : 'article retains Disqus URL mapping', () => {
     const h = harness({ guestbook });
-    assert.equal(h.requests.length, 0);
-    assert.equal(h.button.hidden, false);
+    assert.equal(h.requests.length, guestbook ? 1 : 0);
+    assert.equal(h.button.hidden, guestbook);
     h.click();
     h.click();
     assert.equal(h.requests.length, 1);
@@ -60,24 +60,28 @@ for (const guestbook of [false, true]) {
   });
 }
 
-test('a failed request can be retried and a slow embed does not load twice', () => {
-  const h = harness();
-  h.click();
-  h.requests[0].dispatchEvent(new Event('error'));
-  assert.equal(h.button.disabled, false);
-  h.click();
-  assert.equal(h.requests.length, 2);
-  h.expire();
-  assert.equal(h.button.textContent, '重新整理頁面');
-  h.click();
-  assert.equal(h.requests.length, 2);
-  assert.equal(h.reloads(), 1);
-});
+for (const guestbook of [false, true]) {
+  test(`${guestbook ? 'guestbook' : 'article'} supports retry and slow embed recovery`, () => {
+    const h = harness({ guestbook });
+    if (!guestbook) h.click();
+    h.requests[0].dispatchEvent(new Event('error'));
+    assert.equal(h.button.hidden, false);
+    assert.equal(h.button.disabled, false);
+    h.click();
+    assert.equal(h.requests.length, 2);
+    h.expire();
+    assert.equal(h.button.hidden, false);
+    assert.equal(h.button.textContent, '重新整理頁面');
+    h.click();
+    assert.equal(h.requests.length, 2);
+    assert.equal(h.reloads(), 1);
+  });
+}
 
 test('local preview and invalid configurations make no requests', () => {
   const preview = harness({ guestbook: true, hostname: 'localhost' });
   assert.equal(preview.publicLink.hidden, false);
-  for (const h of [preview, harness({ shortname: '' })]) {
+  for (const h of [preview, harness({ shortname: '' }), harness({ guestbook: true, shortname: '' })]) {
     assert(h.button.hidden);
     h.click();
     assert.equal(h.requests.length, 0);

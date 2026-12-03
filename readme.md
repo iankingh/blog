@@ -66,7 +66,7 @@ PR 與部署的 build job 使用相同入口。Java／Spring／Vue／Angular 教
 保留 `'unsafe-inline'`。GitHub Pages 不支援自訂 HTTP 標頭，這裡使用 CSP meta；
 它無法提供 `frame-ancestors` 防護，主機遷移時，依[HTTP 回應標頭與網址驗收條件](docs/harness/2026-12-01-repository-quality.md#主機遷移驗收條件)檢查。
 
-文章與留言板在讀者按下「載入 Disqus 留言」後才會連線到 Disqus。讀者可直接閱讀文章，留言載入失敗時可重試。Google Analytics 另行載入；本機預覽停用 Analytics，loopback 主機停用 Disqus。不蒜子計數已停用。新增外部服務時，需
+開啟留言板時會自動載入 Disqus。文章頁由讀者按「載入 Disqus 留言」後連線，兩處載入失敗時都可重試。Google Analytics 另行載入；本機預覽停用 Analytics，loopback 主機停用 Disqus。不蒜子計數已停用。新增外部服務時，需
 同步審查 CSP 的來源清單。文章與主題來源仍需審核，CSP 不會取代內容審查。
 
 ### Mermaid 圖表與 Pele
