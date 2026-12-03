@@ -8671,10 +8671,10 @@
     "title": "AI 專案目錄",
     "originalDraft": false,
     "originalDate": "2026-11-20T00:00:00+08:00",
-    "lastmod": "2026-11-25",
+    "lastmod": "2026-12-03",
     "context": "供團隊安排 AI 協作規則、角色、技能與文件。前端章節以 Vue、TypeScript 與 Vite 示範，另附 GitHub Copilot 目錄。",
     "issues": [],
-    "changes": "改題為〈AI 專案目錄〉，先展開共用文件目錄，再展開前端程式與測試目錄。補上技能路徑的站內延伸閱讀與投組頁面的修改位置，將 Copilot 簡例移至文末。列為首頁第三篇置頂精選。 更新置頂卡片與搜尋結果共用的文章摘要。",
+    "changes": "改題為〈AI 專案目錄〉，先展開共用文件目錄，再展開前端程式與測試目錄。補上技能路徑的站內延伸閱讀與前端頁面的修改位置，將 Copilot 簡例移至文末。列為首頁第三篇置頂精選。 更新置頂卡片與搜尋結果共用的文章摘要。補充 docs 文件用途、頁面與觸發動作的 API 對照、直接與間接外部依賴，以及有日期、方案取捨與驗收邊界的功能 ADR。",
     "sources": [
       "https://openai.com/index/harness-engineering/",
       "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
@@ -8683,12 +8683,14 @@
       "https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference",
       "https://code.visualstudio.com/docs/agent-customization/agent-skills",
       "https://code.visualstudio.com/docs/agent-customization/prompt-files",
-      "https://vuejs.org/guide/scaling-up/testing.html"
+      "https://vuejs.org/guide/scaling-up/testing.html",
+      "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy",
+      "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
     ],
-    "verification": "2026-11-20 以 OpenAI、Anthropic、GitHub、VS Code 與 Vue 官方資料核對。目錄與投組驗證是文件範例，未建立 Vue 專案或啟動 Copilot。網站證據見 docs/harness/2026-11-20-frontend-ai-workspace.md。",
+    "verification": "2026-11-20 以 OpenAI、Anthropic、GitHub、VS Code 與 Vue 官方資料核對。目錄與前端驗證是文件範例，未建立 Vue 專案或啟動 Copilot。網站證據見 docs/harness/2026-11-20-frontend-ai-workspace.md。2026-12-03 參照 MDN 同源定義與 Michael Nygard 的 ADR 原文；頁面與 API 以登入、首頁、帳號設定示範，端點與事件為教學假例。",
     "status": "complete",
     "published": true,
     "verificationType": "documentation",
-    "reviewedAt": "2026-11-25"
+    "reviewedAt": "2026-12-03"
   }
 ]
