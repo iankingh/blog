@@ -8695,13 +8695,22 @@
   },
   {
     "path": "content/post/muse-ideas.md",
-    "title": "💡 Muse 點子收錄",
+    "title": "Muse 應用",
+    "lastmod": "2026-12-16",
     "originalDraft": false,
     "originalDate": "2026-12-15T00:00:00+08:00",
-    "context": "依用途查找 Muse 點子、提示詞、貼文與作品。",
+    "context": "使用 Muse 空間、網頁版指令、隱私設定與排程，依用途查找提示詞及作品。",
     "issues": [],
-    "changes": "補充週末選店的情境導讀及 Prompt 索引，保留 105 則原順序與來源，移除私人對話及看板管理附註。",
+    "changes": "改名為 Muse 應用，增加空間、八組指令、資料控制、權限與排程教學，保留原輯。",
     "sources": [
+      "https://muse.ai/",
+      "https://ec.ltn.com.tw/article/breakingnews/5668494",
+      "https://cg-method.com/ai/muse-slash-commands/",
+      "https://www.meta.com/zh-tw/help/superintelligence/2225571704857152/",
+      "https://www.meta.com/zh-tw/help/superintelligence/995796179982326/",
+      "https://www.meta.com/zh-tw/help/superintelligence/1687253048996149/",
+      "https://www.meta.com/zh-tw/help/superintelligence/1385290430137537/",
+      "https://www.meta.com/zh-tw/help/superintelligence/1484325780075655/",
       "https://www.facebook.com/518224548/posts/pfbid02RuKLD9BEukp3xHro472GS2KqY7cwkqvMf7bNE1R65A36XFpEBzri9jWhykzxofqSl",
       "https://www.kocpc.com.tw/archives/706617",
       "https://www.threads.com/@shirley.li.9862/post/Dgzcdt3E1qc",
@@ -8951,10 +8960,10 @@
       "https://www.threads.net/t/Dg8Tk9CE1sD",
       "https://www.threads.net/t/Dg7E1N4D5YD"
     ],
-    "verification": "比對收錄清單、網址與提示詞，未逐項驗證外站或實作案例。驗收範圍見 docs/harness/2026-12-15-muse-ideas.md。",
+    "verification": "依 Meta 使用說明核對資料控制與排程，指令依社群測試及選單紀錄。比對收錄清單、網址與提示詞，未逐項驗證外站或實作案例。驗收範圍見 docs/harness/2026-12-16-muse-applications.md。",
     "status": "complete",
     "published": true,
     "verificationType": "documentation",
-    "reviewedAt": "2026-12-15"
+    "reviewedAt": "2026-12-16"
   }
 ]
