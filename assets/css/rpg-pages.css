@@ -110,6 +110,10 @@
 .article-body pre code { padding: 0; color: inherit; border: 0; background: none; white-space: pre; font-size: 14px; }
 .article-body .highlight { position: relative; margin: 24px 0; }
 .article-body .highlight pre { margin: 0; padding-top: 44px; }
+.article-prompt summary { display: list-item; min-height: 44px; padding: 8px 0; cursor: pointer; color: var(--green); }
+.article-prompt summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.article-body .article-prompt .highlight { margin-top: 6px; }
+.article-body .article-prompt pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .copy-code { position: absolute; z-index: 1; top: 8px; right: 9px; border: 1px solid #65705a; border-radius: 3px; background: #2c3427; color: #e8eddc; font-size: 12px; padding: 4px 9px; }
 .copy-code:hover { border-color: #d6b577; color: #d6b577; }
 .article-diagram { min-width: 0; margin: 24px 0; }
