@@ -1,5 +1,5 @@
 (() => {
-  const MAX_RESULTS = 30;
+  const BATCH_SIZE = 30;
   const DEBOUNCE_MS = 120;
   const SNIPPET_BEFORE = 40;
   const SNIPPET_AFTER = 100;
@@ -8,6 +8,7 @@
   const input = document.querySelector('#quest-search');
   const results = document.querySelector('.search-results');
   const status = document.querySelector('.search-status');
+  const more = document.querySelector('.search-more');
   const retry = document.querySelector('.search-retry');
   const menu = document.querySelector('.menu-toggle');
   const sidebar = document.querySelector('#sidebar');
@@ -85,7 +86,7 @@
     return score;
   };
 
-  const setActiveIndex = nextIndex => {
+  const setActiveIndex = (nextIndex, block = 'nearest') => {
     const items = results.children;
     if (!items.length || nextIndex < 0 || nextIndex >= items.length) {
       activeIndex = -1;
@@ -104,7 +105,7 @@
       if (isActive) {
         input.setAttribute('aria-activedescendant', items[i].id);
         if (typeof items[i].scrollIntoView === 'function') {
-          items[i].scrollIntoView({ block: 'nearest' });
+          items[i].scrollIntoView({ block });
         }
       }
     }
@@ -146,34 +147,56 @@
     return indexRequest;
   };
 
+  let matches = [];
+  let words = [];
+  const resetResults = () => {
+    matches = [];
+    more.hidden = true;
+    results.replaceChildren();
+    results.scrollTop = 0;
+    setActiveIndex(-1);
+    input.setAttribute('aria-expanded', 'false');
+  };
+
   const renderMatches = loadedPosts => {
     const queryLower = input.value.trim().toLocaleLowerCase();
-    const words = queryLower.split(/\s+/).filter(Boolean);
-    results.replaceChildren();
-    setActiveIndex(-1);
+    words = queryLower.split(/\s+/).filter(Boolean);
     if (!words.length) {
+      input.setAttribute('aria-expanded', 'false');
       status.textContent = '輸入關鍵字，探索所有筆記。';
       return;
     }
-    const matches = loadedPosts
+    matches = loadedPosts
       .filter(post => words.every(word => post.searchText.includes(word)))
       .map(post => ({ post, score: scorePost(post, words, queryLower) }))
       .sort((a, b) => b.score - a.score || b.post.sortDate.localeCompare(a.post.sortDate));
 
     if (!matches.length) {
-      status.textContent = '尚未找到任務，試試其他技能或關鍵字。';
+      input.setAttribute('aria-expanded', 'false');
+      status.textContent = '尚未找到筆記，試試其他技能或關鍵字。';
       return;
     }
-    status.textContent = matches.length > MAX_RESULTS
-      ? `找到 ${matches.length} 筆，顯示前 ${MAX_RESULTS} 筆`
-      : `找到 ${matches.length} 個任務`;
+    appendBatch();
+    input.setAttribute('aria-expanded', 'true');
+  };
+
+  const appendBatch = () => {
+    const start = results.children.length;
+    const end = Math.min(start + BATCH_SIZE, matches.length);
+    more.hidden = end === matches.length;
+    status.textContent = more.hidden
+      ? `找到 ${matches.length} 筆`
+      : `找到 ${matches.length} 筆，顯示前 ${end} 筆`;
 
     const matcher = buildMatcher(words);
-    matches.slice(0, MAX_RESULTS).forEach(({ post }, index) => {
+    for (let index = start; index < end; index++) {
+      const { post } = matches[index];
       const link = document.createElement('a');
       link.className = 'search-result';
       link.id = `search-result-${index}`;
       link.href = post.url;
+      link.setAttribute('role', 'option');
+      link.tabIndex = -1;
       link.setAttribute('aria-selected', 'false');
       const title = document.createElement('strong');
       appendHighlighted(title, post.title, matcher);
@@ -184,15 +207,27 @@
       meta.textContent = `${dates}${post.tags.length ? ` · ${post.tags.join(' / ')}` : ''}`;
       link.append(title, description, meta);
       results.append(link);
-    });
+    }
   };
+
+  more.addEventListener('click', () => {
+    if (!dialog.open || more.hidden) return;
+    const firstNew = results.children.length;
+    input.focus({ preventScroll: true });
+    appendBatch();
+    setActiveIndex(firstNew, 'start');
+  });
 
   const updateSearch = async () => {
     const revision = ++searchRevision;
-    results.replaceChildren();
-    setActiveIndex(-1);
-    results.setAttribute('aria-busy', 'true');
+    resetResults();
     retry.hidden = true;
+    if (posts) {
+      results.setAttribute('aria-busy', 'false');
+      if (dialog.open) renderMatches(posts);
+      return;
+    }
+    results.setAttribute('aria-busy', 'true');
     status.textContent = '正在載入筆記…';
     try {
       const loadedPosts = await loadIndex();
@@ -209,11 +244,14 @@
 
   const scheduleSearch = event => {
     clearDebounce();
-    if (activeIndex >= 0) setActiveIndex(-1);
     if (!input.value.trim() || typeof setTimeout !== 'function' || event?.isTrusted === false) {
       updateSearch();
       return;
     }
+    ++searchRevision;
+    resetResults();
+    results.setAttribute('aria-busy', 'false');
+    status.textContent = '';
     debounceTimer = setTimeout(() => {
       debounceTimer = undefined;
       updateSearch();
@@ -232,7 +270,7 @@
   const restoreSearchFocus = () => {
     clearDebounce();
     ++searchRevision;
-    setActiveIndex(-1);
+    resetResults();
     results.setAttribute('aria-busy', 'false');
     if (searchOpener?.isConnected) searchOpener.focus({ preventScroll: true });
     searchOpener = undefined;
@@ -256,7 +294,11 @@
     if (event.isComposing || event.keyCode === 229) return;
     if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') {
       event.preventDefault();
-      openSearch();
+      if (dialog.open) {
+        input.focus();
+      } else {
+        openSearch();
+      }
       return;
     }
     if (dialog.open) {

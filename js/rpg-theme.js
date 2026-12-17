@@ -1,6 +1,11 @@
 (() => {
   const key = 'rpg-color-theme';
   const root = document.documentElement;
+  const mediaQuery = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-color-scheme: dark)')
+    : null;
+  const preferredTheme = () => (mediaQuery?.matches ? 'dark' : 'light');
+  const resolveTheme = value => (value === 'dark' || value === 'light' ? value : preferredTheme());
   let saved;
   try { saved = localStorage.getItem(key); } catch { /* Reading remains available when storage is disabled. */ }
 
@@ -21,7 +26,7 @@
   };
 
   const apply = (value, persist = false) => {
-    const selected = value === 'dark' ? 'dark' : 'light';
+    const selected = resolveTheme(value);
     root.dataset.theme = selected;
     updateThemeColor(selected);
     document.querySelectorAll('[data-theme-toggle]').forEach(button => {
@@ -48,4 +53,13 @@
   window.addEventListener('storage', event => {
     if (event.key === key) apply(event.newValue);
   });
+  if (mediaQuery && typeof mediaQuery.addEventListener === 'function') {
+    mediaQuery.addEventListener('change', event => {
+      let currentSaved;
+      try { currentSaved = localStorage.getItem(key); } catch { /* Ignore storage errors. */ }
+      if (currentSaved !== 'dark' && currentSaved !== 'light') {
+        apply(event.matches ? 'dark' : 'light');
+      }
+    });
+  }
 })();
