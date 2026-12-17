@@ -8,11 +8,11 @@ tags:
 - "Angular"
 - "FrontEnd"
 toc: true
-description: "保留 Angular 初學專案架構，補上設定檔責任、生成版本差異與啟動檢查。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "接手 Angular 專案，先從哪個檔案讀起？對照 NgModule 與 standalone 的啟動方式，找出入口、設定檔與元件。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-保留 Angular 初學專案架構，補上設定檔責任、生成版本差異與啟動檢查。
+接手 Angular 專案，先從哪個檔案讀起？對照 NgModule 與 standalone 的啟動方式，找出入口、設定檔與元件。
 
 <!--more-->
 

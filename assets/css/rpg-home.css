@@ -781,10 +781,18 @@ h1>span {
   color:var(--muted);
 }
 
-.pagination>span {
+.pagination>span[aria-current="page"] {
   color:var(--gold);
   border-color:#756643;
   background:var(--accent-surface);
+}
+
+.pagination>span[aria-hidden="true"],
+.pagination .pagination-ellipsis {
+  border-color:transparent;
+  background:none;
+  min-width:auto;
+  padding:0 4px;
 }
 
 .pagination a:hover {
@@ -921,6 +929,11 @@ dialog::backdrop {
   padding:0 3px;
   border-radius:2px;
   font-weight:600;
+}
+
+.search-result.is-active mark {
+  background:var(--panel);
+  border-bottom:1px solid var(--gold);
 }
 
 .search-result strong {
@@ -1095,164 +1108,6 @@ a:hover.profile-link,.section-heading>a:hover {
   }
 }
 
-@media(max-width:540px) {
-  .topbar {
-    height:69px;
-    padding:0 18px;
-  }
-  .brand {
-    font-size:19px;
-    gap:12px;
-  }
-  .brand small {
-    font-size:12px;
-    letter-spacing:1px;
-  }
-  .brand-emblem {
-    width:31px;
-    height:31px;
-  }
-  .brand-emblem .icon {
-    width:23px;
-    height:23px;
-  }
-  .search-trigger {
-    width:34px;
-    height:34px;
-    justify-content:center;
-  }
-  .search-trigger>span {
-    display:none;
-  }
-  .menu-toggle {
-    width:34px;
-    height:34px;
-  }
-  .topbar-actions {
-    gap:8px;
-  }
-  .shell {
-    padding:23px 17px 0;
-  }
-  .sidebar.is-open {
-    top:69px;
-    width:min(300px,100%);
-    max-height:calc(100dvh - 69px);
-    overflow:auto;
-  }
-  .eyebrow {
-    font-size:12px;
-    letter-spacing:1.3px;
-  }
-  h1 {
-    font-size:25px;
-  }
-  h1>span {
-    font-size:12px;
-    margin-left:12px;
-  }
-  .hero {
-    min-height:420px;
-    display:block;
-  }
-  .hero-copy {
-    padding:25px 23px 135px;
-    z-index:1;
-  }
-  .hero :is(h1, h2) {
-    font-size:32px;
-    margin:13px 0 12px;
-  }
-  .hero-copy>p {
-    font-size:12px;
-    margin-bottom:17px;
-  }
-  .hero-footnote {
-    font-size:12px;
-  }
-  .hero-art {
-    position:absolute;
-    inset:0;
-    z-index:0;
-    pointer-events:none;
-  }
-  .hero-art>img {
-    width:100%;
-    height:72%;
-    top:auto;
-    bottom:0;
-    object-position:80% bottom;
-    opacity:.63;
-    mask-image:linear-gradient(180deg,transparent,#000 55%);
-  }
-  .section-heading h2 {
-    font-size:19px;
-    gap:7px;
-  }
-  .section-heading h2 small {
-    font-size:12px;
-    letter-spacing:1px;
-    margin-left:3px;
-  }
-  .section-heading>a {
-    font-size:12px;
-    gap:5px;
-  }
-  .quest-grid {
-    grid-template-columns:1fr;
-    gap:12px;
-  }
-  .quest-card {
-    padding:18px 20px 15px;
-  }
-  .quest-card h3 {
-    font-size:17px;
-  }
-  .quest-card>p {
-    font-size:12px;
-  }
-  .quest-toolbar small {
-    font-size:12px;
-    margin-left:6px;
-  }
-  .quest-meta {
-    font-size:12px;
-  }
-  .pagination {
-    gap:6px;
-  }
-  .pagination a,.pagination>span {
-    min-width:30px;
-    height:30px;
-  }
-  .rpg-footer {
-    justify-content:center;
-    gap:8px;
-    padding:20px 0;
-    text-align:center;
-  }
-  .rpg-footer>span:first-child {
-    width:100%;
-    font-size:12px;
-  }
-  .rpg-footer>span:nth-child(2) {
-    margin-left:0;
-  }
-  dialog {
-    padding:20px;
-  }
-  .search-heading h2 {
-    font-size:20px;
-  }
-  .search-input-wrap {
-    gap:8px;
-    padding:10px;
-  }
-  .search-input-wrap input {
-    font-size:13px;
-  }
-}
-
 @media(prefers-reduced-motion:reduce) {
   html {
     scroll-behavior:auto;
@@ -1272,7 +1127,7 @@ a:hover.profile-link,.section-heading>a:hover {
   --text: #253021;
   --muted: #53614d;
   --gold: #795922;
-  --gold-dim: #826738;
+  --gold-dim: #7c6132;
   --green: #426044;
   --surface-raised: #f0f3eb;
   --surface-hover: #f3f5ef;
@@ -1388,16 +1243,37 @@ a:hover.profile-link,.section-heading>a:hover {
   .brand small { display: none; }
   .brand-emblem { width: 25px; height: 25px; }
   .brand-emblem .icon { width: 20px; height: 20px; }
+  .search-trigger { justify-content: center; }
+  .search-trigger > span { display: none; }
   .search-trigger, .menu-toggle { width: 40px; min-height: 40px; }
-  .sidebar.is-open { top: 76px; max-height: calc(100dvh - 76px); }
+  .shell { padding: 23px 17px 0; }
+  .sidebar.is-open { top: 76px; width: min(300px, 100%); max-height: calc(100dvh - 76px); overflow: auto; }
   .page-heading { flex-wrap: wrap; }
+  .eyebrow { letter-spacing: 1.3px; }
+  h1 { font-size: 25px; }
+  h1 > span { font-size: 12px; margin-left: 12px; }
+  .hero { display: block; }
   .hero-copy { padding: 25px 23px 230px; }
-  .hero-copy > p { font-size: 16px; }
-  .hero-art > img { height: 44%; opacity: .9; }
+  .hero :is(h1, h2) { font-size: 32px; margin: 13px 0 12px; }
+  .hero-copy > p { font-size: 16px; margin-bottom: 17px; }
   .hero-footnote { font-size: 12px; }
+  .hero-art { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .hero-art > img { width: 100%; height: 44%; top: auto; bottom: 0; object-position: 80% bottom; opacity: .9; mask-image: linear-gradient(180deg, transparent, #000 55%); }
+  .section-heading h2 { font-size: 21px; gap: 7px; }
+  .section-heading h2 small { font-size: 10px; letter-spacing: .6px; margin-left: 3px; }
+  .section-heading > a { gap: 5px; }
+  .quest-grid { grid-template-columns: 1fr; gap: 12px; }
   .quest-card > p { font-size: 16px; }
-  .section-heading h2 { font-size: 21px; }
-  .section-heading h2 small { font-size: 10px; letter-spacing: .6px; }
+  .quest-toolbar small { font-size: 12px; margin-left: 6px; }
+  .pagination { gap: 6px; }
+  .pagination a, .pagination > span { min-width: 30px; height: 30px; }
+  .rpg-footer { justify-content: center; gap: 8px; padding: 20px 0; text-align: center; }
+  .rpg-footer > span:first-child { width: 100%; font-size: 12px; }
+  .rpg-footer > span:nth-child(2) { margin-left: 0; }
+  dialog { padding: 20px; }
+  .search-heading h2 { font-size: 20px; }
+  .search-input-wrap { gap: 8px; padding: 10px; }
+  .search-input-wrap input { font-size: 16px; }
   .sheet-banner { padding: 13px 18px; font-size: 10px; letter-spacing: .5px; }
   .sheet-banner > span:last-child { display: none; }
   .sheet-identity { display: grid; grid-template-columns: 96px minmax(0, 1fr); padding: 24px 20px 20px; gap: 8px 18px; }

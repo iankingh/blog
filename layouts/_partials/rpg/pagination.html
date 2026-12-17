@@ -1,12 +1,23 @@
 {{- $paginator := .paginator -}}
 {{- $anchor := .anchor | default "entries" -}}
-{{ if gt $paginator.TotalPages 1 }}
+{{- $total := $paginator.TotalPages -}}
+{{- $current := $paginator.PageNumber -}}
+{{ if gt $total 1 }}
 <nav class="pagination" aria-label="文章分頁">
   {{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}#{{ $anchor }}" aria-label="上一頁">←</a>{{ end }}
-  {{ range $paginator.Pagers }}
-    {{ if eq .PageNumber $paginator.PageNumber }}<span aria-current="page">{{ .PageNumber }}</span>
-    {{ else }}<a href="{{ .URL }}#{{ $anchor }}" aria-label="第 {{ .PageNumber }} 頁">{{ .PageNumber }}</a>{{ end }}
-  {{ end }}
+  {{- $lastShown := 0 -}}
+  {{- range $paginator.Pagers -}}
+    {{- $p := .PageNumber -}}
+    {{- $show := or (le $total 7) (eq $p 1) (eq $p $total) (and (ge $p (sub $current 1)) (le $p (add $current 1))) (and (le $current 2) (le $p 3)) (and (ge $current (sub $total 1)) (ge $p (sub $total 2))) (and (eq $current 4) (eq $p 2)) (and (eq $current (sub $total 3)) (eq $p (sub $total 1))) -}}
+    {{- if $show -}}
+      {{- if and (gt $lastShown 0) (gt (sub $p $lastShown) 1) -}}
+        <span class="pagination-ellipsis" aria-hidden="true">…</span>
+      {{- end -}}
+      {{- if eq $p $current -}}<span aria-current="page">{{ $p }}</span>
+      {{- else -}}<a href="{{ .URL }}#{{ $anchor }}" aria-label="第 {{ $p }} 頁">{{ $p }}</a>{{- end -}}
+      {{- $lastShown = $p -}}
+    {{- end -}}
+  {{- end -}}
   {{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}#{{ $anchor }}" aria-label="下一頁">→</a>{{ end }}
 </nav>
 {{ end }}

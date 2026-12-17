@@ -8,11 +8,11 @@ tags:
  - "Kotlin"
  - "Android"
 toc: true
-description: "保留建立專案流程，補上 Compose／Views差異、Gradle JDK與模擬器驗收。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "用 Android Studio 建立第一個專案時，該選 Compose 還是 Views？從範本、Gradle JDK 到模擬器，逐步確認 App 能啟動。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-保留建立專案流程，補上 Compose／Views差異、Gradle JDK與模擬器驗收。
+用 Android Studio 建立第一個專案時，該選 Compose 還是 Views？從範本、Gradle JDK 到模擬器，逐步確認 App 能啟動。
 
 <!--more-->
 

@@ -1,6 +1,13 @@
 {{ define "main_inner_class" }}portfolio-page{{ end }}
 {{ define "main" }}
 <div class="page-heading"><div><p class="eyebrow">實作 · 記錄 · 分享</p><h1>{{ .Title }}</h1></div></div>
-<div class="project-intro panel"><p>從既有網站實作與準備中的記帳系統，查看需求、設計選擇、能力與實際進展。</p><div class="project-actions"><a class="button-primary" href="https://github.com/iankingh/blog" target="_blank" rel="noopener noreferrer">{{ partial "rpg/icon.html" "code" }}查看網站原始碼{{ partial "rpg/external-mark.html" . }}</a><a class="button-secondary" href="https://github.com/iankingh" target="_blank" rel="noopener noreferrer">查看我的 GitHub{{ partial "rpg/external-mark.html" . }}</a></div></div>
+<nav class="project-intro panel" aria-label="作品目錄">
+  <p>{{ .Description }}</p>
+  <div class="project-actions">
+    <a class="button-secondary" href="#blog">技術網站</a>
+    <a class="button-secondary" href="#agent-skills">AI Agent Skills</a>
+    <a class="button-secondary" href="#accounting-system">記帳系統規劃</a>
+  </div>
+</nav>
 <article class="article-panel panel"><div class="article-body">{{ .Content }}</div></article>
 {{ end }}

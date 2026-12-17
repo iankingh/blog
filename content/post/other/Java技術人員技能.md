@@ -8,11 +8,11 @@ tags:
  - "skill"
 toc: true
 draft: false
-description: "將原技術名單整理為可驗證的能力層級，保留 Spring、容器、資料與測試主題。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "從 Java 基礎到 Spring、容器與系統架構，按主題選擇練習，再用測試和交付成果檢查學習進度。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-將原技術名單整理為可驗證的能力層級，保留 Spring、容器、資料與測試主題。
+從 Java 基礎到 Spring、容器與系統架構，按主題選擇練習，再用測試和交付成果檢查學習進度。
 
 <!--more-->
 

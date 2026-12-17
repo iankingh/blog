@@ -7,11 +7,11 @@ categories:
 tags:
  - "git"
 toc: true
-description: "補齊 status、diff、add、commit 的操作順序，區分工作目錄與暫存區。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "這次提交會包含哪些修改？用 status 和 diff 比對工作目錄與暫存區，再練習 add 和 commit。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補齊 status、diff、add、commit 的操作順序，區分工作目錄與暫存區。
+這次提交會包含哪些修改？用 status 和 diff 比對工作目錄與暫存區，再練習 add 和 commit。
 
 <!--more-->
 

@@ -8,11 +8,11 @@ tags:
 - "Java"
 - "JDK"
 toc: true
-description: "建立編譯、類別載入與執行例外的診斷順序，補齊 Eclipse unresolved compilation problems 的處理。"
-lastmod: 2026-10-07T23:41:34+08:00
+description: "Java 程式在哪一步失敗？從編譯、類別載入到執行例外，逐步排查版本差異和 Eclipse 的編譯錯誤。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-建立編譯、類別載入與執行例外的診斷順序，補齊 Eclipse unresolved compilation problems 的處理。
+Java 程式在哪一步失敗？從編譯、類別載入到執行例外，逐步排查版本差異和 Eclipse 的編譯錯誤。
 
 <!--more-->
 

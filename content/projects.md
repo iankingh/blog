@@ -2,67 +2,63 @@
 title: "作品・實作成果"
 layout: "portfolio"
 url: "/projects/"
-description: "Ian 的技術網站實作，以及準備中的記帳系統需求與驗收練習；從專案連結能力與文章。"
-lastmod: 2026-11-26
+description: "我用 Hugo 做了這個技術網站，也把 Git 和影音筆記的常用流程做成 AI Agent Skills。個人記帳系統目前在整理需求與驗收案例。"
+lastmod: 2026-12-18
 date: 2026-10-05T21:00:00+08:00
 toc: false
 comments: false
 ---
 
-## 個人技術網站：把學習變成可以分享的作品
+## RPG 技術網站 {#blog}
 
-這個網站用來保存全端開發、AI 規劃與工具使用的學習紀錄，也讓第一次認識我的人有地方閱讀實作與思考。RPG 冒險面板將文章當作探索紀錄，把持續寫作呈現為累積經驗的旅程。
+**已上線，持續維護** · Hugo Extended、JavaScript、GitHub Actions
 
-![個人網站首頁：全端工程師與 AI 規劃師介紹、GitHub 入口與 RPG 營地插畫](/images/site-home.png "本機新版首頁，2026-10-05")
+只記得錯誤訊息，也能找到對應的文章。我把筆記正文放進搜尋索引，讓讀者可以直接查詢日誌裡的關鍵字。想試試看，可以按 `/` 搜尋 `HikariPool`，找到[重現連線逾時的範例]({{< relref "post/java/HikariPool-1-error.md" >}})。
 
-### 設計目標與取捨
+[查看網站原始碼](https://github.com/iankingh/blog) · [了解我的背景]({{< relref "about.md" >}})
 
-- **閱讀與展示都有入口。** 首頁先介紹我，再呈現最新學習紀錄；讀者可以閱讀筆記，或從右上角的 GitHub 圖示了解更多。
-- **用風格表達持續學習。** 保留像素營地、角色與技能圖鑑，導覽同時使用「作品」「筆記」等直覺名稱。
-- **維護成本保持簡單。** 內容存為 Markdown，網站由 Hugo 產生靜態頁面，不需要常駐後端服務或資料庫。
+![技術網站首頁，包含像素營地、五個技術主題入口與三篇 AI 精選](/images/site-home.png "2026 年 12 月的首頁預覽")
 
-### 版面與資料如何組織
+### 我做了哪些選擇
 
-文章放在技術筆記區，以分類、標籤與歸檔提供不同閱讀入口。每篇文章可提供摘要、更新時間與精選排序，內容與畫面分開維護。
+- **站內搜尋**使用 Hugo 將公開筆記建成 JSON 索引，第一次開啟搜尋時才下載。同頁查詢共用快取，標題和標籤優先，正文命中時顯示附近的文字。每次先列 30 筆，按「顯示更多」繼續閱讀。
+- **學習路線**從[技能圖鑑]({{< relref "skills" >}}#java)開始，五個主題各有入門文章。每篇相關筆記累積 1 EXP，每 10 篇升一級。寫作進度與作品的實作狀態分開呈現。
+- **Mermaid 圖表**由 Pele 繪製，只有含圖表的文章才載入這套工具。若繪製失敗，讀者仍能閱讀原始碼。[查看圖表示範和接入方式]({{< relref "post/other/obsidian-pele.md" >}})。
 
-技能定義集中在資料檔，首頁、關於頁與技能圖鑑共用。每篇相關公開筆記累積 1 EXP，每 10 EXP 升 1 級；**Lv. 表示筆記累積進度**，讓學習紀錄有趣且定義清楚。作品案例獨立於筆記區，不計入筆記數或 EXP。
+### 我怎麼檢查改動
 
-### 全文搜尋與互動
+搜尋測試會模擬讀者快速換字、載入失敗和鍵盤選取，檢查是否誤開上一次查詢的文章。圖表測試會刻意放入語法錯誤，確認同頁其他圖表仍能顯示。網站保留內容安全政策（CSP），搜尋結果以純文字建立。
 
-Hugo 在建置時產生只包含公開技術文章的 JSON 索引。讀者開啟搜尋時才載入，後續在同一頁使用快取；標題、標籤與正文都能比對，結果保留精簡摘要。
+GitHub Actions 先建置網站，檢查文章、站內連結、圖片和腳本來源，再由獨立的發布步驟更新 GitHub Pages。這些檢查涵蓋網站功能，技術範例的執行環境和限制另見各篇筆記。
 
-載入失敗時可以重試，沒有結果時提供提示。搜尋使用原生 dialog，支援 `/` 開啟與 Escape 關閉；手機導覽、深淺色切換及程式碼複製由原生 JavaScript 處理。
+網站起初使用 [Hugo NexT](https://github.com/hugo-next/hugo-theme-next)，目前直接使用自製 RPG 版面。舊版 XML 索引仍保留在原網址。靜態網站省去常駐後端，代價是修改文章後要重新建置，全文索引也會隨文章增加而變大。
 
-### 自動部署與工程品質
+## AI Agent Skills {#agent-skills}
 
-推送至主分支後，GitHub Actions 使用固定的 Hugo Extended 版本建置。建置階段檢查產出的頁面，再由獨立發布階段更新 GitHub Pages，讓產物通過檢查後才上線。
+**已公開原始碼** · Git、Instagram、YouTube
 
-文章中的 HTML 與 JavaScript 範例以程式碼呈現。共用頁首套用 CSP，搜尋結果使用純文字建立，避免把文章內容當作互動程式執行。版面提供手機排版、目錄、可捲動的程式碼與表格、跳至主要內容及鍵盤焦點提示。
+整理貼文和影片要保留來源，撰寫提交訊息則要先核對實際變更。我把各項任務的規則寫進對應的 `SKILL.md`，讓每個任務有明確的輸入和可核對的輸出。
 
-### 基礎主題與本站修改
+| 自製技能 | 使用情境 | 如何核對結果 |
+| --- | --- | --- |
+| [git-commit-content](https://github.com/iankingh/agent-skills/blob/main/skills/git-commit-content/SKILL.md) | 讀取 Git 差異，草擬繁體中文提交訊息 | 對照變更範圍與摘要，確認只產生草稿 |
+| [ig-post-to-notes](https://github.com/iankingh/agent-skills/blob/main/skills/ig-post-to-notes/SKILL.md) | 整理一篇貼文的文字和多張輪播圖 | 逐張比對順序、提示詞與原始連結 |
+| [yt-video-to-notes](https://github.com/iankingh/agent-skills/blob/main/skills/yt-video-to-notes/SKILL.md) | 按影片章節整理重點，保留時間連結 | 點回影片核對段落與時間 |
 
-網站最初以 [Hugo NexT](https://github.com/hugo-next/hugo-theme-next) 建置，目前由 Hugo Extended 直接讀取本站的 RPG 版面與靜態資源。舊版 XML 搜尋索引仍在原網址提供，站內搜尋使用本站產生的 JSON 索引。
+例如，修改搜尋後可以要求「根據目前差異撰寫一則繁體中文提交訊息，列出使用者會看見的改變，先不要提交」。如果差異只涉及顯示更多結果，摘要就不該聲稱搜尋速度已經提升。
 
-這是一份本站實作的整理；上游主題、外部工具及文章參考來源都保留各自的來源說明。
+以上是自製技能的使用與檢查方式。輸出仍需對照實際差異或影音來源。清單裡另列的 ub-mode、pstack 是外部收藏，尚待試用。
 
-### 目前限制與下一步
+[瀏覽完整專案](https://github.com/iankingh/agent-skills) · [閱讀自製技能與工作流清單]({{< relref "post/ai-skills-list.md" >}})
 
-- 靜態網站沒有帳號或編輯後台；內容更新需要修改 Markdown 並重新建置。
-- 搜尋索引適合目前的文章規模；文章量持續成長時，需要再量測索引大小與搜尋速度。
-- 技術筆記依各篇標示的環境驗證，較早文章仍需逐步更新。
-- 目前以學習筆記與 GitHub 為主要入口，其他專案案例會在整理完成後補上。
+## 個人記帳系統 {#accounting-system}
 
-### 閱讀與原始碼
+**需求規劃中，尚未實作** · 預計採用 Java、Spring Boot 與 Vue
 
-[閱讀 Java 技能與相關筆記]({{< relref "skills" >}}#java) · [查看網站原始碼](https://github.com/iankingh/blog) · [認識我]({{< relref "about.md" >}})
+我想做一個能手動記錄收支、依分類查詢並查看月摘要的工具。第一個練習是把「新增一筆收支」寫成可驗收的規格，先釐清哪些輸入會改變帳面金額。
 
+例如，輸入零元時能不能儲存？如果金額已經帶負號，收入或支出的分類該怎麼解讀？日期或分類留白時，畫面應提示什麼？這些問題仍待確認。
 
-## 個人記帳系統：準備需求與驗收規格 {#accounting-system}
+目前只有與 AI 協作擬定的規格草稿。下一步是獨立補例、檢查與修訂，尚未建立程式碼儲存庫、部署服務或執行功能測試。
 
-目前這個作品的規劃，是以 Java／Spring Boot 與 Vue 完成手動新增收支、分類、查詢及月摘要。現階段只有計畫與協作擬定的新增收支驗收規格草稿，尚未建立程式碼儲存庫、部署或通過功能測試。
-
-第一個練習是把正常輸入、零或負數金額、缺漏日期與分類等條件寫成可討論案例。本人獨立補例、檢查並修正後，再記錄實際能力；程式實作與驗證結果會隨進展補上。
-
-[查看「用可驗收案例釐清需求」能力與目前階段]({{< relref "abilities/requirement-acceptance.md" >}}) · [閱讀 Prototype 方法整理]({{< relref "post/software-design/prototype-for-requirement-clarification.md" >}})
-
-網站本身持續改善，Blog 寫作是長期經營的任務；完成一篇文章或一次網站改版，會留下成果紀錄，並繼續進行下一輪學習。
+[查看需求驗收練習進度]({{< relref "abilities/requirement-acceptance.md" >}}) · [閱讀 Prototype 方法整理]({{< relref "post/software-design/prototype-for-requirement-clarification.md" >}}) · [我的 GitHub](https://github.com/iankingh)

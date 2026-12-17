@@ -7,11 +7,11 @@ categories:
 tags:
  - "Linux"
 toc: true
-description: "補齊網路與防火牆診斷，修正 firewalld state 和 zone 的混淆。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "Linux 服務啟動了卻連不上？用 systemctl、ss 和 firewalld 依序檢查服務、監聽埠與防火牆區域。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補齊網路與防火牆診斷，修正 firewalld state 和 zone 的混淆。
+Linux 服務啟動了卻連不上？用 systemctl、ss 和 firewalld 依序檢查服務、監聽埠與防火牆區域。
 
 <!--more-->
 

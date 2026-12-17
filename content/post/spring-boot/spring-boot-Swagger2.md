@@ -9,11 +9,11 @@ tags:
  - "Spring"
  - "Spring boot"
 toc: true
-description: "保留 Springfox 2.2.2 情境，補上相容界線、現代 springdoc 替代與驗證方式。"
-lastmod: 2026-10-07T23:41:34+08:00
+description: "維護 Springfox 2.2.2 的 Swagger 2 文件時，如何確認版本相容性？用 springdoc 範例對照 OpenAPI 3 的設定與輸出。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-保留 Springfox 2.2.2 情境，補上相容界線、現代 springdoc 替代與驗證方式。
+維護 Springfox 2.2.2 的 Swagger 2 文件時，如何確認版本相容性？用 springdoc 範例對照 OpenAPI 3 的設定與輸出。
 
 <!--more-->
 

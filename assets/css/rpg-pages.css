@@ -73,7 +73,6 @@
 .article-toc { padding: 16px 20px; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 4px; margin: 0 0 32px; }
 .article-toc summary { cursor: pointer; color: var(--gold); font-size: 15px; }
 .article-toc summary .icon { width: 17px; height: 17px; margin: 0 7px; }
-.article-toc summary span { font: 10px/1.5 var(--mono); color: var(--muted); margin-left: 10px; }
 .article-toc ul { margin: 10px 0 0; padding-left: 22px; }
 .article-toc li { font-size: 14px; padding: 3px 0; }
 .article-toc li ul { margin-top: 3px; }
@@ -98,7 +97,7 @@
 .article-body li ul, .article-body li ol { margin: 8px 0; }
 .article-body img { display: block; max-width: 100%; height: auto; margin: 24px auto; border: 1px solid var(--line); border-radius: 4px; }
 .article-body iframe, .article-body video { max-width: 100%; }
-.article-body table { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; font-size: 15px; margin: 24px 0; }
+.article-body table { position: relative; display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; font-size: 15px; margin: 24px 0; }
 .article-body th, .article-body td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; min-width: 90px; }
 .article-wide-tables th, .article-wide-tables td { min-width: 180px; }
 .article-wide-tables th:last-child, .article-wide-tables td:last-child { min-width: 320px; }
@@ -176,7 +175,6 @@
   .article-header h1 { font-size: 25px; }
   .article-meta { font-size: 12px; gap: 10px; }
   .article-toc { padding: 13px; }
-  .article-toc summary span { display: none; }
   .article-body { font-size: 16px; }
   .article-body h1 { font-size: 24px; }
   .article-body h2 { font-size: 22px; }

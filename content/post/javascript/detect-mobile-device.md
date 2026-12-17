@@ -7,11 +7,11 @@ categories:
 tags:
  - "JavaScript"
 toc: true
-description: "保留 userAgent 比對的歷史情境，補上 matchMedia、觸控與鍵盤測試的限制。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "要調整版面還是判斷操作方式？比較 userAgent、matchMedia 和觸控偵測，檢查滑鼠與鍵盤也能操作的情境。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-保留 userAgent 比對的歷史情境，補上 matchMedia、觸控與鍵盤測試的限制。
+要調整版面還是判斷操作方式？比較 userAgent、matchMedia 和觸控偵測，檢查滑鼠與鍵盤也能操作的情境。
 
 <!--more-->
 

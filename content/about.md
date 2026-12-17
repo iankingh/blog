@@ -2,6 +2,7 @@
 title: "關於 Ian Huang"
 layout: "character"
 date: "2019-06-01"
+lastmod: 2026-12-17
 description: "我是 Ian，全端工程師、AI 規劃師。這裡記錄前後端整合、AI 規劃、解題實作與持續學習，並提供 GitHub 交流入口。"
 url: "/about/"
 ---
@@ -10,7 +11,9 @@ url: "/about/"
 
 我記錄全端開發、前後端整合與 AI 規劃相關的學習。這個網站整理程式原理、開發工具與解題實作，讓學過的事情有地方回顧，也讓讀者可以跟著範例驗證。
 
-目前的紀錄涵蓋 Java、Spring Boot、Angular 與 Vue。AI 應用、提示詞設計與 AI 輔助開發是接下來的探索方向，會以實際練習與驗證逐步累積。
+我的開發筆記以 Java、Spring Boot、Angular 和 Vue 為主。遇到難重現的問題，我會試著把它縮小成可以反覆操作的範例。例如在 [HikariCP 連線逾時]({{< relref "post/java/HikariPool-1-error.md" >}})這篇筆記裡，我用本機資料庫示範連線池耗盡後，怎麼確認連線已歸還。
+
+我也把反覆使用的工作流程做成 [AI Agent Skills]({{< relref "projects.md" >}}#agent-skills)，用來撰寫 Git 提交訊息、整理 Instagram 貼文與 YouTube 影片。想了解這些工具怎麼運作，可以從[自製技能清單]({{< relref "post/ai-skills-list.md" >}})查看使用方式和原始碼。
 
 ## 從筆記認識我
 

@@ -4,8 +4,9 @@
     <nav class="side-nav primary-nav" aria-label="主要導覽">
       <p class="nav-label">冒險選單</p>
       <a href="{{ .Site.BaseURL }}" {{ if .IsHome }}class="active" aria-current="page"{{ end }}>{{ partial "rpg/icon.html" "compass" }}首頁・冒險大廳{{ if .IsHome }}<span class="nav-dot"></span>{{ end }}</a>
-      <a href="{{ "post/" | relURL }}" {{ if eq .Section "post" }}class="active" aria-current="page"{{ end }}>{{ partial "rpg/icon.html" "sword" }}筆記・任務日誌</a>
-      <a href="{{ "skills/" | relURL }}" {{ if eq .Section "skills" }}class="active" aria-current="page"{{ end }}>{{ partial "rpg/icon.html" "tree" }}技能・技能圖鑑</a>
+      <a href="{{ "post/" | relURL }}" {{ if eq .Section "post" }}class="active"{{ if eq .Kind "section" }} aria-current="page"{{ end }}{{ end }}>{{ partial "rpg/icon.html" "sword" }}筆記・任務日誌</a>
+      <a href="{{ "skills/" | relURL }}" {{ if or (eq .Section "skills") (eq .Section "abilities") }}class="active"{{ if and (eq .Section "skills") (eq .Kind "section") }} aria-current="page"{{ end }}{{ end }}>{{ partial "rpg/icon.html" "tree" }}技能・技能圖鑑</a>
+      <a href="{{ "projects/" | relURL }}" {{ if eq .Layout "portfolio" }}class="active" aria-current="page"{{ end }}>{{ partial "rpg/icon.html" "code" }}作品・實作成果</a>
       <a href="{{ "guestbook/" | relURL }}" {{ if eq .Layout "guestbook" }}class="active" aria-current="page"{{ end }}>{{ partial "rpg/icon.html" "message" }}留言板・想法營地</a>
       <a href="{{ "about/" | relURL }}" {{ if eq .Layout "character" }}class="active" aria-current="page"{{ end }}>{{ partial "rpg/icon.html" "user" }}關於・角色檔案</a>
     </nav>
@@ -21,9 +22,9 @@
     </section>
     <nav class="side-nav secondary-nav" aria-label="筆記分類與歷程">
       <p class="nav-label">更多閱讀方式</p>
-      <a href="{{ "tags/" | relURL }}" {{ if eq .Data.Plural "tags" }}class="active" aria-current="page"{{ end }}>{{ partial "rpg/icon.html" "code" }}筆記標籤</a>
-      <a href="{{ "categories/" | relURL }}" {{ if eq .Data.Plural "categories" }}class="active" aria-current="page"{{ end }}>{{ partial "rpg/icon.html" "map" }}探索地圖</a>
-      <a href="{{ "archives/" | relURL }}" {{ if eq .Section "archives" }}class="active" aria-current="page"{{ end }}>{{ partial "rpg/icon.html" "archive" }}歷程圖鑑</a>
+      <a href="{{ "tags/" | relURL }}" {{ if eq .Data.Plural "tags" }}class="active"{{ if eq .Kind "taxonomy" }} aria-current="page"{{ end }}{{ end }}>{{ partial "rpg/icon.html" "code" }}筆記標籤</a>
+      <a href="{{ "categories/" | relURL }}" {{ if eq .Data.Plural "categories" }}class="active"{{ if eq .Kind "taxonomy" }} aria-current="page"{{ end }}{{ end }}>{{ partial "rpg/icon.html" "map" }}探索地圖</a>
+      <a href="{{ "archives/" | relURL }}" {{ if eq .Section "archives" }}class="active"{{ if eq .Kind "section" }} aria-current="page"{{ end }}{{ end }}>{{ partial "rpg/icon.html" "archive" }}歷程圖鑑</a>
     </nav>
     <section class="side-note"><span>✦ 冒險者備忘</span><p>總有一天，你的日積月累，<br>會變成他人的望塵莫及。</p><div class="social-links">{{ range .Site.Params.socials }}{{ $parts := split . "||" }}<a href="{{ trim (index $parts 1) " " }}" target="_blank" rel="noopener noreferrer">{{ trim (index $parts 0) " " }}{{ partial "rpg/external-mark.html" . }}</a>{{ end }}</div></section>
   </aside>

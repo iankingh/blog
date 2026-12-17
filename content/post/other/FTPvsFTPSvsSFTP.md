@@ -9,11 +9,11 @@ tags:
 - "SFTP"
 toc: true
 draft: false
-description: "修正主動／被動模式的方向及 FTPS 分類，提供連線選擇與診斷依據。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "FTP 登入成功卻無法傳檔？比較主動與被動模式的連線方向，再依協定和連接埠區分 FTP、FTPS 與 SFTP。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-修正主動／被動模式的方向及 FTPS 分類，提供連線選擇與診斷依據。
+FTP 登入成功卻無法傳檔？比較主動與被動模式的連線方向，再依協定和連接埠區分 FTP、FTPS 與 SFTP。
 
 <!--more-->
 

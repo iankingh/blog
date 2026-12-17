@@ -9,11 +9,11 @@ tags:
 - "Vue Router"
 toc: true
 draft: false
-description: "說明兩種網址模式、子目錄部署與重新整理 404 的修正方式。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "Vue 路由點得開，重新整理卻出現 404？比較 history 與 hash 模式，核對子目錄基底和伺服器設定。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-說明兩種網址模式、子目錄部署與重新整理 404 的修正方式。
+Vue 路由點得開，重新整理卻出現 404？比較 history 與 hash 模式，核對子目錄基底和伺服器設定。
 
 <!--more-->
 

@@ -3,6 +3,7 @@ title: "AI Skills"
 description: "SKILL.md 要放哪裡，工具才讀得到？這篇對照 Codex、Claude Code 和 Copilot 的路徑，也說明哪些技能適合跟著專案走。"
 date: 2026-10-25T00:17:31+08:00
 lastmod: 2026-11-25T21:55:16+08:00
+featuredSummary: "對照 Codex、Claude Code 和 Copilot 的技能目錄。"
 featuredOrder: 2
 categories: ["筆記"]
 tags: ["AI", "Tools", "Skills"]

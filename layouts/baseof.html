@@ -9,7 +9,7 @@
   {{- $title = "Ian Huang｜全端工程師・AI 規劃師" -}}
 {{- else if eq .Kind "404" -}}
   {{- $title = "找不到頁面" -}}
-{{- else if and (in (slice "section" "term") .Kind) (ne .Section "skills") -}}
+{{- else if and (in (slice "section" "term") .Kind) (ne .Section "skills") (ne .Section "abilities") -}}
   {{- $pages := .RegularPages.ByDate.Reverse -}}
   {{- if eq .Kind "section" -}}
     {{- $pages = (where (where .Site.RegularPages "Section" "in" .Site.Params.mainSections) "Draft" false).ByDate.Reverse -}}

@@ -99,7 +99,7 @@
     "title": "Android Studio 第一個專案：模板、SDK 與執行確認",
     "originalDraft": false,
     "originalDate": "2020-05-25T10:50:35+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Android Studio建立Android專案；原截圖為較早的Java／Views流程，現代模板名稱與預設語言可能不同。",
     "issues": [
       "缺少摘要"
@@ -166,15 +166,15 @@
       "https://developer.android.com/studio/releases/gradle-plugin",
       "https://developer.android.com/training/basics/firstapp/creating-project"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/angular/Angular-NullInjectorError.md",
     "title": "Angular NullInjectorError：定位缺少的 provider",
     "originalDraft": false,
     "originalDate": "2020-10-27T21:28:57+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：原筆記的Angular CLI／NgModule專案；新範例以Angular 20的standalone元件說明。建立專案前按官方版本表選Node與TypeScript，不能把舊專案直接套最新CLI。",
     "issues": [
       "缺少摘要"
@@ -229,15 +229,15 @@
       "https://cloud.tencent.com/developer/article/1700456",
       "https://stackoverflow.com/questions/46299952/no-provider-for-custompipe-angular-4"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/angular/Angular-forms-Template-Driven-Forms.md",
     "title": "Angular 範本驅動表單：ngModel 與驗證",
     "originalDraft": true,
     "originalDate": "2021-06-24T14:00:58+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-18",
     "context": "適用：原筆記的Angular CLI／NgModule專案；新範例以Angular 20的standalone元件說明。建立專案前按官方版本表選Node與TypeScript，不能把舊專案直接套最新CLI。",
     "issues": [
       "缺少摘要"
@@ -282,15 +282,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-18T07:08:10+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/angular/Angular-forms.md",
     "title": "Angular Reactive Forms：模型、驗證與提交",
     "originalDraft": true,
     "originalDate": "2021-06-24T14:00:58+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：原筆記的Angular CLI／NgModule專案；新範例以Angular 20的standalone元件說明。建立專案前按官方版本表選Node與TypeScript，不能把舊專案直接套最新CLI。",
     "issues": [
       "缺少摘要"
@@ -342,15 +342,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/angular/Angular-npm-Error.md",
     "title": "Angular npm 安裝錯誤：peer dependency 診斷",
     "originalDraft": false,
     "originalDate": "2021-07-04T18:05:34+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：原筆記的Angular CLI／NgModule專案；新範例以Angular 20的standalone元件說明。建立專案前按官方版本表選Node與TypeScript，不能把舊專案直接套最新CLI。",
     "issues": [
       "缺少摘要"
@@ -409,15 +409,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/angular/AngularBsN02.md",
     "title": "Angular CLI 專案結構：舊 NgModule 與新版差異",
     "originalDraft": false,
     "originalDate": "2020-07-05T19:02:31+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：原筆記的Angular CLI／NgModule專案；新範例以Angular 20的standalone元件說明。建立專案前按官方版本表選Node與TypeScript，不能把舊專案直接套最新CLI。",
     "issues": [
       "缺少摘要"
@@ -473,15 +473,15 @@
       "https://editorconfig.org/",
       "https://karma-runner.github.io/latest/index.html"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/angular/AngularCLInotes.md",
     "title": "Angular CLI：開發、產生程式碼與建置",
     "originalDraft": false,
     "originalDate": "2020-08-03T11:42:02+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：原筆記的Angular CLI／NgModule專案；新範例以Angular 20的standalone元件說明。建立專案前按官方版本表選Node與TypeScript，不能把舊專案直接套最新CLI。",
     "issues": [
       "缺少摘要"
@@ -536,15 +536,15 @@
       "https://angular.io/cli/generate",
       "https://gist.github.com/doggy8088/15e434b43992cf25a78700438743774a"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/angular/AngularCheatSheet.md",
     "title": "Angular 小抄：模板、生命週期、DI 與路由",
     "originalDraft": true,
     "originalDate": "2020-11-06T22:11:38+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Angular原有NgModule專案的設計情境；新程式片段採Angular20 standalone方式，舊版差異另列。先使用與專案相容的Node／TypeScript。",
     "issues": [
       "缺少摘要"
@@ -603,15 +603,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/angular/AngularDeployTomcat.md",
     "title": "Angular 部署 Tomcat：base href、靜態檔與子路徑",
     "originalDraft": false,
     "originalDate": "2020-09-25T20:40:28+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Angular原有NgModule專案的設計情境；新程式片段採Angular20 standalone方式，舊版差異另列。先使用與專案相容的Node／TypeScript。",
     "issues": [
       "缺少摘要"
@@ -669,15 +669,15 @@
       "https://stackoverflow.com/questions/51042875/url-rewriting-angular-4-on-tomcat-8-server",
       "https://tomcat.apache.org/tomcat-9.0-doc/windows-service-howto.html"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/angular/AngularFileStructure.md",
     "title": "Angular 目錄設計：依功能分組與共用邊界",
     "originalDraft": false,
     "originalDate": "2020-08-03T09:18:12+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Angular原有NgModule專案的設計情境；新程式片段採Angular20 standalone方式，舊版差異另列。先使用與專案相容的Node／TypeScript。",
     "issues": [
       "缺少摘要"
@@ -727,15 +727,15 @@
       "https://blog.johnwu.cc/article/angular-4-file-structure.html",
       "https://medium.com/@sky22357168/angular-8-file-structure-6cda90142ba4"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/angular/AngularOnIE11.md",
     "title": "Angular 與 IE11：歷史相容維護及遷移",
     "originalDraft": false,
     "originalDate": "2021-03-10T13:21:43+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Angular12及更早版本的IE11歷史維護情境；本次沒有IE11實機，僅檔案查核。",
     "issues": [
       "缺少摘要"
@@ -790,15 +790,15 @@
       "https://github.com/angular/angular-cli/issues/9508",
       "https://npmcdn.com/angular2@2.0.0-beta.21/es6/dev/src/testing/shims_for_IE.js"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/angular/AngularUseCompodoc.md",
     "title": "Compodoc：產生 Angular 檔案與檢查輸出",
     "originalDraft": false,
     "originalDate": "2020-07-20T16:17:45+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Angular原有NgModule專案的設計情境；新程式片段採Angular20 standalone方式，舊版差異另列。先使用與專案相容的Node／TypeScript。",
     "issues": [
       "缺少摘要"
@@ -848,8 +848,8 @@
       "https://tpu.thinkpower.com.tw/tpu/articleDetails/864",
       "https://www.ucamc.com/e-learning/javascript/250-javascript-use-jsdoc"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/angular/AngularUseJavaScript.md",
@@ -913,7 +913,7 @@
     "title": "Angular 圖片縮放：Canvas 與型別化 Service",
     "originalDraft": true,
     "originalDate": "2021-03-12T09:28:08+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Angular原有NgModule專案的設計情境；新程式片段採Angular20 standalone方式，舊版差異另列。先使用與專案相容的Node／TypeScript。",
     "issues": [
       "缺少摘要"
@@ -961,15 +961,15 @@
       "https://blog.csdn.net/yw00yw/article/details/90450000",
       "https://stackoverflow.com/questions/56967991/how-to-resize-base64-image-in-angular"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/build-tools/gradle-error.md",
     "title": "Gradle 編碼排錯：JavaCompile 與 Javadoc",
     "originalDraft": false,
     "originalDate": "2021-07-01T10:08:21+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Gradle 8系Java plugin的Groovy DSL示例。既有專案先確認wrapper版本與對應JDK需求。",
     "issues": [
       "缺少摘要"
@@ -1014,15 +1014,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/docker/docker-command.md",
     "title": "Docker 常用指令：映像、容器與排錯",
     "originalDraft": false,
     "originalDate": "2020-05-31T17:40:46+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Docker Engine 與 Compose v2 的 Linux 容器練習。先確認 Docker daemon 已啟動，以獨立測試專案操作，避免和既有服務同名。",
     "issues": [
       "缺少摘要"
@@ -1070,8 +1070,8 @@
       "https://blog.csdn.net/boling_cavalry/article/details/101145739",
       "https://www.yiibai.com/docker/container_ls.html"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/docker/docker-compose.md",
@@ -1143,7 +1143,7 @@
     "title": "Dockerfile：建立靜態網頁映像",
     "originalDraft": false,
     "originalDate": "2020-09-20T19:45:16+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Docker Engine 與 Compose v2 的 Linux 容器練習。先確認 Docker daemon 已啟動，以獨立測試專案操作，避免和既有服務同名。",
     "issues": [
       "缺少摘要"
@@ -1197,15 +1197,15 @@
     "originalReferences": [
       "http://www.ityouknow.com/docker/2018/03/12/docker-use-dockerfile.html"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/docker/docker-swarm.md",
     "title": "Docker Swarm：服務部署、更新與回滾",
     "originalDraft": true,
     "originalDate": "2022-05-22T21:57:48+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Docker Engine 與 Compose v2 的 Linux 容器練習。先確認 Docker daemon 已啟動，以獨立測試專案操作，避免和既有服務同名。",
     "issues": [
       "缺少摘要"
@@ -1257,15 +1257,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/docker/docker-volumes.md",
     "title": "Docker Volume：持久化、掛載與備份",
     "originalDraft": true,
     "originalDate": "2020-09-20T20:29:24+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Docker Engine 與 Compose v2 的 Linux 容器練習。先確認 Docker daemon 已啟動，以獨立測試專案操作，避免和既有服務同名。",
     "issues": [
       "缺少摘要"
@@ -1323,8 +1323,8 @@
       "https://larrylu.blog/share-image-on-dockerhub-ccb7d9b26fa8",
       "https://www.cnblogs.com/51kata/p/5266626.html"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/docker/install-docker-on-centos8.md",
@@ -1396,7 +1396,7 @@
     "title": "Windows WSL 2 與 Docker：安裝前檢查及錯誤排除",
     "originalDraft": false,
     "originalDate": "2021-06-16T17:10:10+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Windows 的 WSL 2 與 Docker Desktop。原錯誤記錄屬於舊版 WSL，以下使用狀態檢查與官方排錯路線；本次 macOS 未實機重現。",
     "issues": [
       "缺少摘要"
@@ -1452,15 +1452,15 @@
       "https://rdfarm.net/wsl2-error-0xc03a001a/",
       "https://zhuanlan.zhihu.com/p/147233604"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/eclipse/OpenTypeHierarchy.md",
     "title": "Eclipse 型別階層：檢視繼承與實作",
     "originalDraft": false,
     "originalDate": "2020-05-15T16:36:13+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Eclipse IDE 的 Java Development Tools；快捷鍵依 OS 與自訂 keymap 而異。",
     "issues": [
       "缺少摘要"
@@ -1498,15 +1498,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/eclipse/eclipseSettingUtf-8.md",
     "title": "Eclipse UTF-8：工作區、專案與建置一致性",
     "originalDraft": false,
     "originalDate": "2021-04-12T09:08:22+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Eclipse Java專案；原截圖為Windows偏好設定，macOS可從應用程式Settings／Preferences開啟。",
     "issues": [
       "缺少摘要"
@@ -1558,15 +1558,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/eclipse/eclipseUseJUnit.md",
     "title": "Eclipse 與 JUnit 5：建立並執行測試",
     "originalDraft": false,
     "originalDate": "2020-09-29T22:13:19+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：JUnit Jupiter 5.10.3、Java 8以上與支援JUnit5的Eclipse。這是原JUnit5情境，非宣稱最新major。",
     "issues": [
       "缺少摘要"
@@ -1613,15 +1613,15 @@
     "originalReferences": [
       "https://www.eclipse.org/community/eclipse_newsletter/2017/october/article5.php"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/git/GIT-export-diff-file.md",
     "title": "Git 匯出版本差異：固定目標提交並保留空白路徑",
     "originalDraft": false,
     "originalDate": "2022-02-23T18:13:27+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Git 2.x 與 Python 3；匯出的是已提交目標版本，不包含未提交的工作目錄。",
     "issues": [
       "缺少摘要"
@@ -1670,15 +1670,15 @@
       "https://hank7891.github.io/2021/08/11/GIT%E6%9F%A5%E7%9C%8B:%E5%8C%AF%E5%87%BA%E5%B7%AE%E7%95%B0%E6%AA%94%E6%A1%88/",
       "https://medium.com/jiingler/git-%E5%8C%AF%E5%87%BA%E5%B7%AE%E7%95%B0%E6%B8%85%E5%96%AE%E5%92%8C%E6%AA%94%E6%A1%88-42b6ab9c7594"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/git/git-branch-update-master.md",
     "title": "Git 分支同步：把主分支更新帶入工作分支",
     "originalDraft": false,
     "originalDate": "2021-02-02T22:04:27+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Git 2.x，repository 有 origin/master 和自己的工作分支。若主分支為 main，按實際名稱替換。",
     "issues": [
       "缺少摘要"
@@ -1732,15 +1732,15 @@
     "originalReferences": [
       "https://cythilya.github.io/2018/06/19/git-merge-branch-into-master/"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/git/git-command.md",
     "title": "Git 基本流程：檢查、暫存與提交",
     "originalDraft": true,
     "originalDate": "2021-07-14T09:21:29+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Git 2.x；先準備一個可丟棄的本機 repository。",
     "issues": [
       "缺少摘要"
@@ -1792,15 +1792,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/git/git-commit-message.md",
     "title": "Git 提交訊息：Conventional Commits 與拆分原則",
     "originalDraft": true,
     "originalDate": "2021-02-04T12:52:04+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：採 Conventional Commits 1.0 的專案；團隊原有規範優先。",
     "issues": [
       "缺少摘要"
@@ -1848,15 +1848,15 @@
       "https://developer.aliyun.com/article/770277",
       "https://wadehuanglearning.blogspot.com/2019/05/commit-commit-commit-why-what-commit.html"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/git/git-error.md",
     "title": "Git 排錯：本機修改阻擋切換與合併衝突",
     "originalDraft": false,
     "originalDate": "2020-10-06T21:45:42+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Git 2.x；操作前能取得本機修改的備份或可辨識的提交。",
     "issues": [
       "缺少摘要"
@@ -1911,15 +1911,15 @@
       "https://gitbook.tw/chapters/faq/stash.html",
       "https://www.itread01.com/content/1545046022.html"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/git/git-note.md",
     "title": "Git 日常筆記：遠端、忽略規則與回復提交",
     "originalDraft": false,
     "originalDate": "2021-07-13T22:07:36+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Git 2.x 的已存在專案；需要了解第 1 篇的 staged / unstaged 差異。",
     "issues": [
       "缺少摘要"
@@ -1978,15 +1978,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/git/gitLab-error.md",
     "title": "GitLab 認證失敗：HTTPS 憑證與 SSH 診斷",
     "originalDraft": false,
     "originalDate": "2020-05-15T16:36:13+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：GitLab 的 HTTPS／SSH clone 與 fetch；GitLab.com 與自架版本的政策可能不同。",
     "issues": [
       "缺少摘要"
@@ -2040,8 +2040,8 @@
     "originalReferences": [
       "https://dotblogs.com.tw/zeroade/2018/10/11/111941"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/hugo/HugoAddPrism.md",
@@ -2111,7 +2111,7 @@
     "title": "Hugo Disqus：識別碼、本機停用與留言整合",
     "originalDraft": false,
     "originalDate": "2020-05-08T22:29:36+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Hugo現行Extended版本與本站NexT版面覆寫。原文的TOML／舊設定保留為歷史對照，實際以config.yaml及部署固定版本為準。",
     "issues": [
       "缺少摘要"
@@ -2167,15 +2167,15 @@
       "https://vineo.cn/config-disqus.html",
       "https://zh4ui.net/post/2017-04-20-hugo-with-disqus/"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/hugo/hugoAddGoogleAnalytics.md",
     "title": "Hugo GA4：正式站載入與事件確認",
     "originalDraft": false,
     "originalDate": "2021-07-22T18:37:13+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Hugo現行Extended版本與本站NexT版面覆寫。原文的TOML／舊設定保留為歷史對照，實際以config.yaml及部署固定版本為準。",
     "issues": [
       "缺少摘要"
@@ -2229,8 +2229,8 @@
     "originalReferences": [
       "https://gohugo.io/templates/embedded/#google-analytics"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/hugo/hugonotes.md",
@@ -2364,7 +2364,7 @@
     "title": "Java heap space：記憶體不足的診斷與確認",
     "originalDraft": false,
     "originalDate": "2021-03-02T14:35:25+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：JDK 25 的 JVM 記憶體診斷；以下引數為既有應用的設定示意，本文未提供可執行 app.jar，也未重現實際記憶體不足事故。",
     "issues": [
       "缺少摘要"
@@ -2431,8 +2431,8 @@
       "https://www.itread01.com/content/1546150350.html",
       "https://www.itread01.com/content/1546839425.html"
     ],
-    "presentationUpdatedAt": "2026-10-07T23:41:34+08:00",
-    "presentationChanges": "統一 JDK 25 環境與編譯結果；保留原發布日期、歷史情境與來源。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/java/java-DecimalFormat.md",
@@ -2515,7 +2515,7 @@
     "title": "Java 排錯：編譯問題、例外與版本不一致",
     "originalDraft": true,
     "originalDate": "2020-12-09T13:16:00+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：JDK 25 編譯與執行；保留原筆記的基礎語法與教學情境。先安裝 JDK 25，並依第 0 篇確認編譯／執行環境。",
     "issues": [
       "缺少摘要"
@@ -2569,8 +2569,8 @@
     "originalReferences": [
       "https://blog.csdn.net/huangbaokang/article/details/75287126"
     ],
-    "presentationUpdatedAt": "2026-10-07T23:41:34+08:00",
-    "presentationChanges": "統一 JDK 25 環境與編譯結果；保留原發布日期、歷史情境與來源。",
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。",
     "verificationUpdatedAt": "2026-10-07T23:45:37+08:00",
     "runtimeEnvironment": {
       "java": "25.0.4.1",
@@ -2656,7 +2656,7 @@
     "title": "Java 入門 01：編譯並執行第一支程式",
     "originalDraft": false,
     "originalDate": "2020-05-29T06:50:51+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：JDK 25 編譯與執行；保留原筆記的基礎語法與教學情境。先安裝 JDK 25，並依第 0 篇確認編譯／執行環境。",
     "issues": [
       "缺少摘要"
@@ -2715,8 +2715,8 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T23:41:34+08:00",
-    "presentationChanges": "統一 JDK 25 環境與編譯結果；保留原發布日期、歷史情境與來源。",
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。",
     "verificationUpdatedAt": "2026-10-07T23:45:37+08:00",
     "runtimeEnvironment": {
       "java": "25.0.4.1",
@@ -2729,7 +2729,7 @@
     "title": "Java 入門 02：基本型別、預設值與跳脫字元",
     "originalDraft": false,
     "originalDate": "2020-05-30T06:22:46+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：JDK 25 編譯與執行；保留原筆記的基礎語法與教學情境。先安裝 JDK 25，並依第 0 篇確認編譯／執行環境。",
     "issues": [
       "缺少摘要"
@@ -2783,8 +2783,8 @@
     "originalReferences": [
       "https://blog.csdn.net/fysuccess/article/details/40656761"
     ],
-    "presentationUpdatedAt": "2026-10-07T23:41:34+08:00",
-    "presentationChanges": "統一 JDK 25 環境與編譯結果；保留原發布日期、歷史情境與來源。",
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。",
     "verificationUpdatedAt": "2026-10-07T23:45:37+08:00",
     "runtimeEnvironment": {
       "java": "25.0.4.1",
@@ -2797,7 +2797,7 @@
     "title": "Java 入門 03：變數、初始化與作用域",
     "originalDraft": false,
     "originalDate": "2020-06-15T06:20:37+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：JDK 25 編譯與執行；保留原筆記的基礎語法與教學情境。先安裝 JDK 25，並依第 0 篇確認編譯／執行環境。",
     "issues": [
       "缺少摘要"
@@ -2856,8 +2856,8 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T23:41:34+08:00",
-    "presentationChanges": "統一 JDK 25 環境與編譯結果；保留原發布日期、歷史情境與來源。",
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。",
     "verificationUpdatedAt": "2026-10-07T23:45:37+08:00",
     "runtimeEnvironment": {
       "java": "25.0.4.1",
@@ -2870,7 +2870,7 @@
     "title": "Java 入門 04：封裝、繼承與多型",
     "originalDraft": false,
     "originalDate": "2021-07-25T20:58:15+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-18",
     "context": "適用：JDK 25 編譯與執行；保留原筆記的基礎語法與教學情境。先安裝 JDK 25，並依第 0 篇確認編譯／執行環境。",
     "issues": [
       "缺少摘要"
@@ -2915,8 +2915,8 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T23:41:34+08:00",
-    "presentationChanges": "統一 JDK 25 環境與編譯結果；保留原發布日期、歷史情境與來源。",
+    "presentationUpdatedAt": "2026-12-18T07:08:10+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。",
     "verificationUpdatedAt": "2026-10-07T23:45:37+08:00",
     "runtimeEnvironment": {
       "java": "25.0.4.1",
@@ -2984,7 +2984,7 @@
     "title": "HEIC 轉 JPEG：heic2any 的載入、錯誤與輸出限制",
     "originalDraft": false,
     "originalDate": "2021-06-28T04:22:43+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：支援ES2015以上的現代瀏覽器。HTML範例存成獨立檔案，以本地HTTP服務開啟；程式碼僅供讀者複製，不在部落格頁面執行。",
     "issues": [
       "缺少摘要"
@@ -3038,15 +3038,15 @@
     "originalReferences": [
       "https://alexcorvi.github.io/heic2any/"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/javascript/Hide-Button-when-printing.md",
     "title": "列印隱藏按鈕：CSS print media 與預覽確認",
     "originalDraft": false,
     "originalDate": "2021-03-16T09:51:39+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：支援ES2015以上的現代瀏覽器。HTML範例存成獨立檔案，以本地HTTP服務開啟；程式碼僅供讀者複製，不在部落格頁面執行。",
     "issues": [
       "缺少摘要"
@@ -3093,15 +3093,15 @@
     "originalReferences": [
       "https://awpluway.pixnet.net/blog/post/361202835"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/javascript/array-Create-Table.md",
     "title": "JavaScript 陣列產生表格：安全文字與完整欄位",
     "originalDraft": false,
     "originalDate": "2021-03-16T09:55:35+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：支援ES2015以上的現代瀏覽器。HTML範例存成獨立檔案，以本地HTTP服務開啟；程式碼僅供讀者複製，不在部落格頁面執行。",
     "issues": [
       "缺少摘要"
@@ -3153,15 +3153,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/javascript/detect-mobile-device.md",
     "title": "行動裝置偵測：以版面與功能能力取代 UA 猜測",
     "originalDraft": false,
     "originalDate": "2021-03-15T09:20:44+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：支援ES2015以上的現代瀏覽器。HTML範例存成獨立檔案，以本地HTTP服務開啟；程式碼僅供讀者複製，不在部落格頁面執行。",
     "issues": [
       "缺少摘要"
@@ -3215,15 +3215,15 @@
     "originalReferences": [
       "https://tso1158687.github.io/blog/2019/03/10/detect-mobile-device/"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/javascript/joinWillJavaScriptCourse.md",
     "title": "JavaScript 核心複習：型別、作用域與物件傳遞",
     "originalDraft": true,
     "originalDate": "2021-03-22T11:58:06+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：現代ECMAScript與Node／瀏覽器；原課程主題保留，新增內容為官方檔案與自製範例的複習。",
     "issues": [
       "缺少摘要"
@@ -3275,15 +3275,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/javascript/select-JsonList.md",
     "title": "JavaScript JSON 下拉選單：解析、選項與選取結果",
     "originalDraft": true,
     "originalDate": "2021-03-16T10:04:40+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：支援ES2015以上的現代瀏覽器。HTML範例存成獨立檔案，以本地HTTP服務開啟；程式碼僅供讀者複製，不在部落格頁面執行。",
     "issues": [
       "缺少摘要"
@@ -3335,15 +3335,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/javascript/table-Search.md",
     "title": "JavaScript 表格搜尋：保留欄位並篩選整列",
     "originalDraft": true,
     "originalDate": "2021-03-16T10:02:22+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：支援ES2015以上的現代瀏覽器。HTML範例存成獨立檔案，以本地HTTP服務開啟；程式碼僅供讀者複製，不在部落格頁面執行。",
     "issues": [
       "缺少摘要"
@@ -3395,15 +3395,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/kafka/kafka-eagle.md",
     "title": "Kafka Eagle／EFAK：歷史監控配置與 Kafka 版本界線",
     "originalDraft": true,
     "originalDate": "2023-08-29T10:50:12Z",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：原Kafka Eagle／EFAK的ZooKeeper時代部署筆記；版本與Kafka支援需檢視所選工具release，不套用到全部Kafka版本。",
     "issues": [
       "缺少摘要"
@@ -3469,15 +3469,15 @@
       "https://www.cnblogs.com/smartloli/p/15732794.html",
       "https://www.cnblogs.com/smartloli/p/16728995.html"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。以 Kafka 與 EFAK 取代佔位標籤。"
   },
   {
     "path": "content/post/linux/Install-CentOS-8.md",
     "title": "CentOS Linux 8 安裝紀錄：VM 流程與 EOL 說明",
     "originalDraft": true,
     "originalDate": "2020-06-29T08:51:38+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：CentOS Linux 8 的歷史安裝情境。該版本已結束維護；本篇用於理解舊系統，不建議新服務繼續部署。",
     "issues": [
       "缺少摘要"
@@ -3539,15 +3539,15 @@
       "https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/managing_storage_devices/getting-started-with-swap_managing-storage-devices#recommended-system-swap-space_getting-started-with-swap",
       "https://cockpit-project.org/"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/linux/LinuxCommand.md",
     "title": "Linux 基礎指令：路徑、檔案與許可權",
     "originalDraft": false,
     "originalDate": "2020-06-22T19:01:50+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Linux 的 Bash 與 GNU coreutils；以下在可丟棄資料夾練習。",
     "issues": [
       "缺少摘要"
@@ -3590,15 +3590,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/linux/linux-must-install-software.md",
     "title": "Linux 網路工具：ss、systemctl 與 firewalld",
     "originalDraft": false,
     "originalDate": "2021-04-07T09:54:34+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：使用 systemd 的 Linux；firewalld 是否安裝與啟用依發行版而異。",
     "issues": [
       "缺少摘要"
@@ -3645,15 +3645,15 @@
     "originalReferences": [
       "https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-using-firewalld-on-centos-8"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/net/IP.md",
     "title": "IP 與子網：IPv4、IPv6、私有位址和 CIDR",
     "originalDraft": false,
     "originalDate": "2020-10-06T22:18:37+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：IPv4／IPv6與一般開發網路診斷。平臺專用命令按本文標示的OS使用，不混用Linux與Windows引數。",
     "issues": [
       "缺少摘要"
@@ -3709,15 +3709,15 @@
       "https://zh.wikipedia.org/wiki/子网#网络掩码",
       "https://zh.wikipedia.org/wiki/无类别域间路由"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/net/SSLandTLSandHttps.md",
     "title": "SSL、TLS 與 HTTPS：憑證、握手和驗證限制",
     "originalDraft": false,
     "originalDate": "2020-12-23T11:38:01+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：IPv4／IPv6與一般開發網路診斷。平臺專用命令按本文標示的OS使用，不混用Linux與Windows引數。",
     "issues": [
       "缺少摘要"
@@ -3813,15 +3813,15 @@
       "https://zh.wikipedia.org/wiki/傳輸層安全性協定",
       "https://zh.wikipedia.org/wiki/超文本传输安全协议"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/net/chromeTools.md",
     "title": "Chrome DevTools Overrides：本地模擬回應與保留修改",
     "originalDraft": false,
     "originalDate": "2021-04-11T19:11:37+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Chrome DevTools近期版本的Local Overrides；不同版本選單名稱可能略有差異。本次以檔案核對流程，未修改外部服務。",
     "issues": [
       "缺少摘要"
@@ -3868,15 +3868,15 @@
     "originalReferences": [
       "https://pvencs.blogspot.com/2019/01/chrome-dev-tool-overrides.html"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/net/hosts.md",
     "title": "hosts 設定：本地名稱對映與 DNS 診斷",
     "originalDraft": false,
     "originalDate": "2021-04-06T09:40:12+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：IPv4／IPv6與一般開發網路診斷。平臺專用命令按本文標示的OS使用，不混用Linux與Windows引數。",
     "issues": [
       "缺少摘要"
@@ -3923,15 +3923,15 @@
     "originalReferences": [
       "https://blog.gtwang.org/wordpress/migrate-wordpress-to-lemp-server/"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/net/windows-route.md",
     "title": "Windows 路由：字首、介面與暫時規則",
     "originalDraft": false,
     "originalDate": "2021-02-01T18:04:51+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Windows IPv4路由表。本文新增規則僅示意隔離測試拓撲，本次macOS未修改Windows路由。",
     "issues": [
       "缺少摘要"
@@ -3983,15 +3983,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/net/windowsNetCmd.md",
     "title": "Windows 網路排錯：IP、DNS、TCP 與程式",
     "originalDraft": false,
     "originalDate": "2021-01-10T18:04:51+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Windows10/11與PowerShell NetTCPIP；外部example.com只是可替換測試目的，不聲稱本次執行Windows指令。",
     "issues": [
       "缺少摘要"
@@ -4047,15 +4047,15 @@
       "https://kknews.cc/zh-tw/code/o3jx8z5.html",
       "https://www.itread01.com/content/1550289784.html"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/nginx/NginxForwindows.md",
     "title": "Windows Nginx：靜態站、反向代理與設定檢查",
     "originalDraft": true,
     "originalDate": "2020-09-30T07:03:04+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Windows版Nginx本機測試；官方Windows版有功能／效能限制，正式服務按平臺需求評估。",
     "issues": [
       "缺少摘要"
@@ -4120,15 +4120,15 @@
       "https://docs.microsoft.com/zh-tw/aspnet/core/host-and-deploy/linux-nginx",
       "https://www.nginx.com/resources/wiki/start/topics/examples/full/"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/other/FTPvsFTPSvsSFTP.md",
     "title": "FTP、FTPS 與 SFTP：協定和連線埠差異",
     "originalDraft": true,
     "originalDate": "2023-07-27T18:55:20Z",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：檔案傳輸協定比較；實際port由服務端配置，不以預設值代替檢查。",
     "issues": [
       "缺少摘要"
@@ -4182,15 +4182,15 @@
     "originalReferences": [
       "https://hackmd.io/tBJORR5_R7mNTMnijUlOfw?both"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/other/HighAvailability.md",
     "title": "高可用性架構：Active-Active、備援與故障測試",
     "originalDraft": false,
     "originalDate": "2021-04-18T15:42:33+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Web／資料庫服務的架構閱讀筆記；概念不能代替特定產品的支援拓撲。",
     "issues": [
       "缺少摘要"
@@ -4248,15 +4248,15 @@
       "https://ithelp.ithome.com.tw/questions/10199789",
       "https://www.fansysoft.com/liferay-high-availability"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/other/Java技術人員技能.md",
     "title": "Java 工程師學習地圖：基礎、交付與架構能力",
     "originalDraft": false,
     "originalDate": "2021-03-15T09:33:44+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Java後端／全端的學習規劃，不是職缺一律必備的產品清單。",
     "issues": [
       "缺少摘要"
@@ -4315,8 +4315,8 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/other/Markdown.md",
@@ -4387,7 +4387,7 @@
     "title": "系統分析 SA：釐清需求與可驗收規格",
     "originalDraft": false,
     "originalDate": "2021-03-15T09:34:44+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：系統分析與軟體設計的工作分工；職稱和責任由團隊實際流程決定。",
     "issues": [
       "缺少摘要"
@@ -4432,15 +4432,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/other/ask-questions.md",
     "title": "技術提問：重現步驟、預期結果與診斷證據",
     "originalDraft": false,
     "originalDate": "2023-06-30T07:38:52+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：向團隊、issue tracker與技術社群提問；先依對方的issue模板填寫。",
     "issues": [
       "缺少摘要"
@@ -4487,15 +4487,15 @@
       "https://github.com/ryanhanwu/How-To-Ask-Questions-The-Smart-Way",
       "https://tw.alphacamp.co/blog/orid-objective-reflective-interpretive-decisional"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/other/book.md",
     "title": "技術閱讀清單：Spring、全端與 JavaScript 的選讀方式",
     "originalDraft": true,
     "originalDate": "2021-03-15T10:02:31+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：2021年原始待讀清單的整理；書籍內容可能使用舊框架，需搭配當前官方檔案。",
     "issues": [
       "缺少摘要"
@@ -4554,15 +4554,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/other/mongodb_install.md",
     "title": "Windows MongoDB：免安裝配置與 mongosh 確認",
     "originalDraft": false,
     "originalDate": "2023-07-30T22:37:01+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：MongoDB Community 8.x的Windows本地練習；使用前查所選版本支援的Windows與CPU，原舊版安裝路徑僅作對照。",
     "issues": [
       "缺少摘要"
@@ -4619,15 +4619,15 @@
       "https://ithelp.ithome.com.tw/articles/10186324",
       "https://www.mongodb.com/download-center/community/releases"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/other/vagrant.md",
     "title": "Vagrant：VM 生命週期、SSH 與共享檔案",
     "originalDraft": false,
     "originalDate": "2021-03-03T13:45:46+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Vagrant2、已安裝且支援主機架構的provider。原CentOS8／VirtualBox示例是歷史環境。",
     "issues": [
       "缺少摘要"
@@ -4688,15 +4688,15 @@
     "originalReferences": [
       "https://github.com/invernizzi/vagrant-scp"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/other/windows_裝機必裝.md",
     "title": "Windows 開發工具清單：用途與安裝後檢查",
     "originalDraft": false,
     "originalDate": "2021-10-06T09:12:56+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：受支援Windows開發環境的工具規劃；不代表每個產品都必裝或目前都免費。",
     "issues": [
       "缺少摘要"
@@ -4755,15 +4755,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/other/使用notepad指令救援資料.md",
     "title": "Windows 修復環境複製資料：Notepad 與磁碟辨識",
     "originalDraft": false,
     "originalDate": "2021-03-15T09:50:02+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：可進WinRE／安裝媒體命令提示字元且磁碟仍可讀取的Windows；本次未操作故障磁碟。",
     "issues": [
       "缺少摘要"
@@ -4808,15 +4808,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/other/前後端分離.md",
     "title": "前後端分離：API 契約、部署與成本",
     "originalDraft": false,
     "originalDate": "2021-03-03T13:45:46+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：瀏覽器應用與HTTP API的架構規劃，不侷限單一前端框架。",
     "issues": [
       "缺少摘要"
@@ -4868,15 +4868,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/other/名詞.md",
     "title": "軟體與網路名詞：NAT、代理、加密與認證",
     "originalDraft": false,
     "originalDate": "2021-02-27T10:54:25+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：工程名詞閱讀與跨團隊溝通；具體產品實作以對應規格為準。",
     "issues": [
       "缺少摘要"
@@ -4943,15 +4943,15 @@
       "https://www.design-hu.com/web-news/cms.html",
       "https://www.itread01.com/content/1533656342.html"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/other/寫程式API文件的工具.md",
     "title": "API 文件工具：OpenAPI、Slate 與 apiDoc 的選擇",
     "originalDraft": false,
     "originalDate": "2021-07-20T06:49:34+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：HTTP API檔案規劃；工具產物不會自動代替後端驗證或契約測試。",
     "issues": [
       "缺少摘要"
@@ -5014,8 +5014,8 @@
       "https://softnshare.com/opensource-slate/",
       "https://weijutu.github.io/2018/08/02/tools/slate-api-document/"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/other/畫流程圖的工具.md",
@@ -5102,7 +5102,7 @@
     "title": "金額計算與浮點誤差：整數單位、Decimal 與捨入",
     "originalDraft": false,
     "originalDate": "2021-03-22T11:14:01+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：軟體中的十進位金額表示；實際幣別小數位與業務捨入由產品契約決定。",
     "issues": [
       "缺少摘要"
@@ -5157,15 +5157,15 @@
       "https://blog.darkthread.net/blog/about-money-distribution/",
       "https://www.ithome.com.tw/voice/112663"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/redis/redis-Install.md",
     "title": "Redis 安裝：本機 Docker 與平臺選擇",
     "originalDraft": false,
     "originalDate": "2020-05-20T10:11:13+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-18",
     "context": "適用：Redis 7.4 的獨立測試 instance。舊 Redis 6 與 microsoftarchive Windows 版本只作為歷史背景。",
     "issues": [
       "缺少摘要"
@@ -5215,15 +5215,15 @@
       "https://www.linuxtechi.com/install-redis-server-on-centos-8-rhel-8/",
       "https://zh.wikipedia.org/wiki/Redis"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-18T07:08:10+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/redis/redis-command.md",
     "title": "Redis 指令：鍵值、到期與資料結構",
     "originalDraft": true,
     "originalDate": "2021-04-06T10:15:58+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Redis 7.4，先依安裝篇建立 note-redis。以下在容器內 redis-cli 互動終端操作。",
     "issues": [
       "缺少摘要"
@@ -5275,15 +5275,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/redis/redis-config.md",
     "title": "Redis 設定：監聽、記憶體與持久化",
     "originalDraft": true,
     "originalDate": "2021-04-06T10:22:06+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Redis 7.4 的 localhost 練習；Redis Cluster 不支援用 SELECT 做多資料庫隔離。",
     "issues": [
       "缺少摘要"
@@ -5335,15 +5335,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/server/tomcatSetEnvironment.md",
     "title": "Tomcat 設定：JNDI、環境變數與 JVM 引數",
     "originalDraft": false,
     "originalDate": "2021-04-05T16:33:28+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Tomcat 9 的 javax 應用；Tomcat 10+ 改為 jakarta，遷移需核對應用與依賴。",
     "issues": [
       "缺少摘要"
@@ -5395,15 +5395,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/server/tomcatSetserverxml.md",
     "title": "Tomcat server.xml：上傳限制與應用部署",
     "originalDraft": false,
     "originalDate": "2021-04-06T09:29:21+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Tomcat 9 與 Spring Boot 2 的歷史部署情境。使用其他 major 時依對應檔案調整。",
     "issues": [
       "缺少摘要"
@@ -5455,15 +5455,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/server/tomcatSettingUser.md",
     "title": "Tomcat Manager：角色、使用者與存取範圍",
     "originalDraft": false,
     "originalDate": "2021-03-03T13:33:50+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Tomcat 9 的 MemoryUserDatabase 管理帳號；其他Realm需各自身份來源配置。",
     "issues": [
       "缺少摘要"
@@ -5511,15 +5511,15 @@
       "https://blog.csdn.net/begin27/article/details/50966261",
       "https://www.cnblogs.com/0201zcr/p/6668010.html"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/spring-boot/spring-boot-Swagger2.md",
     "title": "Spring Boot API 文件：Swagger 2 歷史整合與 OpenAPI 3",
     "originalDraft": true,
     "originalDate": "2020-07-03T16:01:24+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：保留原 Spring／Spring Boot 歷史筆記；可重現練習統一採 Spring Boot 3.5.16、JDK 25 與 Maven，使用 jakarta 套件。編譯目標為 Java 25；上線仍需核對依賴及部署環境。",
     "issues": [
       "缺少摘要"
@@ -5571,8 +5571,8 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T23:41:34+08:00",
-    "presentationChanges": "統一 JDK 25 環境與編譯結果；保留原發布日期、歷史情境與來源。",
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。",
     "verificationUpdatedAt": "2026-10-07T23:45:37+08:00",
     "runtimeEnvironment": {
       "java": "25.0.4.1",
@@ -5588,7 +5588,7 @@
     "title": "Spring Profile 與 Maven Profile：執行期和建置期",
     "originalDraft": true,
     "originalDate": "2023-07-06T11:48:00Z",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：保留原 Spring／Spring Boot 歷史筆記；可重現練習統一採 Spring Boot 3.5.16、JDK 25 與 Maven，使用 jakarta 套件。編譯目標為 Java 25；上線仍需核對依賴及部署環境。",
     "issues": [
       "缺少摘要"
@@ -5646,8 +5646,8 @@
       "https://matthung0807.blogspot.com/2020/04/spring-boot-different-environment.html",
       "https://www.baeldung.com/spring-profiles"
     ],
-    "presentationUpdatedAt": "2026-10-07T23:41:34+08:00",
-    "presentationChanges": "統一 JDK 25 環境與編譯結果；保留原發布日期、歷史情境與來源。",
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。",
     "verificationUpdatedAt": "2026-10-07T23:45:37+08:00",
     "runtimeEnvironment": {
       "java": "25.0.4.1",
@@ -5663,7 +5663,7 @@
     "title": "ConditionalOnProperty：條件式 Bean 與測試",
     "originalDraft": true,
     "originalDate": "2021-02-03T11:41:55+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：保留原 Spring／Spring Boot 歷史筆記；可重現練習統一採 Spring Boot 3.5.16、JDK 25 與 Maven，使用 jakarta 套件。編譯目標為 Java 25；上線仍需核對依賴及部署環境。",
     "issues": [
       "缺少摘要"
@@ -5710,8 +5710,8 @@
     "originalReferences": [
       "https://blog.csdn.net/sqlgao22/article/details/96476754"
     ],
-    "presentationUpdatedAt": "2026-10-07T23:41:34+08:00",
-    "presentationChanges": "統一 JDK 25 環境與編譯結果；保留原發布日期、歷史情境與來源。",
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。",
     "verificationUpdatedAt": "2026-10-07T23:45:37+08:00",
     "runtimeEnvironment": {
       "java": "25.0.4.1",
@@ -5832,7 +5832,7 @@
     "title": "Spring Cloud Eureka：服務註冊與健康確認",
     "originalDraft": true,
     "originalDate": "2021-03-04T09:48:06+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Spring Cloud Netflix的歷史Eureka架構；本文舊配置僅檔案查核，未架設外部註冊叢集。",
     "issues": [
       "缺少摘要"
@@ -5877,15 +5877,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T23:41:34+08:00",
-    "presentationChanges": "統一 JDK 25 環境與編譯結果；保留原發布日期、歷史情境與來源。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/spring-cloud/spring-cloud-Gateway.md",
     "title": "Spring Cloud Gateway：路由、過濾與 Actuator 邊界",
     "originalDraft": false,
     "originalDate": "2021-04-12T14:08:40+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：原Boot2的WebFlux Gateway歷史配置；新版替代線另列。外部服務以本地HTTP文字檔模擬，Gateway本身未於本次實機啟動。",
     "issues": [
       "缺少摘要"
@@ -5963,8 +5963,8 @@
       "https://docs.spring.io/spring-cloud-gateway/docs/current/reference/html/",
       "https://www.cnblogs.com/crazymakercircle/p/11704077.html"
     ],
-    "presentationUpdatedAt": "2026-10-07T23:41:34+08:00",
-    "presentationChanges": "統一 JDK 25 環境與編譯結果；保留原發布日期、歷史情境與來源。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/spring/spring-data-Jpa-Notes.md",
@@ -6044,7 +6044,7 @@
     "title": "Transactional：代理、回滾與交易範圍",
     "originalDraft": true,
     "originalDate": "2021-04-27T20:58:19+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：保留原 Spring／Spring Boot 歷史筆記；可重現練習統一採 Spring Boot 3.5.16、JDK 25 與 Maven，使用 jakarta 套件。編譯目標為 Java 25；上線仍需核對依賴及部署環境。",
     "issues": [
       "缺少摘要"
@@ -6100,8 +6100,8 @@
       "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/annotation/Propagation.html",
       "https://stackoverflow.com/questions/26387399/javax-transaction-transactional-vs-org-springframework-transaction-annotation-tr"
     ],
-    "presentationUpdatedAt": "2026-10-07T23:41:34+08:00",
-    "presentationChanges": "統一 JDK 25 環境與編譯結果；保留原發布日期、歷史情境與來源。",
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。",
     "verificationUpdatedAt": "2026-10-07T23:45:37+08:00",
     "runtimeEnvironment": {
       "java": "25.0.4.1",
@@ -6117,7 +6117,7 @@
     "title": "SQL Server T-SQL：建表、修改欄位與交易練習",
     "originalDraft": false,
     "originalDate": "2021-03-15T09:31:14+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：SQL Server2019/2022的T-SQL；在測試session操作#暫存表，不對正式資料庫做DDL。",
     "issues": [
       "缺少摘要"
@@ -6172,15 +6172,15 @@
       "https://www.fooish.com/sql/alter-table.html",
       "https://www.fooish.com/sql/default-constraint.html"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/sql/sql-server.md",
     "title": "SQL Server 許可權：Login、User 與最小角色",
     "originalDraft": false,
     "originalDate": "2021-08-02T22:03:19+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：SQL Server2019/2022測試資料庫，需由有相應管理許可權的帳號建立測試物件。",
     "issues": [
       "缺少摘要"
@@ -6239,15 +6239,15 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/visual-studio-code/VSCodeUseRemote.md",
     "title": "VS Code Remote SSH：連線、遠端資料夾與 Vagrant",
     "originalDraft": false,
     "originalDate": "2021-02-08T11:11:01+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：VS Code Remote-SSH與受支援遠端OS；先能用標準SSH成功登入。",
     "issues": [
       "缺少摘要"
@@ -6304,8 +6304,8 @@
       "https://code.visualstudio.com/docs/remote/troubleshooting#_installing-a-supported-ssh-client",
       "https://hackmd.io/@brick9450/vscode-remote"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/vue/vue-00-學習路線總整理.md",
@@ -6531,7 +6531,7 @@
     "title": "Vue 教學 04：ref、reactive 與模板引用",
     "originalDraft": true,
     "originalDate": "2026-03-22T20:04:00+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Vue 3.5 的單檔元件與 Composition API。先依[第 00 章]({{< ref \"/post/vue/vue-00-學習路線總整理.md\" >}})建立 Vite 專案；除另有指定，範例取代 `src/App.vue`。",
     "issues": [
       "缺少摘要"
@@ -6585,8 +6585,8 @@
     "originalReferences": [
       "https://www.notion.so/98b881454a694080a84fb7988c2b3d8a"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/vue/vue-05-watch監視屬性.md",
@@ -7309,7 +7309,7 @@
     "title": "Vue 教學 18：history、hash 與部署基底",
     "originalDraft": true,
     "originalDate": "2026-03-22T20:18:00+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Vue 3.5 與 Vue Router 4。先完成第 00 章環境與[第 15 章的路由骨架]({{< ref \"/post/vue/vue-15-路由基本接線.md\" >}})，後續範例依指定檔案替換。",
     "issues": [
       "缺少摘要"
@@ -7361,8 +7361,8 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/vue/vue-19-命名與巢狀路由.md",
@@ -7846,7 +7846,7 @@
     "title": "Vue 教學 28：Vite 建置、環境變數與資源路徑",
     "originalDraft": true,
     "originalDate": "2026-03-22T20:28:00+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Vue 3.5 的單檔元件與 Composition API。先依[第 00 章]({{< ref \"/post/vue/vue-00-學習路線總整理.md\" >}})建立 Vite 專案；除另有指定，範例取代 `src/App.vue`。",
     "issues": [
       "缺少摘要"
@@ -7905,8 +7905,8 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/vue/vue-29-Vue動畫.md",
@@ -8026,7 +8026,7 @@
     "title": "Vue 教學 31：電影目錄實作與本地模擬資料",
     "originalDraft": true,
     "originalDate": "2026-03-22T20:31:00+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-17",
     "context": "適用：Vue 3.5 的單檔元件與 Composition API。先依[第 00 章]({{< ref \"/post/vue/vue-00-學習路線總整理.md\" >}})建立 Vite 專案；除另有指定，範例取代 `src/App.vue`。",
     "issues": [
       "缺少摘要"
@@ -8078,8 +8078,8 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。"
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "將摘要與同文導言改為讀者可查詢的問題或操作目標。"
   },
   {
     "path": "content/post/system-design/▶️ YT-Fred 那些年我們實作過的抽獎系統｜Will 保哥 × Fred：機率設計五個維度、大獎不靠機率、Redis 扣庫存與壓測（筆記）.md",
@@ -8692,6 +8692,41 @@
     "published": true,
     "verificationType": "documentation",
     "reviewedAt": "2026-12-03"
+  },
+  {
+    "path": "content/post/other/developer-bookmarks.md",
+    "title": "關注網站",
+    "originalDraft": false,
+    "originalDate": "2026-12-08T00:00:00+08:00",
+    "context": "依程式學習、Spring Boot 面試、網路維運與開源探索分類。",
+    "issues": [],
+    "changes": "將原稿精簡為依用途排列的七筆站名與完整網址。",
+    "sources": [
+      "https://pdai.tech/",
+      "https://ddkk.com/",
+      "https://liaoxuefeng.com/?src=redirect",
+      "https://www.hwchiu.com/",
+      "https://www.jianshu.com/p/67fce672e03e",
+      "https://www.interviewbit.com/spring-boot-interview-questions/",
+      "https://github.com/trending"
+    ],
+    "originalReferences": [
+      "https://pdai.tech/",
+      "https://ddkk.com/",
+      "https://liaoxuefeng.com/?src=redirect",
+      "https://www.hwchiu.com/",
+      "https://www.jianshu.com/p/67fce672e03e",
+      "https://www.interviewbit.com/spring-boot-interview-questions/",
+      "https://github.com/trending"
+    ],
+    "verification": "核對原站頁面、原站搜尋摘錄及 pdai 作者的網站說明。網站驗收與查核範圍見 docs/harness/2026-12-08-developer-bookmarks.md。",
+    "status": "complete",
+    "published": true,
+    "verificationType": "documentation",
+    "reviewedAt": "2026-12-09",
+    "lastmod": "2026-12-17",
+    "presentationUpdatedAt": "2026-12-17T21:56:20+08:00",
+    "presentationChanges": "依四種用途改寫書籤摘要，保留七筆網址與表格。"
   },
   {
     "path": "content/post/muse-ideas.md",

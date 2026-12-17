@@ -7,11 +7,11 @@ tags:
  - "Nginx"
 toc: true
 draft: false
-description: "補上完整 nginx.conf，保留 Windows 路徑與 reload 操作並說明平臺限制。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "在 Windows 上用 Nginx 提供靜態頁面與反向代理，從 nginx.conf 語法檢查到重新載入，逐步確認設定。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補上完整 nginx.conf，保留 Windows 路徑與 reload 操作並說明平臺限制。
+在 Windows 上用 Nginx 提供靜態頁面與反向代理，從 nginx.conf 語法檢查到重新載入，逐步確認設定。
 
 <!--more-->
 

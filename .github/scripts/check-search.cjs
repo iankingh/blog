@@ -71,8 +71,17 @@ function harness(extraContext = {}) {
     setImmediate(() => dialog.dispatch('close'));
   };
   const input = new Element('input');
+  input.setAttribute('role', 'combobox');
+  input.setAttribute('aria-autocomplete', 'list');
+  input.setAttribute('aria-controls', 'search-results');
+  input.setAttribute('aria-expanded', 'false');
   const results = new Element();
+  results.id = 'search-results';
+  results.setAttribute('role', 'listbox');
+  results.setAttribute('aria-busy', 'false');
   const status = new Element('p');
+  const more = new Element('button');
+  more.hidden = true;
   const retry = new Element('button');
   retry.hidden = true;
   const close = new Element('button');
@@ -83,9 +92,9 @@ function harness(extraContext = {}) {
   const sideLink = new Element('a');
   sidebar.append(sideLink);
   sidebar.querySelector = () => sideLink;
-  dialog.append(input, close, retry, results);
+  dialog.append(input, close, retry, results, more);
   sidebar.querySelectorAll = () => [sideLink];
-  const bySelector = { '#search-dialog': dialog, '#quest-search': input, '.search-results': results, '.search-status': status, '.search-retry': retry, '.search-close': close, '.menu-toggle': menu, '#sidebar': sidebar };
+  const bySelector = { '#search-dialog': dialog, '#quest-search': input, '.search-results': results, '.search-status': status, '.search-retry': retry, '.search-more': more, '.search-close': close, '.menu-toggle': menu, '#sidebar': sidebar };
   document.querySelector = selector => bySelector[selector];
   document.querySelectorAll = selector => selector === '[data-search-open]' ? [opener] : [];
   document.createElement = tag => {
@@ -102,7 +111,7 @@ function harness(extraContext = {}) {
     return new Promise((resolve, reject) => requests.push({ resolve, reject }));
   };
   vm.runInNewContext(source, { document, fetch, Promise, Error, RegExp, Set, ...extraContext });
-  return { document, dialog, input, results, status, retry, close, opener, menu, sidebar, sideLink, requests };
+  return { document, dialog, input, results, status, retry, more, close, opener, menu, sidebar, sideLink, requests };
 }
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const fixture = [
@@ -179,7 +188,7 @@ const marksOf = el => el.children.filter(child => child.tagName === 'MARK').map(
     'Results must rank title > tags > summary > body with lastmod desc tie-break'
   );
 
-  // Result cap at 30 with count summary
+  // Reveal cached matches in batches while keeping the keyboard selection in sync.
   const capped = harness();
   const manyPosts = Array.from({ length: 42 }, (_, i) => ({
     title: `Spring Note ${i + 1}`,
@@ -197,17 +206,64 @@ const marksOf = el => el.children.filter(child => child.tagName === 'MARK').map(
   assert.equal(capped.results.children.length, 30, 'Rendered results must be capped at 30');
   assert.equal(capped.status.textContent, '找到 42 筆，顯示前 30 筆');
 
-  // Keyboard navigation: Cmd/Ctrl + K, ArrowDown, ArrowUp, Enter, Escape
+  assert(!capped.more.hidden);
+  const first = capped.results.children[0];
+  capped.more.click();
+  assert.equal(capped.results.children.length, 42);
+  assert.equal(capped.results.children[0], first);
+  assert.equal(new Set(capped.results.children.map(item => item.href)).size, 42);
+  assert.equal(capped.input.getAttribute('aria-activedescendant'), 'search-result-30');
+  assert.equal(capped.document.activeElement, capped.input);
+  assert(capped.more.hidden);
+  assert.equal(capped.status.textContent, '找到 42 筆');
+  type(capped, 'Spring');
+  assert.equal(capped.results.children.length, 30);
+  type(capped, 'Nonexistent');
+  capped.more.click();
+  assert(capped.more.hidden);
+  assert.equal(capped.results.children.length, 0);
+  assert.equal(capped.requests.length, 1);
+
+  for (const total of [30, 60, 61]) {
+    const batch = harness();
+    batch.opener.click();
+    type(batch, 'Spring');
+    respond(batch, Array.from({ length: total }, (_, i) => ({
+      ...manyPosts[0], url: `/blog/${i}/`
+    })));
+    await tick();
+    for (let start = 30; start < total; start += 30) {
+      assert(!batch.more.hidden);
+      batch.more.click();
+      assert.equal(batch.input.getAttribute('aria-activedescendant'), `search-result-${start}`);
+      assert.equal(batch.results.children.length, Math.min(total, start + 30));
+    }
+    assert(batch.more.hidden);
+    assert.equal(batch.results.children.length, total);
+  }
+
+  // Keyboard navigation: Cmd/Ctrl + K, ArrowDown, ArrowUp, Enter, Escape, and ARIA combobox/listbox states
   const keys = harness();
+  assert.equal(keys.input.getAttribute('role'), 'combobox');
+  assert.equal(keys.results.getAttribute('role'), 'listbox');
+  assert.equal(keys.input.getAttribute('aria-expanded'), 'false');
   keys.document.dispatch('keydown', { key: 'k', metaKey: true, target: keys.opener });
   assert(keys.dialog.open, 'Cmd+K must open search dialog');
   type(keys, 'spring');
   respond(keys, rankFixture);
   await tick();
+  assert.equal(keys.input.getAttribute('aria-expanded'), 'true', 'Rendered results must set aria-expanded="true"');
+  assert(keys.results.children.every(item => item.getAttribute('role') === 'option'), 'Every rendered result must carry role="option"');
+  assert(keys.results.children.every(item => item.getAttribute('aria-selected') === 'false'));
   keys.document.dispatch('keydown', { key: 'ArrowDown', target: keys.input });
   assert(keys.results.children[0].classList.contains('is-active'));
   assert.equal(keys.results.children[0].getAttribute('aria-selected'), 'true');
   assert.equal(keys.input.getAttribute('aria-activedescendant'), 'search-result-0');
+  keys.close.focus();
+  keys.document.dispatch('keydown', { key: 'k', metaKey: true, target: keys.close });
+  assert.equal(keys.document.activeElement, keys.input, 'Cmd+K while dialog is open must focus input');
+  assert.equal(keys.results.children.length, rankFixture.length, 'Cmd+K while open must not re-run search or clear results');
+  assert.equal(keys.input.getAttribute('aria-activedescendant'), 'search-result-0', 'Cmd+K while open must preserve active selection');
   keys.document.dispatch('keydown', { key: 'ArrowDown', target: keys.input });
   assert(!keys.results.children[0].classList.contains('is-active'));
   assert(keys.results.children[1].classList.contains('is-active'));
@@ -232,12 +288,38 @@ const marksOf = el => el.children.filter(child => child.tagName === 'MARK').map(
   }
   keys.document.dispatch('keydown', { key: 'Enter', target: keys.input });
   assert.equal(keys.results.children[0].clicked, 1, 'Enter must activate the highlighted result');
+  type(keys, 'no-such-query-xyz');
+  await tick();
+  assert.equal(keys.input.getAttribute('aria-expanded'), 'false', 'Empty result set must set aria-expanded="false"');
+  assert.equal(keys.input.getAttribute('aria-activedescendant'), undefined);
+  type(keys, 'spring');
+  await tick();
+  assert.equal(keys.input.getAttribute('aria-expanded'), 'true');
   keys.document.dispatch('keydown', { key: 'Escape', target: keys.input });
   assert(!keys.dialog.open);
+  assert.equal(keys.input.getAttribute('aria-expanded'), 'false', 'Closing dialog must set aria-expanded="false"');
+  assert.equal(keys.input.getAttribute('aria-activedescendant'), undefined);
   keys.document.dispatch('keydown', { key: 'K', ctrlKey: true, target: keys.opener });
   assert(keys.dialog.open, 'Ctrl+K must open search dialog');
 
-  // Debounce coalesces rapid trusted user input while clearing immediately
+  // Cached index must not flicker aria-busy or loading text on subsequent queries
+  const cached = harness();
+  const busyChanges = [];
+  const origSetAttr = cached.results.setAttribute.bind(cached.results);
+  cached.results.setAttribute = (name, value) => {
+    if (name === 'aria-busy') busyChanges.push(String(value));
+    origSetAttr(name, value);
+  };
+  cached.opener.dispatch('click');
+  respond(cached);
+  await tick();
+  busyChanges.length = 0;
+  type(cached, 'Other');
+  assert(!busyChanges.includes('true'), 'Cached search must not toggle aria-busy="true"');
+  assert(!cached.status.textContent.includes('載入'), 'Cached search must not flash loading status');
+  assert.equal(cached.results.children.length, 1);
+
+  // Debounce coalesces rapid trusted user input while clearing immediately and preventing stale navigation/render
   let timerSeq = 0;
   const scheduled = new Map();
   const debounced = harness({
@@ -249,9 +331,12 @@ const marksOf = el => el.children.filter(child => child.tagName === 'MARK').map(
     clearTimeout: id => { scheduled.delete(id); }
   });
   debounced.opener.dispatch('click');
+  // Start trusted input while loadIndex() is still in flight; resolving loadIndex before debounce fires must not render stale data
+  type(debounced, 'O', { isTrusted: true });
   respond(debounced);
   await tick();
-  type(debounced, 'O', { isTrusted: true });
+  assert.equal(debounced.results.children.length, 0, 'In-flight loadIndex resolving during debounce must not render stale results');
+  assert.equal(debounced.results.getAttribute('aria-busy'), 'false');
   type(debounced, 'Ot', { isTrusted: true });
   type(debounced, 'Other', { isTrusted: true });
   assert.equal(scheduled.size, 1, 'Rapid trusted inputs must coalesce into a single debounced timer');
@@ -262,15 +347,24 @@ const marksOf = el => el.children.filter(child => child.tagName === 'MARK').map(
   onlyTimer.fn();
   await tick();
   assert.equal(debounced.results.children.length, 1);
+  assert.equal(debounced.input.getAttribute('aria-expanded'), 'true');
+  const staleResult = debounced.results.children[0];
   debounced.document.dispatch('keydown', { key: 'ArrowDown', target: debounced.input });
   type(debounced, 'Other筆', { isTrusted: true });
+  assert.equal(debounced.results.children.length, 0, 'Starting debounce must clear stale rendered results');
+  assert.equal(debounced.input.getAttribute('aria-expanded'), 'false');
+  assert.equal(debounced.input.getAttribute('aria-activedescendant'), undefined);
+  assert.equal(debounced.status.textContent, '');
+  const arrowDuringDebounce = debounced.document.dispatch('keydown', { key: 'ArrowDown', target: debounced.input });
+  assert(!arrowDuringDebounce.defaultPrevented, 'ArrowDown during debounce must not select stale results');
   const confirm = debounced.document.dispatch('keydown', { key: 'Enter', target: debounced.input });
-  assert(!confirm.defaultPrevented, 'Editing a query must release the previous result before debounce completes');
-  assert.equal(debounced.results.children[0].clicked, 0);
+  assert(!confirm.defaultPrevented, 'ArrowDown + Enter during debounce must not navigate to stale result');
+  assert.equal(staleResult.clicked, 0);
   type(debounced, '   ', { isTrusted: true });
   await tick();
   assert.equal(scheduled.size, 0, 'Clearing input must not be delayed by debounce');
   assert.equal(debounced.results.children.length, 0);
+  assert.equal(debounced.input.getAttribute('aria-expanded'), 'false');
   assert(debounced.status.textContent.includes('輸入關鍵字'));
 
   const race = harness();
@@ -363,5 +457,5 @@ const marksOf = el => el.children.filter(child => child.tagName === 'MARK').map(
   assert(!mobile.sidebar.classList.contains('is-open'), 'Tabbing outside dismisses the mobile menu');
   respond(mobile);
   await tick();
-  console.log('PASS: lazy load/cache, relevance ranking, snippet/highlight rendering, result cap, keyboard nav, debounce, full text, rapid input and close/reopen races, HTTP/network/malformed retry, safe text rendering, and search/mobile focus.');
+  console.log('PASS: lazy load/cache, relevance ranking, snippet/highlight rendering, batched results, keyboard nav, debounce, full text, rapid input and close/reopen races, HTTP/network/malformed retry, safe text rendering, and search/mobile focus.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

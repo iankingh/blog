@@ -7,11 +7,11 @@ categories:
 tags:
  - "git"
 toc: true
-description: "重整易混淆指令，區分 revert、reset 與工作目錄還原。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "想撤回一次 Git 提交，還是只想還原某個檔案？對照 revert、reset 與工作目錄還原的影響。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-重整易混淆指令，區分 revert、reset 與工作目錄還原。
+想撤回一次 Git 提交，還是只想還原某個檔案？對照 revert、reset 與工作目錄還原的影響。
 
 <!--more-->
 

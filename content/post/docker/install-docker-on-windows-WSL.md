@@ -8,11 +8,11 @@ tags:
  - "docker"
 toc: true
 draft: false
-description: "保留 0x80370102 與 0xc03a001a 情境，補上虛擬化、WSL 狀態與 Docker 整合的診斷順序。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "Windows 啟動 WSL 遇到 0x80370102 或 0xc03a001a 時，依序檢查虛擬化、WSL 狀態和 Docker 整合。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-保留 0x80370102 與 0xc03a001a 情境，補上虛擬化、WSL 狀態與 Docker 整合的診斷順序。
+Windows 啟動 WSL 遇到 0x80370102 或 0xc03a001a 時，依序檢查虛擬化、WSL 狀態和 Docker 整合。
 
 <!--more-->
 

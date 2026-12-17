@@ -10,11 +10,11 @@ tags:
  - "Remote"
  - "Visual Studio Code"
 toc: true
-description: "補齊原測試章節，以示例主機取代真實公網地址，說明遠端server與extension範圍。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "用 VS Code Remote SSH 開啟遠端專案，確認擴充套件在哪裡執行，並從 Vagrant 取得連線設定。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補齊原測試章節，以示例主機取代真實公網地址，說明遠端server與extension範圍。
+用 VS Code Remote SSH 開啟遠端專案，確認擴充套件在哪裡執行，並從 Vagrant 取得連線設定。
 
 <!--more-->
 

@@ -8,11 +8,11 @@ tags:
 - "Vue 3"
 toc: true
 draft: false
-description: "區分響應式資料與 DOM 引用，修正原始筆記中的 TypeScript 與模板語法。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "用 Vue 3 操作輸入欄位，對照 ref、reactive 管理的資料和模板引用取得的 DOM 元素。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-區分響應式資料與 DOM 引用，修正原始筆記中的 TypeScript 與模板語法。
+用 Vue 3 操作輸入欄位，對照 ref、reactive 管理的資料和模板引用取得的 DOM 元素。
 
 <!--more-->
 

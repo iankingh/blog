@@ -7,11 +7,11 @@ tags:
  - "vagrant"
 toc: true
 draft: false
-description: "修正 provision 和 ssh-config 的用途，保留歷史 CentOS box並補上目前選版方法。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "用 Vagrant 建立虛擬機，從挑選 Box 到檢查 SSH 設定與共享檔案，釐清啟動和 provision 的差異。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-修正 provision 和 ssh-config 的用途，保留歷史 CentOS box並補上目前選版方法。
+用 Vagrant 建立虛擬機，從挑選 Box 到檢查 SSH 設定與共享檔案，釐清啟動和 provision 的差異。
 
 <!--more-->
 

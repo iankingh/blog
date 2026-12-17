@@ -94,7 +94,7 @@ npm run test:diagrams
 - `layouts/home.html`：全端工程師／AI 規劃師介紹、GitHub 入口與每頁 10 篇的任務日誌。首頁第一頁會在日誌頂部展示前三篇 `featuredOrder` 精選筆記，並提供本站導覽與實作案例入口；分頁不重複展示置頂區。
 - `layouts/character.html`：關於頁的角色檔案、主要技能、技能紀錄與寫作里程碑；文字內容仍由 `content/about.md` 維護。
 - `layouts/baseof.html`：文章及列表頁共用的頁首、角色側欄與搜尋。
-- `layouts/page.html`：文章閱讀面板、可收合目錄、分類標籤、相鄰文章與留言。
+- `layouts/page.html`：文章閱讀面板、可收合目錄、分類標籤、相鄰文章與留言。目錄達 8 個項目時提供「回目錄」，820px 以下預設收合。
 - `layouts/guestbook.html`、`static/js/rpg-comments.js`：想法營地與 Disqus 載入狀態。留言板使用固定的 `disqusIdentifier`，請勿隨意更換，以免分離既有討論；本機只預覽版面，正式站台提供留言。留言區使用固定淺色底，避免切換網站主題時影響正在編輯的留言。
 - `layouts/section.html`、`layouts/term.html`、`layouts/taxonomy.html`：文章列表、文章分類與筆記標籤列表；任務卡片顯示更新日期，列表明示依最後更新排序。
 - `layouts/archives/section.html`、`layouts/404.html`：依年份整理的冒險歷程與迷途頁面。
@@ -102,7 +102,7 @@ npm run test:diagrams
 - `assets/css/rpg-home.css`、`static/js/rpg-home.js`：首頁樣式、搜尋視窗及手機選單；首頁直接以 Hero H1 開始，營火 SVG 保留 crispEdges 並使用 pixelated，圖片寬度為容器的 100%。
 - `assets/css/rpg-home-polish.css`：僅首頁載入的細節修整，保留角色側欄、營火 Hero、三張精選與雙欄任務卡；微調標題字距、換行與手機 44px 控制尺寸。首頁文案使用實際筆記主題，移除重複的英文標籤與口號。
 - `assets/css/rpg-pages.css`、`static/js/rpg-article.js`：全站列表與文章排版、程式碼複製；圖片原生延遲載入，表格與程式碼可水平捲動。
-- `static/js/rpg-theme.js`、`assets/css/rpg-theme.css`：全站的「夜間紮營／白晝探索」主題切換，預設白晝；使用獨立的儲存鍵記住選擇，儲存功能被停用時仍可切換。
+- `static/js/rpg-theme.js`、`assets/css/rpg-theme.css`：全站的「夜間紮營／白晝探索」主題切換，未儲存偏好時跟隨系統配色，使用獨立的儲存鍵記住選擇，儲存功能被停用時仍可切換。
 - `assets/css/rpg-exploration.css`：與主內容網格對齊、靠右排列且無外層框線的頂部控制列、卡片日期與底部高度及技能雷達圖排版。1600px 以上任務列表採較寬版面（上限 1920px），每列最多兩篇、手機採單欄；文章內頁將 MENU 與 1080px 閱讀區整組置中，頂部功能列使用相同寬度，避免右側留下空網格。
 - 統計名稱：技能圖鑑的自訂分組稱為「技能領域」，Hugo tags 稱為「筆記標籤」，categories 稱為「文章分類」。數字由資料動態計算；一項技能領域可涵蓋多個標籤，三種統計不互相加總。
 - `layouts/_partials/rpg/asset-url.html`：靜態 JavaScript 網址附上檔案內容雜湊，修改資源後自動更新瀏覽器快取。
@@ -113,7 +113,7 @@ npm run test:diagrams
 - 角色等級依已發布文章數計算，每 10 篇升一級。技能圖鑑位於 `/skills/`，與 `/tags/` 的文章標籤分開；首頁技能數量、角色檔案和圖鑑共用技能資料，技能等級與進度顯示於角色檔案和圖鑑。
 - `data/skills.json`：維護技能名稱、分組、描述及對應的文章標籤；`layouts/skills/section.html` 呈現 Lv. 與 EXP 進度條。每篇相關公開筆記累積 1 EXP（多個匹配標籤只計一次），每 10 EXP 升一級；進度條顯示距下一級的累積值。Lv. 表示筆記累積，不是專業能力評分。沒有筆記的技能仍顯示 Lv. 1、0 / 10，圖鑑可展開閱讀相關紀錄。
 - `layouts/home.searchindex.json`：產生 `/blog/search-index.json`，只收錄公開技術筆記，連 `--buildDrafts` 預覽也排除草稿與作品頁。`layouts/home.localindexes.xml` 另產生既有的 XML 索引，維持 `/blog/searchindexes.xml` 網址。
-- 全文搜尋在首次開啟時才載入 JSON，同頁快取並共用載入中的請求；支援標題、標籤與正文，按 `/` 開啟、`Esc` 關閉。錯誤可重試，快速輸入或關閉重開不會顯示舊結果；結果保留精簡摘要。
+- 全文搜尋在首次開啟時才載入 JSON，同頁快取並共用載入中的請求；支援標題、標籤與正文，按 `/` 或 `Cmd/Ctrl + K` 開啟、`Esc` 關閉。每批顯示 30 筆，按「顯示更多」後選取下一批首筆，可用方向鍵與 Enter 開啟文章。錯誤可重試，快速輸入或關閉重開不會顯示舊結果；結果保留精簡摘要。
 - 搜尋關閉後焦點回到觸發入口，手機導覽內按 `Esc` 關閉則回到選單按鈕。
 
 ### 精選筆記與更新時間
@@ -123,6 +123,8 @@ npm run test:diagrams
 多欄目錄比較表可在文章 front matter 設定 `wideTables: true`，保留欄寬與路徑字串，窄螢幕在表格內橫向捲動；一般文章沿用原有表格樣式。
 
 任務卡片、精選筆記與搜尋結果只標示最近更新日期；未填 `lastmod` 時使用原始 `date`。首頁、筆記與標籤／分類任務依最近更新時間排序，歸檔仍依原始發布年份分組。既有文章補上 `lastmod` 時，以確認過的內容修訂日期為準，避免將網站版面或部署時間當作文章更新日期。
+
+`data/skills.json` 的 `start` 指向入門文章，供首頁主題入口與技能卡共用。精選可用 `featuredSummary` 設定首頁短介，未填則沿用文章摘要。
 
 目前首頁精選依序為「AI Skills 清單：自製技能與工作流收藏」、「AI Skills」與「AI 專案目錄」。Skills 清單連至 `iankingh/agent-skills`，並串接 ub-mode、pstack 使用教學。技能圖鑑位於 `/skills/`。
 

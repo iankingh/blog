@@ -8,11 +8,11 @@ tags:
  - "npm"
 toc: true
 draft: false
-description: "補上 Node、Angular、TypeScript 相容檢查，避免以 force 跳過真正的版本衝突。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "Angular 專案裝不起套件時，從 npm 的錯誤訊息核對 Node.js、Angular 與 TypeScript 的相容版本。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補上 Node、Angular、TypeScript 相容檢查，避免以 force 跳過真正的版本衝突。
+Angular 專案裝不起套件時，從 npm 的錯誤訊息核對 Node.js、Angular 與 TypeScript 的相容版本。
 
 <!--more-->
 

@@ -8,11 +8,11 @@ tags:
  - "FrontEnd"
 toc: true
 draft: false
-description: "補上錯誤鏈閱讀、服務註冊及 HttpClient 的新舊配置差異。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "Angular 出現 NullInjectorError 時，從錯誤訊息找出缺少的服務，再對照兩種專案架構檢查 HttpClient 的註冊位置。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補上錯誤鏈閱讀、服務註冊及 HttpClient 的新舊配置差異。
+Angular 出現 NullInjectorError 時，從錯誤訊息找出缺少的服務，再對照兩種專案架構檢查 HttpClient 的註冊位置。
 
 <!--more-->
 

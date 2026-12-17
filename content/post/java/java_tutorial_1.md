@@ -9,11 +9,11 @@ tags:
 - "Java"
 - "JDK"
 toc: true
-description: "從 HelloJava.java 到 class 檔，補上檔名規則、classpath、預期輸出與常見錯誤。"
-lastmod: 2026-10-07T23:41:34+08:00
+description: "從 HelloJava.java 到第一行輸出，分開練習編譯與執行，遇到找不到類別時核對檔名與 classpath。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-從 HelloJava.java 到 class 檔，補上檔名規則、classpath、預期輸出與常見錯誤。
+從 HelloJava.java 到第一行輸出，分開練習編譯與執行，遇到找不到類別時核對檔名與 classpath。
 
 <!--more-->
 

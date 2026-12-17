@@ -8,11 +8,11 @@ tags:
  - "other"
 toc: true
 draft: false
-description: "保留 WinRE 檔案對話方塊的操作情境，區分一般檔案複製與真正故障磁碟救援。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "Windows 無法開機時，如何在修復環境辨認磁碟並複製檔案？說明 Notepad 檔案視窗的用途與故障磁碟的處理限制。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-保留 WinRE 檔案對話方塊的操作情境，區分一般檔案複製與真正故障磁碟救援。
+Windows 無法開機時，如何在修復環境辨認磁碟並複製檔案？說明 Notepad 檔案視窗的用途與故障磁碟的處理限制。
 
 <!--more-->
 

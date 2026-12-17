@@ -8,11 +8,11 @@ tags:
  - "Windows"
  - "Cmd"
 toc: true
-description: "修正 Run 快捷鍵及混用 Linux netstat 引數，建立分層診斷順序。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "Windows 無法連線時，從 IP、DNS 和 TCP 逐層檢查，最後找出占用連接埠的程式。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-修正 Run 快捷鍵及混用 Linux netstat 引數，建立分層診斷順序。
+Windows 無法連線時，從 IP、DNS 和 TCP 逐層檢查，最後找出占用連接埠的程式。
 
 <!--more-->
 

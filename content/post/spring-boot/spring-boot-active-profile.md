@@ -9,11 +9,11 @@ tags:
  - "Spring boot"
 toc: true
 draft: false
-description: "補上可比較的配置與啟動命令，說明 profile 不會自動在兩種工具間同步。"
-lastmod: 2026-10-07T23:41:34+08:00
+description: "選了 Maven profile，Spring Boot 為什麼還在用另一組設定？比對建置與啟動命令，確認各自生效的環境。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補上可比較的配置與啟動命令，說明 profile 不會自動在兩種工具間同步。
+選了 Maven profile，Spring Boot 為什麼還在用另一組設定？比對建置與啟動命令，確認各自生效的環境。
 
 <!--more-->
 

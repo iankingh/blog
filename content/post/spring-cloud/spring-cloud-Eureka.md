@@ -9,11 +9,11 @@ tags:
  - "Spring"
  - "Spring Cloud"
 toc: true
-description: "補齊 server/client 配置、相容版本與本地雙服務確認，區分註冊和負載平衡。"
-lastmod: 2026-10-07T23:41:34+08:00
+description: "在本機設定 Eureka Server 和 Client，檢查服務註冊與健康狀態，釐清服務發現和負載平衡的分工。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補齊 server/client 配置、相容版本與本地雙服務確認，區分註冊和負載平衡。
+在本機設定 Eureka Server 和 Client，檢查服務註冊與健康狀態，釐清服務發現和負載平衡的分工。
 
 <!--more-->
 

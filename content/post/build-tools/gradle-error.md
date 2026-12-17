@@ -7,11 +7,11 @@ tags:
  - "gradle"
 toc: true
 draft: false
-description: "以有效 build.gradle 取代空白範本，區分來源編碼與 Javadoc 語法錯誤。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "Gradle 產生 Javadoc 失敗時，如何分辨來源檔編碼和註解語法問題？用 build.gradle 對照兩種錯誤。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-以有效 build.gradle 取代空白範本，區分來源編碼與 Javadoc 語法錯誤。
+Gradle 產生 Javadoc 失敗時，如何分辨來源檔編碼和註解語法問題？用 build.gradle 對照兩種錯誤。
 
 <!--more-->
 

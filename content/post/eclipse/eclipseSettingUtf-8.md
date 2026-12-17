@@ -7,11 +7,11 @@ tags:
  - "eclipse"
 toc: true
 draft: false
-description: "補齊編碼設定層級、換行與 Maven／Gradle 的一致性檢查，避免只改顯示設定。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "同一份程式在 Eclipse 和命令列顯示不同？從工作區、專案到 Maven 和 Gradle 核對 UTF-8 與換行設定。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補齊編碼設定層級、換行與 Maven／Gradle 的一致性檢查，避免只改顯示設定。
+同一份程式在 Eclipse 和命令列顯示不同？從工作區、專案到 Maven 和 Gradle 核對 UTF-8 與換行設定。
 
 <!--more-->
 

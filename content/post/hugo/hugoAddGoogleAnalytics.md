@@ -7,11 +7,11 @@ categories:
 tags:
  - "hugo"
 toc: true
-description: "補上本站的本機停用行為、Measurement ID 與 GA4 的實際驗證範圍。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "Hugo 加上 GA4 後怎麼確認有收到事件？從 Measurement ID、正式站請求與本機預覽的差異逐項核對。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補上本站的本機停用行為、Measurement ID 與 GA4 的實際驗證範圍。
+Hugo 加上 GA4 後怎麼確認有收到事件？從 Measurement ID、正式站請求與本機預覽的差異逐項核對。
 
 <!--more-->
 

@@ -8,11 +8,11 @@ tags:
  - "chrome"
 toc: true
 draft: false
-description: "補上建立 override、確認生效和停用流程，區分 DOM 修改與真正來源檔案。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "想先試改網頁回應又不動伺服器？用 Chrome DevTools 的 Overrides 模擬內容，重新整理確認效果並還原。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補上建立 override、確認生效和停用流程，區分 DOM 修改與真正來源檔案。
+想先試改網頁回應又不動伺服器？用 Chrome DevTools 的 Overrides 模擬內容，重新整理確認效果並還原。
 
 <!--more-->
 

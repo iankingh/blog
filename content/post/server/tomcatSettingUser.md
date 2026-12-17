@@ -10,11 +10,11 @@ tags:
  - "AP Server"
  - "tomcat"
 toc: true
-description: "修正不合法 XML 佔位值，補上 manager-gui 許可權及 401／403 診斷。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "登入 Tomcat Manager 出現 401 或 403 時，從使用者設定、manager-gui 角色及網路限制找出原因。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-修正不合法 XML 佔位值，補上 manager-gui 許可權及 401／403 診斷。
+登入 Tomcat Manager 出現 401 或 403 時，從使用者設定、manager-gui 角色及網路限制找出原因。
 
 <!--more-->
 

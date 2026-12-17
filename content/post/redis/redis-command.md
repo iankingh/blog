@@ -7,11 +7,11 @@ categories:
 tags:
  - "redis"
 toc: true
-description: "補齊原本空白的 SET/GET，提供可核對結果的本地練習及 SCAN 注意事項。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "從 SET 和 GET 開始，在本機試驗鍵值到期、Hash 與 List，了解用 SCAN 逐批查詢時的限制。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補齊原本空白的 SET/GET，提供可核對結果的本地練習及 SCAN 注意事項。
+從 SET 和 GET 開始，在本機試驗鍵值到期、Hash 與 List，了解用 SCAN 逐批查詢時的限制。
 
 <!--more-->
 

@@ -8,11 +8,11 @@ tags:
  - "JavaScript"
  - "Heic2any"
 toc: true
-description: "補上 Blob 陣列、錯誤處理與 object URL 清理，區分圖片轉換和 metadata 保留。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "用 heic2any 把 HEIC 轉成 JPEG，處理多個 Blob、轉換失敗和預覽網址回收，了解照片中繼資料的限制。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補上 Blob 陣列、錯誤處理與 object URL 清理，區分圖片轉換和 metadata 保留。
+用 heic2any 把 HEIC 轉成 JPEG，處理多個 Blob、轉換失敗和預覽網址回收，了解照片中繼資料的限制。
 
 <!--more-->
 

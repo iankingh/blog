@@ -8,11 +8,11 @@ tags:
  - "FrontEnd"
 toc: true
 draft: false
-description: "重整過時 API 與不完整範例，提供核心概念對照及完整路由接線。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "從元件、範本到路由，快速查閱 Angular 常用語法，並把路由設定接到實際畫面。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-重整過時 API 與不完整範例，提供核心概念對照及完整路由接線。
+從元件、範本到路由，快速查閱 Angular 常用語法，並把路由設定接到實際畫面。
 
 <!--more-->
 

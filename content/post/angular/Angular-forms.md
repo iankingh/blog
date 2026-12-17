@@ -8,11 +8,11 @@ tags:
  - "FrontEnd"
 toc: true
 draft: false
-description: "整理兩種表單的適用情境，補上型別化 FormGroup 與完整範例。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "Angular 表單該寫在範本還是元件裡？比較兩種做法，再用有型別的 FormGroup 練習欄位驗證與送出。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-整理兩種表單的適用情境，補上型別化 FormGroup 與完整範例。
+Angular 表單該寫在範本還是元件裡？比較兩種做法，再用有型別的 FormGroup 練習欄位驗證與送出。
 
 <!--more-->
 

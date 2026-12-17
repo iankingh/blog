@@ -9,11 +9,11 @@ tags:
  - "Spring"
  - "Spring boot"
 toc: true
-description: "清除 TODO 與過時註解屬性，完整示範存在、false、true 和缺值的行為。"
-lastmod: 2026-10-07T23:41:34+08:00
+description: "Spring Boot 如何根據設定值決定是否建立 Bean？用三個測試比較屬性為 true、false 和未設定時的結果。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-清除 TODO 與過時註解屬性，完整示範存在、false、true 和缺值的行為。
+Spring Boot 如何根據設定值決定是否建立 Bean？用三個測試比較屬性為 true、false 和未設定時的結果。
 
 <!--more-->
 

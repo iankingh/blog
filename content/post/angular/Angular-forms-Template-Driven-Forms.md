@@ -8,11 +8,11 @@ tags:
  - "FrontEnd"
 toc: true
 draft: false
-description: "補齊原空白筆記，以名稱表單示範 FormsModule、name、required 與提交。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "用一個名稱欄位練習 Angular 範本驅動表單，看看 FormsModule、name 和 required 如何影響驗證與送出。"
+lastmod: 2026-12-18T07:08:10+08:00
 ---
 
-補齊原空白筆記，以名稱表單示範 FormsModule、name、required 與提交。
+用一個名稱欄位練習 Angular 範本驅動表單，看看 FormsModule、name 和 required 如何影響驗證與送出。
 
 <!--more-->
 

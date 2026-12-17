@@ -21,7 +21,7 @@
         {{ range slice 0.25 0.5 0.75 1.0 }}{{ $radius := mul 150 . }}{{ $ring := slice }}{{ range $axes }}{{ $ring = $ring | append (printf "%.2f,%.2f" (add 270 (mul .x $radius)) (add 220 (mul .y $radius))) }}{{ end }}<polygon class="radar-ring" points="{{ delimit $ring " " }}"/>{{ end }}
         {{ range $axes }}<line class="radar-axis" x1="270" y1="220" x2="{{ add 270 (mul .x 150) }}" y2="{{ add 220 (mul .y 150) }}"/><text class="radar-label" text-anchor="middle" dominant-baseline="middle" x="{{ add 270 (mul .x 196) }}" y="{{ add 220 (mul .y 196) }}">{{ .skill.name }}</text>{{ end }}
         <polygon class="radar-area" points="{{ delimit $points " " }}"/>
-        {{ range $axes }}<circle class="radar-node{{ if eq .skill.id "java" }} is-selected{{ end }}" data-skill-node="{{ .skill.id }}" cx="{{ .px }}" cy="{{ .py }}" r="5"/>{{ end }}
+        {{ range $index, $axis := $axes }}<circle class="radar-node{{ if eq $index 0 }} is-selected{{ end }}" data-skill-node="{{ $axis.skill.id }}" cx="{{ $axis.px }}" cy="{{ $axis.py }}" r="5"/>{{ end }}
       </svg>
       <p class="radar-scale">外圈 {{ int $scale }} 篇 · 以同一尺度比較 · 0 篇位於中心</p>
     </div>

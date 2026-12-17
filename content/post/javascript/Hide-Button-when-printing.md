@@ -7,11 +7,11 @@ categories:
 tags:
  - "JavaScript"
 toc: true
-description: "以有效 HTML 與列印樣式取代不存在的 div media 屬性，補上列印預覽驗證。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "網頁需要顯示按鈕，列印時卻想隱藏它？用 CSS 列印樣式控制顯示，再開啟列印預覽確認。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-以有效 HTML 與列印樣式取代不存在的 div media 屬性，補上列印預覽驗證。
+網頁需要顯示按鈕，列印時卻想隱藏它？用 CSS 列印樣式控制顯示，再開啟列印預覽確認。
 
 <!--more-->
 

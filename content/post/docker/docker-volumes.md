@@ -7,11 +7,11 @@ tags:
  - "docker"
 toc: true
 draft: false
-description: "重整 volume、bind mount 與唯讀掛載範例，補上實際寫入確認、備份還原與多主機限制。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "容器重建後，資料還在嗎？比較 volume、主機目錄與唯讀掛載，練習寫入、備份和還原。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-重整 volume、bind mount 與唯讀掛載範例，補上實際寫入確認、備份還原與多主機限制。
+容器重建後，資料還在嗎？比較 volume、主機目錄與唯讀掛載，練習寫入、備份和還原。
 
 <!--more-->
 

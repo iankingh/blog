@@ -7,11 +7,11 @@ tags:
 - "Docker"
 toc: true
 draft: false
-description: "補上 manager 初始化與單節點練習，整理 service、replica、task 與環境變數更新。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "用單節點 Docker Swarm 建立服務、調整副本數和環境變數，從 task 狀態檢查更新結果。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補上 manager 初始化與單節點練習，整理 service、replica、task 與環境變數更新。
+用單節點 Docker Swarm 建立服務、調整副本數和環境變數，從 task 狀態檢查更新結果。
 
 <!--more-->
 

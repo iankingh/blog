@@ -8,11 +8,11 @@ tags:
  - "Base64"
 toc: true
 draft: false
-description: "補上比例計算、載入錯誤與空 context 處理，區分縮放和格式轉換。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "在瀏覽器等比例縮小 Base64 圖片，練習計算寬高、處理圖片載入失敗與 Canvas 無法取得繪圖環境的情況。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補上比例計算、載入錯誤與空 context 處理，區分縮放和格式轉換。
+在瀏覽器等比例縮小 Base64 圖片，練習計算寬高、處理圖片載入失敗與 Canvas 無法取得繪圖環境的情況。
 
 <!--more-->
 

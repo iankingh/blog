@@ -7,11 +7,11 @@ tags:
  - "git"
 toc: true
 draft: false
-description: "說明 fetch、fast-forward 與 merge 的差異，補上衝突處理及中止方式。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "把主分支更新帶回工作分支前，先看 fetch 抓到哪些提交，再決定如何合併、處理衝突或中止操作。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-說明 fetch、fast-forward 與 merge 的差異，補上衝突處理及中止方式。
+把主分支更新帶回工作分支前，先看 fetch 抓到哪些提交，再決定如何合併、處理衝突或中止操作。
 
 <!--more-->
 

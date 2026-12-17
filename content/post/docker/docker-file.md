@@ -7,11 +7,11 @@ tags:
  - "docker"
 toc: true
 draft: false
-description: "從完整 Dockerfile 與 HTML 建置映像，補上 context、快取、COPY 及執行結果。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "把一份 HTML 打包成 Docker 映像，觀察建置目錄、COPY 和快取如何影響容器裡的檔案。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-從完整 Dockerfile 與 HTML 建置映像，補上 context、快取、COPY 及執行結果。
+把一份 HTML 打包成 Docker 映像，觀察建置目錄、COPY 和快取如何影響容器裡的檔案。
 
 <!--more-->
 

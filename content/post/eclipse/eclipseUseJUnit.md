@@ -7,11 +7,11 @@ tags:
  - "eclipse"
 toc: true
 draft: false
-description: "補上完整測試與 Maven 依賴，確認 IDE 測試及命令列建置使用同一版本。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "在 Eclipse 和 Maven 執行同一個 JUnit 5 測試，核對相依套件與執行結果，排查 IDE 找不到測試的原因。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補上完整測試與 Maven 依賴，確認 IDE 測試及命令列建置使用同一版本。
+在 Eclipse 和 Maven 執行同一個 JUnit 5 測試，核對相依套件與執行結果，排查 IDE 找不到測試的原因。
 
 <!--more-->
 

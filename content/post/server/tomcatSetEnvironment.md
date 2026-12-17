@@ -8,11 +8,11 @@ tags:
  - "AP Server"
  - "tomcat"
 toc: true
-description: "保留 context.xml 的 JNDI 情境，說明它與 OS 環境及 Spring profile 的差異。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "Tomcat 的 JNDI 設定、作業系統環境變數和 JVM 引數各在哪裡讀取？對照 context.xml 與 Spring profile 的用途。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-保留 context.xml 的 JNDI 情境，說明它與 OS 環境及 Spring profile 的差異。
+Tomcat 的 JNDI 設定、作業系統環境變數和 JVM 引數各在哪裡讀取？對照 context.xml 與 Spring profile 的用途。
 
 <!--more-->
 

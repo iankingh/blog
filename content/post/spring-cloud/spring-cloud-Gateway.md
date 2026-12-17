@@ -9,11 +9,11 @@ tags:
  - "Spring"
  - "Spring Cloud"
 toc: true
-description: "整理舊 WebFlux Gateway 配置，補上本地後端、路徑改寫與安全的端點確認。"
-lastmod: 2026-10-07T23:41:34+08:00
+description: "用本機後端確認 Spring Cloud Gateway 收到的路徑如何改寫，再透過 Actuator 檢查路由與端點的存取範圍。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-整理舊 WebFlux Gateway 配置，補上本地後端、路徑改寫與安全的端點確認。
+用本機後端確認 Spring Cloud Gateway 收到的路徑如何改寫，再透過 Actuator 檢查路由與端點的存取範圍。
 
 <!--more-->
 

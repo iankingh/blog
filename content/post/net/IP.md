@@ -9,11 +9,11 @@ tags:
  - "ip"
  - "internet"
 toc: true
-description: "修正所有 IP 都全域唯一的說法，補上私有範圍、路由與可重現的子網計算。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "兩台電腦能使用相同的私有 IP 嗎？認識 IPv4、IPv6 和 CIDR，再用 Python 計算子網範圍。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-修正所有 IP 都全域唯一的說法，補上私有範圍、路由與可重現的子網計算。
+兩台電腦能使用相同的私有 IP 嗎？認識 IPv4、IPv6 和 CIDR，再用 Python 計算子網範圍。
 
 <!--more-->
 

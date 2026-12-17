@@ -1,4 +1,32 @@
 (() => {
+  const toc = document.querySelector('.article-toc');
+  if (toc && toc.querySelectorAll('a').length >= 8) {
+    if (window.matchMedia?.('(max-width: 820px)').matches) toc.open = false;
+    const summary = toc.querySelector('summary');
+    const body = document.querySelector('.article-body');
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'back-to-toc';
+    back.textContent = '↑ 回目錄';
+    back.addEventListener('click', () => {
+      if (back.classList.contains('floating')) back.hidden = true;
+      toc.open = true;
+      summary.focus({ preventScroll: true });
+      toc.scrollIntoView({ block: 'start' });
+    });
+    body.after(back);
+    // Keep a normal end-of-article button when visibility tracking is unavailable.
+    if ('IntersectionObserver' in window) {
+      back.hidden = true;
+      back.classList.add('floating');
+      const observer = new IntersectionObserver(() => {
+        back.hidden = toc.getBoundingClientRect().bottom > 0 || body.getBoundingClientRect().bottom <= 0;
+      });
+      observer.observe(toc);
+      observer.observe(body);
+    }
+  }
+
   const blocks = document.querySelectorAll('.article-body .highlight');
   if (!blocks.length || !navigator.clipboard) return;
 

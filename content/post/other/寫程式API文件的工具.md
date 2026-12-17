@@ -7,11 +7,11 @@ tags:
  - "API"
 toc: true
 draft: false
-description: "補上契約來源、生成方式與限制，提供最小 OpenAPI 文件。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "API 文件要從程式註解、契約還是手寫文章開始？比較 OpenAPI、Slate 與 apiDoc，試寫一份最小契約。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補上契約來源、生成方式與限制，提供最小 OpenAPI 文件。
+API 文件要從程式註解、契約還是手寫文章開始？比較 OpenAPI、Slate 與 apiDoc，試寫一份最小契約。
 
 <!--more-->
 

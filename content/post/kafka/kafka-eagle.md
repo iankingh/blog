@@ -4,15 +4,15 @@ date: 2023-08-29T10:50:12Z
 categories:
 - "筆記"
 tags:
-- "tag1"
-- "tag2"
+- "Kafka"
+- "EFAK"
 toc: true
 draft: false
-description: "重整舊 ZooKeeper 配置，補上 listener、JMX、認證與 KRaft 替代的核對順序。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "維護 Kafka Eagle／EFAK 時，從 ZooKeeper 或 KRaft 模式確認版本相容性，再檢查 broker 位址、JMX 與認證設定。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-重整舊 ZooKeeper 配置，補上 listener、JMX、認證與 KRaft 替代的核對順序。
+維護 Kafka Eagle／EFAK 時，從 ZooKeeper 或 KRaft 模式確認版本相容性，再檢查 broker 位址、JMX 與認證設定。
 
 <!--more-->
 

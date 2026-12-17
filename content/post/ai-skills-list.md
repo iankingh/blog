@@ -3,6 +3,7 @@ title: "AI Skills 清單：自製技能與工作流收藏"
 description: "我把寫 Git 提交訊息、整理 IG 和 YouTube 筆記的流程做成了 Skill。這裡收著原始碼，也列了我收藏的 ub-mode 和 pstack。"
 date: 2026-10-31T00:28:15+08:00
 lastmod: 2026-11-25T21:55:16+08:00
+featuredSummary: "從 Git 提交到影音筆記，挑選適合的 Skill。"
 featuredOrder: 1
 categories: ["筆記"]
 tags: ["AI", "Tools", "Skills"]

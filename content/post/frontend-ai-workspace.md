@@ -3,6 +3,7 @@ title: "AI 專案目錄"
 description: "接手一個 Vue 專案時，先去哪裡找開發規則？以登入服務中斷時的錯誤提示為例，從 AGENTS.md 找到架構決策、程式碼和測試。"
 date: 2026-11-20T00:00:00+08:00
 lastmod: 2026-12-03T00:00:00+08:00
+featuredSummary: "用 Vue 登入錯誤示範如何追查規格與測試。"
 featuredOrder: 3
 categories: ["筆記"]
 tags: ["AI", "Harness", "GitHub Copilot", "Vue"]

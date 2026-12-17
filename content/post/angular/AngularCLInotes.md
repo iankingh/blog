@@ -8,11 +8,11 @@ tags:
  - "Angular"
  - "FrontEnd"
 toc: true
-description: "整理 serve、generate、build、test 與 update，補上本機 CLI 和 outputPath 確認。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "用專案內的 Angular CLI 啟動服務、產生元件、執行測試與建置，從 outputPath 找到部署檔案。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-整理 serve、generate、build、test 與 update，補上本機 CLI 和 outputPath 確認。
+用專案內的 Angular CLI 啟動服務、產生元件、執行測試與建置，從 outputPath 找到部署檔案。
 
 <!--more-->
 

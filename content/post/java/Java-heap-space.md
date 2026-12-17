@@ -8,11 +8,11 @@ tags:
 - "Java"
 - "JDK"
 toc: true
-description: "區分堆空間不足、GC 壓力與資源未關閉，補上 heap dump 診斷及 Tomcat 設定位置。"
-lastmod: 2026-10-07T23:41:34+08:00
+description: "遇到 Java heap space 時，從 GC 和 heap dump 查記憶體用在哪裡，再核對 Tomcat 的 JVM 設定與資源釋放。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-區分堆空間不足、GC 壓力與資源未關閉，補上 heap dump 診斷及 Tomcat 設定位置。
+遇到 Java heap space 時，從 GC 和 heap dump 查記憶體用在哪裡，再核對 Tomcat 的 JVM 設定與資源釋放。
 
 <!--more-->
 

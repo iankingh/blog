@@ -8,11 +8,11 @@ tags:
  - "hosts"
 toc: true
 draft: false
-description: "補上有效格式、平臺路徑與驗證方式，區分 hosts、DNS 快取與 HTTPS 憑證。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "修改 hosts 後，為什麼網址仍連到舊主機？核對檔案位置、名稱解析、快取和 HTTPS 憑證。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補上有效格式、平臺路徑與驗證方式，區分 hosts、DNS 快取與 HTTPS 憑證。
+修改 hosts 後，為什麼網址仍連到舊主機？核對檔案位置、名稱解析、快取和 HTTPS 憑證。
 
 <!--more-->
 

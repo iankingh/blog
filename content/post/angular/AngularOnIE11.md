@@ -10,11 +10,11 @@ tags:
  - "FrontEnd"
 toc: true
 draft: false
-description: "標示 IE11 支援終止的版本界線，移除過時 beta shim 的直接套用建議。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "維護需要 IE11 的舊系統時，先確認 Angular 版本支援範圍，再評估相容層的限制。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-標示 IE11 支援終止的版本界線，移除過時 beta shim 的直接套用建議。
+維護需要 IE11 的舊系統時，先確認 Angular 版本支援範圍，再評估相容層的限制。
 
 <!--more-->
 

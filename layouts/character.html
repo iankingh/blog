@@ -27,8 +27,8 @@
           <p class="eyebrow">職業 · 全端工程師 / AI 規劃師</p>
           <h2 id="character-name">{{ .Site.Params.author }}</h2>
           <p>記錄全端開發、AI 規劃、<br>解題實作與持續學習。</p>
-          <div class="profile-actions"><a class="button-primary" href="https://github.com/iankingh" target="_blank" rel="noopener noreferrer">查看我的 GitHub{{ partial "rpg/external-mark.html" . }}</a></div>
-          <div class="specialties"><span>Java</span><span>Spring Boot</span><span>Angular</span><span>Vue</span><span>AI 應用 · 探索中</span></div>
+          <div class="profile-actions"><a class="button-primary" href="https://github.com/iankingh" target="_blank" rel="noopener noreferrer">查看我的 GitHub{{ partial "rpg/external-mark.html" . }}</a><a class="button-secondary" href="{{ "projects/" | relURL }}">查看我的作品</a></div>
+          <div class="specialties"><span>Java</span><span>Spring Boot</span><span>Angular</span><span>Vue</span><span>AI Agent Skills</span></div>
         </div>
         <div class="sheet-level"><span>寫作等級</span><strong><small>Lv.</small> {{ $level }}</strong><span>每 10 篇筆記升 1 級</span></div>
       </div>
@@ -51,11 +51,11 @@
           <li><span class="equipment-icon">A</span><div><h3>Angular</h3><p>前端介面與互動開發</p></div><span class="equipment-slot">前端開發</span></li>
           <li><span class="equipment-icon">V</span><div><h3>Vue</h3><p>前端元件與介面開發</p></div><span class="equipment-slot">前端開發</span></li>
         </ul>
-        <h3 class="skill-group-title">AI 探索方向</h3>
+        <h3 class="skill-group-title">AI 應用與練習</h3>
         <ul class="equipment-list">
-          <li><span class="equipment-icon">AI</span><div><h4>AI 應用</h4><p>大型語言模型與工具整合</p></div><span class="equipment-slot">探索中</span></li>
-          <li><span class="equipment-icon">P</span><div><h4>提示詞設計</h4><p>需求拆解、上下文與輸出驗證</p></div><span class="equipment-slot">探索中</span></li>
-          <li><span class="equipment-icon">C</span><div><h4>AI 輔助開發</h4><p>程式生成、除錯與測試協作</p></div><span class="equipment-slot">探索中</span></li>
+          <li><span class="equipment-icon">AI</span><div><h4>AI 應用</h4><p>自製 Git 與影音筆記 Skills</p></div><a class="equipment-slot" href="{{ "projects/#agent-skills" | relURL }}">自製工具</a></li>
+          <li><span class="equipment-icon">P</span><div><h4>提示詞設計</h4><p>需求拆解、上下文與輸出驗證</p></div><a class="equipment-slot" href="{{ "skills/#prompt-design" | relURL }}">相關筆記</a></li>
+          <li><span class="equipment-icon">C</span><div><h4>AI 輔助開發</h4><p>專案規則、除錯與測試協作</p></div><a class="equipment-slot" href="{{ "skills/#ai-development" | relURL }}">相關筆記</a></li>
         </ul>
         {{ with .Site.GetPage "/post/ai-tools" }}<a class="ai-notes-link" href="{{ .RelPermalink }}">閱讀我的 AI 工具筆記 →</a>{{ end }}
       </section>

@@ -8,11 +8,11 @@ tags:
  - "Tomcat"
 toc: true
 draft: false
-description: "補上建置輸出與部署驗證，區分 SPA fallback、hash 路由與 API 404。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "Angular 部署到 Tomcat 後，為什麼按連結正常，重新整理卻出現 404？從建置路徑、路由模式和 API 回應找原因。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補上建置輸出與部署驗證，區分 SPA fallback、hash 路由與 API 404。
+Angular 部署到 Tomcat 後，為什麼按連結正常，重新整理卻出現 404？從建置路徑、路由模式和 API 回應找原因。
 
 <!--more-->
 

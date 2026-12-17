@@ -8,18 +8,29 @@
 {{- $count := .Store.Get "rpgPostCount" -}}
 {{- $skills := partialCached "rpg/skills-data.html" .Site .Site.Language.Lang -}}
     <section class="hero panel" aria-labelledby="hero-title">
-      <div class="hero-copy"><h1 id="hero-title">我是 Ian<br><span>全端工程師<br>AI 規劃師</span></h1><p>這裡整理 Java、Spring、Angular 與 Vue 的開發筆記，記下實作步驟、遇到的問題和解法。</p><div class="hero-actions"><a class="button-primary" href="https://github.com/iankingh" target="_blank" rel="noopener noreferrer">查看我的 GitHub{{ partial "rpg/external-mark.html" . }}</a><a class="button-secondary" href="#quests">{{ partial "rpg/icon.html" "book" }}閱讀筆記</a></div><span class="hero-footnote">用來複習，也留給遇到相同問題的人。</span></div>
+      <div class="hero-copy">
+        <h1 id="hero-title">我是 Ian<br><span>全端工程師<br>AI 規劃師</span></h1>
+        <p>我在這裡分享 Java、Spring Boot、Angular 與 Vue 的開發經驗，也記錄如何用 AI 釐清需求、排查問題和驗證程式。</p>
+        <div class="hero-actions">
+          <a class="button-primary" href="#quests">{{ partial "rpg/icon.html" "book" }}閱讀技術筆記</a>
+          <a class="button-secondary" href="{{ "projects/" | relURL }}">查看我的作品</a>
+        </div>
+      </div>
       <div class="hero-art"><img src="{{ "images/rpg-camp.svg" | relURL }}" alt="像素風的森林營地：冒險者在營火旁休息" width="600" height="390"></div>
     </section>
     <section id="quests" class="quests-section">
       <div class="section-heading"><h2>{{ partial "rpg/icon.html" "sword" }}任務日誌</h2><a href="{{ "archives/" | relURL }}">完整歷程 {{ partial "rpg/icon.html" "arrow" }}</a></div>
-      {{ if eq $paginator.PageNumber 1 }}{{ with partial "rpg/featured-posts.html" .Site }}
+      {{ if eq $paginator.PageNumber 1 }}
+      <nav class="topic-links" aria-label="依技術主題找筆記">
+        {{ range $skills }}{{ if .start }}<a href="{{ printf "skills/#%s" .id | relURL }}">{{ .name }}</a>{{ end }}{{ end }}
+      </nav>
+      {{ with partial "rpg/featured-posts.html" .Site }}
       <section class="pinned-notes" aria-labelledby="pinned-title">
-        <div class="pinned-heading"><h3 id="pinned-title">{{ partial "rpg/icon.html" "star" }}置頂精選</h3><a class="text-link" href="{{ "projects/" | relURL }}">本站導覽與實作 {{ partial "rpg/icon.html" "arrow" }}</a></div>
+        <div class="pinned-heading"><h3 id="pinned-title">{{ partial "rpg/icon.html" "star" }}AI 置頂精選</h3><a class="text-link" href="{{ "projects/" | relURL }}#agent-skills">我的 AI Skills 作品 {{ partial "rpg/icon.html" "arrow" }}</a></div>
         <div class="featured-grid">{{ range first 3 . }}{{ partial "rpg/featured-card.html" . }}{{ end }}</div>
       </section>
       {{ end }}{{ end }}
-      <div class="quest-toolbar"><span><i></i> 最近更新 <small>依最後更新排序 · 共 {{ $count }} 篇筆記 · 第 {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }} 頁</small></span><button type="button" data-search-open>{{ partial "rpg/icon.html" "search" }}搜尋筆記</button></div>
+      <div class="quest-toolbar"><span><i></i> 最近更新 <small>依更新排序 · 共 {{ $count }} 篇筆記 · 第 {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }} 頁</small></span><button type="button" data-search-open>{{ partial "rpg/icon.html" "search" }}搜尋筆記</button></div>
       <div class="quest-grid">{{ range $paginator.Pages }}{{ partial "rpg/quest-card.html" . }}{{ end }}</div>
       {{ partial "rpg/pagination.html" (dict "paginator" $paginator "anchor" "quests") }}
     </section>

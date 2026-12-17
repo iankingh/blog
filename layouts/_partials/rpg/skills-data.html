@@ -12,6 +12,12 @@
     {{- range .Params.tags -}}{{- $tags = $tags | append (lower (trim . " ")) -}}{{- end -}}
     {{- if or (intersect $tags $definition.tags) (intersect (.Params.abilities | default slice) $abilityIds) -}}{{- $records = $records | append . -}}{{- end -}}
   {{- end -}}
+  {{- with $definition.start -}}
+    {{- $start := site.GetPage . -}}
+    {{- if not (in $records $start) -}}
+      {{- errorf "Expected a public starting article for %s: %s" $definition.id . -}}
+    {{- end -}}
+  {{- end -}}
   {{- $count := len $records -}}
   {{- $skills = $skills | append (merge $definition (dict "abilities" $skillAbilities "records" $records "count" $count "level" (add (div $count 10) 1) "xp" (mod $count 10))) -}}
 {{- end -}}

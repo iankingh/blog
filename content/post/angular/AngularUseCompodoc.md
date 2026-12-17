@@ -8,11 +8,11 @@ tags:
  - "FrontEnd"
 toc: true
 draft: false
-description: "修正 CLI 選項與註解範例，補上輸入 tsconfig、版本固定及檔案範圍。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "用 Compodoc 產生 Angular 文件，指定 tsconfig 和掃描範圍，檢查元件與註解是否出現在輸出中。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-修正 CLI 選項與註解範例，補上輸入 tsconfig、版本固定及檔案範圍。
+用 Compodoc 產生 Angular 文件，指定 tsconfig 和掃描範圍，檢查元件與註解是否出現在輸出中。
 
 <!--more-->
 

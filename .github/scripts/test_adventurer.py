@@ -50,6 +50,25 @@ class AdventurerTests(unittest.TestCase):
         self.assertIn('<p id="legacy">1</p>', home)
         self.assertEqual((root / "public/post/mixed/index.html").read_text().count('href="/blog/abilities/acceptance/"'), 1)
 
+    def test_skill_start_must_be_a_public_note_in_the_skill(self):
+        root = self.fixture()
+        self.note(root, "post/first.md", {"title": "First", "tags": ["design"]})
+        self.note(root, "post/other.md", {"title": "Other", "tags": ["legacy"]})
+        self.note(root, "post/draft.md", {"title": "Draft", "tags": ["design"], "draft": True})
+        config = root / "data/skills.json"
+        skills = json.loads(config.read_text())
+        for name in ("first", "missing", "draft", "other"):
+            with self.subTest(name=name):
+                skills[0]["start"] = f"post/{name}.md"
+                config.write_text(json.dumps(skills))
+                result = self.build(root, "--buildDrafts")
+                output = result.stdout + result.stderr
+                if name == "first":
+                    self.assertEqual(result.returncode, 0, output)
+                else:
+                    self.assertNotEqual(result.returncode, 0, output)
+                    self.assertIn("public starting article for design", output)
+
     def test_unknown_ability_fails_build(self):
         root = self.fixture()
         self.note(root,"post/bad.md",{"title":"Bad","abilities":["missing"]})

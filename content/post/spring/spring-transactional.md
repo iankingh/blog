@@ -8,11 +8,11 @@ tags:
  - "java"
  - "spring"
 toc: true
-description: "修正 Spring 與 JTA 註解比較，補上真正經過代理的回滾測試與限制。"
-lastmod: 2026-10-07T23:41:34+08:00
+description: "加了 @Transactional，發生例外時資料會回滾嗎？透過代理呼叫與測試，對照 Spring 和 JTA 的交易規則。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-修正 Spring 與 JTA 註解比較，補上真正經過代理的回滾測試與限制。
+加了 @Transactional，發生例外時資料會回滾嗎？透過代理呼叫與測試，對照 Spring 和 JTA 的交易規則。
 
 <!--more-->
 

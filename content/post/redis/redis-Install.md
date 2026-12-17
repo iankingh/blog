@@ -7,11 +7,11 @@ categories:
 tags:
  - "redis"
 toc: true
-description: "修正 Redis port 對映及舊 Windows 移植版資訊，提供 localhost 測試與停止流程。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "用 Docker 在本機啟動 Redis，核對主機和容器的連接埠、測試連線，了解刪除測試容器對資料的影響。"
+lastmod: 2026-12-18T07:08:10+08:00
 ---
 
-修正 Redis port 對映及舊 Windows 移植版資訊，提供 localhost 測試與停止流程。
+用 Docker 在本機啟動 Redis，核對主機和容器的連接埠、測試連線，了解刪除測試容器對資料的影響。
 
 <!--more-->
 

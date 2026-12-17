@@ -9,11 +9,11 @@ tags:
  - "route"
 toc: true
 draft: false
-description: "補上最長字首優先與 metric 比較，提供有前提的測試路由及精確移除方式。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "Windows 有多張網卡時，封包會從哪裡送出？讀懂路由表的前綴與 metric，練習建立和移除暫時規則。"
+lastmod: 2026-12-17T21:56:20+08:00
 ---
 
-補上最長字首優先與 metric 比較，提供有前提的測試路由及精確移除方式。
+Windows 有多張網卡時，封包會從哪裡送出？讀懂路由表的前綴與 metric，練習建立和移除暫時規則。
 
 <!--more-->
 
