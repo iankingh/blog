@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "Windows 啟動 WSL 遇到 0x80370102 或 0xc03a001a 時，依序檢查虛擬化、WSL 狀態和 Docker 整合。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 Windows 啟動 WSL 遇到 0x80370102 或 0xc03a001a 時，依序檢查虛擬化、WSL 狀態和 Docker 整合。
@@ -28,7 +28,7 @@ wsl --version
 wsl --list --verbose
 ```
 
-舊 WSL 可能不認識 --version，先按官方更新路線確認，不表示 Linux distribution 壞掉。首次安裝依 Microsoft 檔案執行 `wsl --install`，完成後可能需重新啟動。Docker Desktop 選 WSL 2 backend 並啟用指定 distribution 的 integration。
+舊 WSL 可能不認識 --version，先按官方更新路線確認，不表示 Linux distribution 壞掉。首次安裝依 Microsoft 文件執行 `wsl --install`，完成後可能需重新啟動。Docker Desktop 選 WSL 2 backend 並啟用指定 distribution 的 integration。
 
 ## 錯誤診斷
 
@@ -45,7 +45,7 @@ docker version
 docker run --rm hello-world
 ```
 
-應有 Server 資訊與 Hello from Docker。若只有 Windows 終端正常、WSL 不正常，檢查 integration 與 PATH。檔案大量 IO 的專案可放在 Linux 檔案系統，再從 VS Code Remote WSL 操作，避免把差異誤判為容器效能。
+應有 Server 資訊與 Hello from Docker。若只有 Windows 終端正常、WSL 不正常，檢查 integration 與 PATH。需要頻繁讀寫檔案的專案可放在 Linux 檔案系統，再從 VS Code Remote WSL 操作，避免把差異誤判為容器效能。
 
 ## 延伸閱讀
 

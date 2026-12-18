@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "把計數器邏輯抽成 useCounter，辨識每次呼叫獨立的狀態與共用單例。"
-lastmod: 2026-10-07T20:50:40+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 把計數器邏輯抽成 useCounter，辨識每次呼叫獨立的狀態與共用單例。
@@ -53,7 +53,7 @@ const { count, doubled, increment, reset } = useCounter(2)
 
 此例每次呼叫建立新的 count，兩個元件互不影響；把 count 移到函式外會變成共用狀態，SSR 還可能讓不同使用者共用資料。全域應用狀態可用 Pinia 管理。
 
-Composable 若註冊事件或 timer，需一併在解除安裝時清除。命名以 `use` 開頭是慣例，不是編譯器要求；與 React Hooks 的規則不同，不應照搬 React 的依賴陣列。原筆記的圖片、hook 名稱與未完成片段已改成以上可執行範例。
+若 composable 註冊事件監聽器或啟動計時器，請在元件卸載時移除監聽器並清除計時器。命名以 `use` 開頭是慣例，不是編譯器要求；與 React Hooks 的規則不同，不應照搬 React 的依賴陣列。原筆記的圖片、hook 名稱與未完成片段已改成以上可執行範例。
 
 
 ## 章節導覽

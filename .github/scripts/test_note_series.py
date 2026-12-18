@@ -30,6 +30,23 @@ class TutorialSeriesTests(unittest.TestCase):
                 for n, target in re.findall(r'\[第 (\d+) 章[^]]*\].*?ref "/post/vue/vue-(\d+)-', text):
                     self.assertEqual(n, target)
 
+    def test_dynamic_table_merge(self):
+        rows = json.loads((ROOT / 'docs/note-review.json').read_text())
+        row, = [r for r in rows if r['path'] == 'content/post/javascript/dynamic-table.md']
+        originals = {item['path']: item['originalDate'] for item in row['mergedFrom']}
+        self.assertEqual(originals, {
+            'content/post/javascript/array-Create-Table.md': '2021-03-16T09:55:35+08:00',
+            'content/post/javascript/table-Search.md': '2021-03-16T10:02:22+08:00',
+        })
+        self.assertEqual(row['originalDate'], min(originals.values()))
+        self.assertFalse(any((ROOT / path).exists() for path in originals))
+        article = (ROOT / row['path']).read_text()
+        self.assertNotIn('\naliases:', article)
+        self.assertEqual(article.count('\n```html\n'), 1)
+        self.assertGreaterEqual(len(set(row['sources'] + row['originalReferences'])), 7)
+        for url in row['sources'] + row['originalReferences']:
+            self.assertIn(url, article)
+
     def test_merged_lessons(self):
         rows = json.loads((ROOT / 'docs/note-review.json').read_text())
         merged = [r for r in rows if r.get('mergedFrom')]

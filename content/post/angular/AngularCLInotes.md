@@ -9,7 +9,7 @@ tags:
  - "FrontEnd"
 toc: true
 description: "用專案內的 Angular CLI 啟動服務、產生元件、執行測試與建置，從 outputPath 找到部署檔案。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 用專案內的 Angular CLI 啟動服務、產生元件、執行測試與建置，從 outputPath 找到部署檔案。
@@ -20,17 +20,18 @@ lastmod: 2026-12-18T20:39:48+08:00
 
 ## 使用專案自己的 CLI
 
-在已有專案且依賴安裝完成的目錄：
+從[專案結構篇]({{< ref "/post/angular/AngularBsN02.md" >}})接續時，請留在有 `angular.json` 的 `angular-note-lab` 目錄。已經用 `npm start` 啟動服務的讀者可以略過 `ng serve`，另開終端機執行後續指令。
 
 ```bash
 npx ng version
 npx ng serve --port 4200
+# 確認頁面後按 Ctrl+C，或在另一個終端機繼續
 npx ng generate component features/tasks/task-list --dry-run
 npx ng generate service core/task
 npx ng build --configuration production
 ```
 
-serve 持續運作，以 Ctrl+C 停止。dry-run 先列出變更，不寫檔；確認後拿掉才生成。component 檔名與 standalone 預設受 CLI major 影響，不照舊截圖硬改。
+`--dry-run` 只預覽元件檔案。確認路徑後，移除這個選項再執行一次才會建立元件。下一行的 `generate service` 會直接寫檔。不同 CLI 版本的預設檔名可能不同，請以這次輸出的清單為準。
 
 ## 常用選項
 

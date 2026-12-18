@@ -8,7 +8,7 @@ tags:
 toc: true
 draft: false
 description: "用單節點 Docker Swarm 建立服務、調整副本數和環境變數，從 task 狀態檢查更新結果。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 用單節點 Docker Swarm 建立服務、調整副本數和環境變數，從 task 狀態檢查更新結果。
@@ -46,7 +46,7 @@ docker service rm note-swarm
 
 ## 網路與資料限制
 
-routing mesh 將 published port 分派到 task，多主機要核對 overlay 和管理連線的必要 port。registry 若需認證，部署時按檔案提供認證；不要把密碼寫進 service env，使用 secrets。local volume 不會自動在所有節點同步。
+routing mesh 將 published port 分派到 task，多主機要核對 overlay 和管理連線的必要 port。registry 若需認證，部署時依所用版本的文件設定認證；不要把密碼寫進 service env，使用 secrets。local volume 不會自動在所有節點同步。
 
 練習結束若確定此為全新的單節點且無其他服務，可用 `docker swarm leave --force` 離開；既有叢集 manager 不應套用此清理動作。
 

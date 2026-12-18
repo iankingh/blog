@@ -9,14 +9,14 @@ tags:
  - "Tomcat"
 toc: true
 description: "Tomcat 上傳失敗時該查哪一層？釐清 Connector、maxPostSize 和 multipart 的作用範圍，並檢查應用程式部署路徑。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 Tomcat 上傳失敗時該查哪一層？釐清 Connector、maxPostSize 和 multipart 的作用範圍，並檢查應用程式部署路徑。
 
 <!--more-->
 
-適用：Tomcat 9 與 Spring Boot 2 的歷史部署情境。使用其他 major 時依對應檔案調整。
+適用：Tomcat 9 與 Spring Boot 2 的歷史部署情境。使用其他主版本時，請依該版本的文件調整設定。
 
 ## Connector 不是所有上傳的總開關
 

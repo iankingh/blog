@@ -10,7 +10,7 @@ tags:
  - "Spring Cloud"
 toc: true
 description: "用本機後端確認 Spring Cloud Gateway 收到的路徑如何改寫，再透過 Actuator 檢查路由與端點的存取範圍。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 用本機後端確認 Spring Cloud Gateway 收到的路徑如何改寫，再透過 Actuator 檢查路由與端點的存取範圍。
@@ -57,7 +57,7 @@ management:
 
 原筆記公開 gateway 並提供寫 route／refresh 示例；現行版本的 enabled／access 策略不同。若確需診斷，優先版本支援的 read-only access、限定管理監聽與授權，再讀 routes。不要把建立／刪除 route 介面當公開除錯功能，不能只靠 CORS 保護。
 
-確認 predicate、filter 順序和傳往後端的 path，客戶端看到 200 不代表認證、請求限制和錯誤處理完整。此篇僅檔案核對，未聲稱測完整 gateway 叢集。
+確認 predicate、filter 順序和傳往後端的 path，客戶端看到 200 不代表認證、請求限制和錯誤處理完整。本篇依文件核對設定，未在完整的 Gateway 叢集上實測。
 
 ## JDK 25 與既有版本的相容性
 

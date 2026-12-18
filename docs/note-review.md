@@ -1,6 +1,8 @@
 # 全部筆記整理與驗證報告
 
-> 此頁保留 2026 年 10 月的驗證結果。合併與重編章次後的連結指向現行文章，最新一輪查核見[2026 年 12 月逐篇審查](verification/2026-12-18-articles.md)。
+> [第二輪整理紀錄](harness/2026-12-18-article-quality.md)涵蓋合併後的 139 篇筆記。下表保留當時的篇名與驗證結果，兩篇 JavaScript 表格教學都連到現行整合版。
+
+> 此頁保留 2026 年 10 月的驗證結果。合併與重編章次後的連結指向現行文章，第一輪逐篇查核見[2026 年 12 月逐篇審查](verification/2026-12-18-articles.md)。
 
 此次完成 130 篇筆記，原 73 篇公開筆記與 57 篇草稿均已整理並公開。保留檔案路徑、原文章網址與原始發布日期；2026-10-06 開始修訂，2026-10-07 完成逐篇驗證範圍與公開狀態更新，lastmod 使用實際修訂日期。
 
@@ -80,11 +82,11 @@ Windows／IE11、CentOS／Docker daemon、Redis、Tomcat、Nginx、Eclipse、And
 | 47 | [Java 多型：介面、覆寫與執行時派發](../content/post/java/polymorphism.md) | 公開 → 修訂 | 保留完整多型範例，補上系列導覽與編譯／執行結果查核。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 | JDK 25 原生編譯與執行（java 25.0.4.1／javac 25.0.4.1；4 個 class 均為版本 69）；多型呼叫，標準輸出逐字比對通過 |
 | 48 | [HEIC 轉 JPEG：heic2any 的載入、錯誤與輸出限制](../content/post/javascript/Heic2any.md) | 公開 → 修訂 | 補上 Blob 陣列、錯誤處理與 object URL 清理，區分圖片轉換和 metadata 保留。 | 本文事件流程以假 Blob／轉換器測單張、陣列、錯誤、input 恢復與 URL 清理；未提供 HEIC 樣本，未驗證真實解碼、方向、色彩或 metadata |
 | 49 | [列印隱藏按鈕：CSS print media 與預覽確認](../content/post/javascript/Hide-Button-when-printing.md) | 公開 → 修訂 | 以有效 HTML 與列印樣式取代不存在的 div media 屬性，補上列印預覽驗證。 | 本文HTML直接於jsdom執行，核對DOM／事件與錯誤分支；列印只驗證print呼叫及樣式，紙張輸出未實機測試 |
-| 50 | [JavaScript 陣列產生表格：安全文字與完整欄位](../content/post/javascript/array-Create-Table.md) | 公開 → 修訂 | 以小型本地資料取代過長的銀行清單，保留陣列轉表格情境並補上文字轉義。 | 本文HTML直接於jsdom執行，核對DOM／事件與錯誤分支；列印只驗證print呼叫及樣式，紙張輸出未實機測試 |
+| 50 | [JavaScript 陣列產生表格：安全文字與完整欄位](../content/post/javascript/dynamic-table.md) | 公開 → 修訂 | 以小型本地資料取代過長的銀行清單，保留陣列轉表格情境並補上文字轉義。 | 本文HTML直接於jsdom執行，核對DOM／事件與錯誤分支；列印只驗證print呼叫及樣式，紙張輸出未實機測試 |
 | 51 | [行動裝置偵測：以版面與功能能力取代 UA 猜測](../content/post/javascript/detect-mobile-device.md) | 公開 → 修訂 | 保留 userAgent 比對的歷史情境，補上 matchMedia、觸控與鍵盤測試的限制。 | 本文 HTML 在 jsdom 以 matchMedia fixture 測初始輸出與 change 事件；未辨識實際手機硬體 |
 | 52 | [JavaScript 核心複習：型別、作用域與物件傳遞](../content/post/javascript/joinWillJavaScriptCourse.md) | 草稿 → 公開 | 保留課程主題，修正傳值、原始型別與全域性變數的誤解，補上可執行觀察。 | Node實際執行，輸出與本文一致 |
 | 53 | [JavaScript JSON 下拉選單：解析、選項與選取結果](../content/post/javascript/select-JsonList.md) | 草稿 → 公開 | 保留機構清單選取情境，補上 JSON 格式檢查、預設選項及安全渲染。 | 本文HTML直接於jsdom執行，核對DOM／事件與錯誤分支；列印只驗證print呼叫及樣式，紙張輸出未實機測試 |
-| 54 | [JavaScript 表格搜尋：保留欄位並篩選整列](../content/post/javascript/table-Search.md) | 草稿 → 公開 | 修正原本隱藏個別儲存格造成的欄位錯位，補上計數與空結果。 | 本文HTML直接於jsdom執行，核對DOM／事件與錯誤分支；列印只驗證print呼叫及樣式，紙張輸出未實機測試 |
+| 54 | [JavaScript 表格搜尋：保留欄位並篩選整列](../content/post/javascript/dynamic-table.md) | 草稿 → 公開 | 修正原本隱藏個別儲存格造成的欄位錯位，補上計數與空結果。 | 本文HTML直接於jsdom執行，核對DOM／事件與錯誤分支；列印只驗證print呼叫及樣式，紙張輸出未實機測試 |
 | 55 | [Kafka Eagle／EFAK：歷史監控配置與 Kafka 版本界線](../content/post/kafka/kafka-eagle.md) | 草稿 → 公開 | 重整舊 ZooKeeper 配置，補上 listener、JMX、認證與 KRaft 替代的核對順序。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 56 | [CentOS Linux 8 安裝紀錄：VM 流程與 EOL 說明](../content/post/linux/Install-CentOS-8.md) | 草稿 → 公開 | 補齊原本空白的安裝章節，採 VM 說明磁碟、網路與帳號設定，標示替代發行版。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 57 | [Linux 基礎指令：路徑、檔案與許可權](../content/post/linux/LinuxCommand.md) | 公開 → 修訂 | 修正 HOME 變數與 chmod 範例，以明確檔案展示讀寫及執行許可權。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |

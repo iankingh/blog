@@ -31,9 +31,9 @@ node /tmp/blog-web-lab/check-angular-examples.mjs
 node /tmp/blog-web-lab/check-additional-examples.mjs
 ```
 
-Vue 驗證 38 個 SFC、30 個 Vite 建置、直接匯入 store／composable、memory history 與 SSR 字串；第 14 章同時提供路由概念與可執行的骨架。第 22 章的兩個 App.vue 分別建置，第 28 章直接測試 SSR。Angular 使用 `ngc` 的 strict／strictTemplates 編譯，同一篇表單內的兩個元件分別編譯，逐一測試範本驅動與回應式表單，另測試 pipe 等方法；輔助 Home／About 元件是 fixture。
+Vue 驗證 38 個 SFC、30 個 Vite 建置、直接匯入 store／composable、memory history 與 SSR 字串；第 14 章同時提供路由概念與可執行的骨架。第 18 章比對具名導航與直接開啟網址的巢狀路由，第 21 章核對任務與固定預覽頁的 props。第 22 章的兩個 App.vue 分別建置，第 28 章直接測試 SSR。Angular 使用 `ngc` 的 strict／strictTemplates 編譯，同一篇表單內的兩個元件分別編譯，逐一測試範本驅動與回應式表單，另測試 pipe 等方法；輔助 Home／About 元件是 fixture。
 
-JavaScript DOM 使用 jsdom；列印只確認呼叫與樣式。matchMedia 的裝置能力是模擬值，HEIC 解碼器回傳假 Blob，用來核對事件與清理，不代表實際圖片解碼。Canvas 僅編譯與測錯誤尺寸，未驗證像素、方向或色彩。
+JavaScript DOM 使用 jsdom。動態表格直接執行文章的 HTML，核對前導零、尖括號、大小寫、跨欄字串、空結果與清空後還原。列印只確認呼叫與樣式。matchMedia 的裝置能力是模擬值，HEIC 解碼器回傳假 Blob，用來核對事件與清理，不代表實際圖片解碼。Canvas 僅編譯與測錯誤尺寸，未驗證像素、方向或色彩。
 
 此次 macOS 使用 Node 26.5.0、JDK 25.0.4.1；Java 範例均原生編譯為 Java 25，沒有設定較舊的目標版本。Angular 20 的官方 Node 相容範圍應由文章版本表選擇；本次只執行 ngc，不能以 Node 26 編譯成功推定完整 Angular CLI 受支援。
 

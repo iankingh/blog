@@ -8,7 +8,7 @@ tags:
  - "JavaScript"
 toc: true
 description: "從 JSON 產生機構下拉選單，檢查資料格式、加入預設選項，讀取使用者選中的值。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 從 JSON 產生機構下拉選單，檢查資料格式、加入預設選項，讀取使用者選中的值。
@@ -60,7 +60,7 @@ JSON 是資料格式，不使用 eval 解析。選項名稱可變，value 用穩
 
 ## 延伸閱讀
 
-- [把多欄資料轉成表格]({{< ref "/post/javascript/array-Create-Table.md" >}})
+- [把多欄資料轉成表格]({{< ref "/post/javascript/dynamic-table.md" >}})
 
 ## 參考資料
 

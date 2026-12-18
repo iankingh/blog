@@ -10,7 +10,7 @@ tags:
  - "Spring boot"
 toc: true
 description: "維護 Springfox 2.2.2 的 Swagger 2 文件時，如何確認版本相容性？用 springdoc 範例對照 OpenAPI 3 的設定與輸出。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 維護 Springfox 2.2.2 的 Swagger 2 文件時，如何確認版本相容性？用 springdoc 範例對照 OpenAPI 3 的設定與輸出。
@@ -23,7 +23,7 @@ lastmod: 2026-12-18T20:39:48+08:00
 
 ## 原版本與限制
 
-原筆記使用 springfox-swagger2／springfox-swagger-ui 2.2.2 與 Spring Boot 早期版本，配置 Docket、@EnableSwagger2 與 Swagger2 註解。不能直接用於 Boot3 的 jakarta 架構，亦不建議為遷就舊庫關閉新版框架功能。Swagger2 檔案格式與 SwaggerUI 產品是不同概念，OpenAPI3 不是只改頁面名稱。
+原筆記使用 springfox-swagger2／springfox-swagger-ui 2.2.2 與 Spring Boot 早期版本，配置 Docket、@EnableSwagger2 與 Swagger2 註解。不能直接用於 Boot3 的 jakarta 架構，亦不建議為遷就舊庫關閉新版框架功能。Swagger 2.0 定義 API 規格，Swagger UI 負責顯示文件。遷移到 OpenAPI 3 時也要調整規格內容。
 
 若維護原系統，先保留依賴／Boot／Spring 版本並核對`/v2/api-docs`和`/swagger-ui.html`。原 Swagger2Markup → AsciiDoc → HTML/PDF 流程還要固定 plugin 與輸出工具版本，離線產物生成需獨立 CI 驗證，不能只新增依賴就宣稱完整。
 
@@ -57,7 +57,7 @@ public class HelloController {
 
 執行 mvn spring-boot:run。GET `/api/hello`應回`{"message":"campfire"}`，`/v3/api-docs`應包含 openapi 與/api/hello，開`/swagger-ui/index.html`能看到並呼叫介面。WebFlux 專案需對應 webflux starter，不混用 webmvc 與 webflux UI 依賴。
 
-springdoc2.x 對應 Boot3、3.x 對應 Boot4 的版本線，安裝前檢視相容表與修補版。前端檔案能開啟不代表契約完整，還需描述錯誤回應、認證、DTO 欄位與範例。公開 API 文件不加入真正 token，UI endpoint 依部署政策授權。
+springdoc2.x 對應 Boot3、3.x 對應 Boot4 的版本線，安裝前檢視相容表與修補版。能開啟 Swagger UI 的文件頁面不代表契約完整，還需描述錯誤回應、認證、DTO 欄位與範例。公開 API 文件不加入真正 token，UI endpoint 依部署政策授權。
 
 ## 參考資料
 

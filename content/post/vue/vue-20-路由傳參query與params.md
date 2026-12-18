@@ -10,7 +10,7 @@ tags:
 toc: true
 draft: false
 description: "用任務編號與頁碼比較路徑引數、查詢引數，避免直接把網址值當成可信數字。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 用任務編號與頁碼比較路徑引數、查詢引數，避免直接把網址值當成可信數字。
@@ -52,6 +52,10 @@ const keyword = computed(() => typeof route.query.q === 'string' ? route.query.q
 params 在 routes 中必須有對應的動態片段；路徑缺少必填 id 會導致命名導航失敗。query 用於可分享的篩選條件；密碼、token 不放網址，網址會進入歷史、記錄與分享連結。
 
 `router.push({ path: '/tasks', params: { id: '7' } })` 不會自動變成 `/tasks/7`。使用 name 並讓 Router 編碼，避免手動串接帶斜線或空白的識別值。後端還是要檢查使用者能否讀取對應任務。
+
+## 下一步：讓元件也能獨立使用
+
+這一版的 `Task.vue` 直接從 `useRoute()` 讀取網址。若要把同一個元件放進沒有路由的預覽頁，可以像[第 21 章]({{< ref "/post/vue/vue-21-路由props配置.md" >}})那樣，讓路由負責轉換輸入，元件只接收 `props`。下一章改以 `edit` 切換模式，不再顯示本章的頁碼與關鍵字。
 
 ## 章節導覽
 

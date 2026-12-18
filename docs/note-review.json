@@ -413,13 +413,13 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "保留 Angular 初學專案架構，補上設定檔責任、生成版本差異與啟動檢查。 2026-12-18：銜接 CLI 操作。",
+    "changes": "保留 Angular 初學專案架構，補上設定檔責任、生成版本差異與啟動檢查。 2026-12-18：銜接 CLI 操作。 第二輪：補上專案啟動與建置順序、分階段閱讀及排錯入口。",
     "sources": [
       "https://angular.dev/reference/configs/workspace-config",
       "https://angular.dev/reference/versions",
       "https://angular.dev/installation"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。 第二輪：Bash 語法檢查與瀏覽器導覽，未建立完整 Angular CLI 專案或操作遠端 Git。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -464,13 +464,13 @@
       "https://editorconfig.org/",
       "https://karma-runner.github.io/latest/index.html"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "銜接 CLI 操作。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "補上專案啟動與建置順序、分階段閱讀及排錯入口。",
     "audit": {
       "focus": "CLI 建專案與啟動入口",
-      "action": "銜接 CLI 操作",
+      "action": "補上專案啟動與建置順序、分階段閱讀及排錯入口。",
       "sourceIds": "S022 S023 S025",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -483,13 +483,13 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "整理 serve、generate、build、test 與 update，補上本機 CLI 和 outputPath 確認。 2026-12-18：補上目錄設計與 Tomcat 部署入口。",
+    "changes": "整理 serve、generate、build、test 與 update，補上本機 CLI 和 outputPath 確認。 2026-12-18：補上目錄設計與 Tomcat 部署入口。 第二輪：銜接共用練習專案，區分開發服務、預覽與實際寫檔。",
     "sources": [
       "https://angular.dev/tools/cli",
       "https://angular.dev/cli/build",
       "https://angular.dev/cli/generate"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。 第二輪：Bash 語法檢查與瀏覽器導覽，未建立完整 Angular CLI 專案或操作遠端 Git。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -533,13 +533,13 @@
       "https://angular.io/cli/generate",
       "https://gist.github.com/doggy8088/15e434b43992cf25a78700438743774a"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "補上目錄設計與 Tomcat 部署入口。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "銜接共用練習專案，區分開發服務、預覽與實際寫檔。",
     "audit": {
       "focus": "CLI 指令、建置輸出與部署",
-      "action": "補上目錄設計與 Tomcat 部署入口",
+      "action": "銜接共用練習專案，區分開發服務、預覽與實際寫檔。",
       "sourceIds": "S007 S008 S028",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -761,7 +761,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "標示 IE11 支援終止的版本界線，移除過時 beta shim 的直接套用建議。 2026-12-18：串聯相關練習。",
+    "changes": "標示 IE11 支援終止的版本界線，移除過時 beta shim 的直接套用建議。 2026-12-18：串聯相關練習。 第二輪：依上下文校訂繁體中文技術用語。",
     "sources": [
       "https://angular.dev/reference/versions#browser-support",
       "https://github.com/angular/angular/blob/13.0.0/CHANGELOG.md",
@@ -811,18 +811,18 @@
       "https://github.com/angular/angular-cli/issues/9508",
       "https://npmcdn.com/angular2@2.0.0-beta.21/es6/dev/src/testing/shims_for_IE.js"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "舊版 IE11 支援範圍",
-      "action": "串聯相關練習",
+      "action": "依上下文校訂繁體中文技術用語。",
       "sourceIds": "S026 S205 S252",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
     "path": "content/post/angular/AngularUseCompodoc.md",
-    "title": "Compodoc：產生 Angular 檔案與檢查輸出",
+    "title": "Compodoc：產生 Angular 技術文件與檢查輸出",
     "originalDraft": false,
     "originalDate": "2020-07-20T16:17:45+08:00",
     "lastmod": "2026-12-18",
@@ -830,7 +830,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "修正 CLI 選項與註解範例，補上輸入 tsconfig、版本固定及檔案範圍。 2026-12-18：串聯相關練習。",
+    "changes": "修正 CLI 選項與註解範例，補上輸入 tsconfig、版本固定及檔案範圍。 2026-12-18：串聯相關練習。 第二輪：依上下文校訂繁體中文技術用語。",
     "sources": [
       "https://compodoc.app/guides/options.html",
       "https://compodoc.app/guides/installation.html"
@@ -875,13 +875,13 @@
       "https://tpu.thinkpower.com.tw/tpu/articleDetails/864",
       "https://www.ucamc.com/e-learning/javascript/250-javascript-use-jsdoc"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "Compodoc 輸入與產物",
-      "action": "串聯相關練習",
+      "action": "依上下文校訂繁體中文技術用語。",
       "sourceIds": "S047 S048",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -894,7 +894,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "清除原合併衝突與重複段落，區分 allowJs、型別宣告與 angular.json scripts。 2026-12-18：串聯相關練習。",
+    "changes": "清除原合併衝突與重複段落，區分 allowJs、型別宣告與 angular.json scripts。 2026-12-18：串聯相關練習。 第二輪：依上下文校訂繁體中文技術用語。",
     "sources": [
       "https://angular.dev/reference/configs/workspace-config#styles-and-scripts-configuration",
       "https://www.typescriptlang.org/tsconfig/allowJs.html"
@@ -938,13 +938,13 @@
       "https://stackoverflow.com/questions/49526681/how-to-call-javascript-functions-from-typescript-in-angular-5",
       "https://www.cxyzjd.com/article/qq_43205711/84139445"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "模組與全域腳本",
-      "action": "串聯相關練習",
+      "action": "依上下文校訂繁體中文技術用語。",
       "sourceIds": "S024 S430",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -1281,7 +1281,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補上 manager 初始化與單節點練習，整理 service、replica、task 與環境變數更新。 2026-12-18：串聯相關練習。",
+    "changes": "補上 manager 初始化與單節點練習，整理 service、replica、task 與環境變數更新。 2026-12-18：串聯相關練習。 第二輪：依上下文校訂繁體中文技術用語。",
     "sources": [
       "https://docs.docker.com/engine/swarm/swarm-tutorial/create-swarm/",
       "https://docs.docker.com/reference/cli/docker/service/update/",
@@ -1328,13 +1328,13 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "Swarm 更新、回滾與秘密管理",
-      "action": "串聯相關練習",
+      "action": "依上下文校訂繁體中文技術用語。",
       "sourceIds": "S104 S105 S107",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -1419,7 +1419,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "標示 CentOS Linux 8 結束維護，區分歷史套件操作與目前受支援系統的安裝確認。 2026-12-18：串聯相關練習。",
+    "changes": "標示 CentOS Linux 8 結束維護，區分歷史套件操作與目前受支援系統的安裝確認。 2026-12-18：串聯相關練習。 第二輪：依上下文校訂繁體中文技術用語。",
     "sources": [
       "https://www.centos.org/centos-linux-eol/",
       "https://docs.docker.com/engine/install/centos/",
@@ -1471,13 +1471,13 @@
       "https://pocketadmin.tech/en/centos-8-install-docker/",
       "https://stackoverflow.com/questions/48568172/docker-sock-permission-denied"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "CentOS 8 支援限制",
-      "action": "串聯相關練習",
+      "action": "依上下文校訂繁體中文技術用語。",
       "sourceIds": "S099 S100 S396",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -1490,7 +1490,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "保留 0x80370102 與 0xc03a001a 情境，補上虛擬化、WSL 狀態與 Docker 整合的診斷順序。 2026-12-18：串聯相關練習。",
+    "changes": "保留 0x80370102 與 0xc03a001a 情境，補上虛擬化、WSL 狀態與 Docker 整合的診斷順序。 2026-12-18：串聯相關練習。 第二輪：依上下文校訂繁體中文技術用語。",
     "sources": [
       "https://learn.microsoft.com/en-us/windows/wsl/install",
       "https://learn.microsoft.com/en-us/windows/wsl/troubleshooting",
@@ -1541,13 +1541,13 @@
       "https://rdfarm.net/wsl2-error-0xc03a001a/",
       "https://zhuanlan.zhihu.com/p/147233604"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "WSL 2 啟用與安裝條件",
-      "action": "串聯相關練習",
+      "action": "依上下文校訂繁體中文技術用語。",
       "sourceIds": "S097 S271 S272",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -1560,7 +1560,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補上選取型別、切換階層檢視及無法找到子類別時的檢查方式。 2026-12-18：補上有效的型別階層教學。",
+    "changes": "補上選取型別、切換階層檢視及無法找到子類別時的檢查方式。 2026-12-18：補上有效的型別階層教學。 第二輪：依上下文校訂繁體中文技術用語。",
     "sources": [
       "https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.user/reference/views/type_hierarchy/ref-type-hierarchy.htm",
       "https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.user/gettingStarted/qs-6.htm"
@@ -1594,13 +1594,13 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "補上有效的型別階層教學。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "型別階層檢視與 F4",
-      "action": "補上有效的型別階層教學",
+      "action": "依上下文校訂繁體中文技術用語。",
       "sourceIds": "S241",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -1872,13 +1872,13 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補齊 status、diff、add、commit 的操作順序，區分工作目錄與暫存區。 2026-12-18：串聯相關練習。",
+    "changes": "補齊 status、diff、add、commit 的操作順序，區分工作目錄與暫存區。 2026-12-18：串聯相關練習。 第二輪：新增從暫存到分支同步、衝突與回復的閱讀順序。",
     "sources": [
       "https://git-scm.com/docs/git-add",
       "https://git-scm.com/docs/git-status",
       "https://git-scm.com/docs/git-diff"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：隔離 Git 暫存與提交通過。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：隔離 Git 暫存與提交通過。 第二輪：Bash 語法檢查與瀏覽器導覽，未建立完整 Angular CLI 專案或操作遠端 Git。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -1919,13 +1919,13 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "新增從暫存到分支同步、衝突與回復的閱讀順序。",
     "audit": {
       "focus": "暫存區與提交狀態",
-      "action": "串聯相關練習",
+      "action": "新增從暫存到分支同步、衝突與回復的閱讀順序。",
       "sourceIds": "S188 S191 S200",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -3354,22 +3354,25 @@
     }
   },
   {
-    "path": "content/post/javascript/array-Create-Table.md",
-    "title": "JavaScript 陣列產生表格：安全文字與完整欄位",
+    "path": "content/post/javascript/dynamic-table.md",
+    "title": "JavaScript 動態表格實作：陣列渲染、關鍵字搜尋與空結果處理",
     "originalDraft": false,
     "originalDate": "2021-03-16T09:55:35+08:00",
     "lastmod": "2026-12-18",
-    "context": "適用：支援ES2015以上的現代瀏覽器。HTML範例存成獨立檔案，以本地HTTP服務開啟；程式碼僅供讀者複製，不在部落格頁面執行。",
+    "context": "現代瀏覽器，以本機 HTTP 服務開啟獨立 HTML，使用虛構機構資料。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "以小型本地資料取代過長的銀行清單，保留陣列轉表格情境並補上文字轉義。 2026-12-18：修正文字節點用語並銜接搜尋。",
+    "changes": "以小型本地資料取代過長的銀行清單，保留陣列轉表格情境並補上文字轉義。 2026-12-18：修正文字節點用語並銜接搜尋。 第二輪：合併陣列建表與搜尋，逐欄比對且整列隱藏，保留兩篇來源。",
     "sources": [
       "https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement",
       "https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent",
-      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table"
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table",
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes"
     ],
-    "verification": "本文HTML直接於jsdom執行，核對DOM／事件與錯誤分支；列印只驗證print呼叫及樣式，紙張輸出未實機測試 2026-12-18：Node 22、26。本文HTML直接於jsdom執行，核對DOM／事件與錯誤分支；列印只驗證print呼叫及樣式，紙張輸出未實機測試",
+    "verification": "Node 22、26 以 jsdom 執行文章完整 HTML，Chromium 156 實測代碼、尖括號、忽略大小寫、跨欄無結果、清空及計數。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -3397,9 +3400,27 @@
         "status": 200,
         "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table",
         "checkedAt": "2026-10-06"
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden",
+        "status": 200,
+        "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden",
+        "checkedAt": "2026-10-06"
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event",
+        "status": 200,
+        "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event",
+        "checkedAt": "2026-10-06"
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes",
+        "status": 200,
+        "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes",
+        "checkedAt": "2026-10-06"
       }
     ],
-    "versionScope": "適用：支援ES2015以上的現代瀏覽器。HTML範例存成獨立檔案，以本地HTTP服務開啟；程式碼僅供讀者複製，不在部落格頁面執行。",
+    "versionScope": "現代瀏覽器，以本機 HTTP 服務開啟獨立 HTML，使用虛構機構資料。",
     "reviewedAt": "2026-12-18",
     "checks": {
       "summary": true,
@@ -3409,15 +3430,29 @@
       "internalRefs": true,
       "validationScopeRecorded": true
     },
-    "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "修正文字節點用語並銜接搜尋。本次查核另見逐篇報告。",
+    "originalReferences": [
+      "https://blog.gtwang.org/web-development/light-javascript-table-filter-tutorial/"
+    ],
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "合併陣列建表與搜尋，逐欄比對且整列隱藏，保留兩篇來源。",
     "audit": {
-      "focus": "安全文字節點與欄位",
-      "action": "修正文字節點用語並銜接搜尋",
-      "sourceIds": "S064 S069 S077",
-      "evidence": "docs/verification/2026-12-18-articles.md"
-    }
+      "focus": "陣列渲染、逐欄搜尋、整列顯示與空結果",
+      "action": "合併陣列建表與搜尋，逐欄比對且整列隱藏，保留兩篇來源。",
+      "sourceIds": "S064 S069 S077 S065 S078 S086 R09",
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
+    },
+    "mergedFrom": [
+      {
+        "path": "content/post/javascript/array-Create-Table.md",
+        "title": "JavaScript 陣列產生表格：安全文字與完整欄位",
+        "originalDate": "2021-03-16T09:55:35+08:00"
+      },
+      {
+        "path": "content/post/javascript/table-Search.md",
+        "title": "JavaScript 表格搜尋：保留欄位並篩選整列",
+        "originalDate": "2021-03-16T10:02:22+08:00"
+      }
+    ]
   },
   {
     "path": "content/post/javascript/detect-mobile-device.md",
@@ -3497,7 +3532,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "保留課程主題，修正傳值、原始型別與全域性變數的誤解，補上可執行觀察。 2026-12-18：串聯相關練習、具名參考來源。",
+    "changes": "保留課程主題，修正傳值、原始型別與全域性變數的誤解，補上可執行觀察。 2026-12-18：串聯相關練習、具名參考來源。 第二輪：更新動態表格教學連結。",
     "sources": [
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures",
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
@@ -3544,13 +3579,13 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "串聯相關練習、具名參考來源。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "更新動態表格教學連結。",
     "audit": {
       "focus": "作用域和物件傳遞",
-      "action": "串聯相關練習、具名參考來源",
+      "action": "更新動態表格教學連結。",
       "sourceIds": "S081 S082 S083 R19 R29",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -3563,7 +3598,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "保留機構清單選取情境，補上 JSON 格式檢查、預設選項及安全渲染。 2026-12-18：串聯相關練習。",
+    "changes": "保留機構清單選取情境，補上 JSON 格式檢查、預設選項及安全渲染。 2026-12-18：串聯相關練習。 第二輪：更新動態表格教學連結。",
     "sources": [
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
       "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select",
@@ -3610,79 +3645,13 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "更新動態表格教學連結。",
     "audit": {
       "focus": "JSON 解析與選單錯誤處理",
-      "action": "串聯相關練習",
+      "action": "更新動態表格教學連結。",
       "sourceIds": "S068 S076 S084",
-      "evidence": "docs/verification/2026-12-18-articles.md"
-    }
-  },
-  {
-    "path": "content/post/javascript/table-Search.md",
-    "title": "JavaScript 表格搜尋：保留欄位並篩選整列",
-    "originalDraft": true,
-    "originalDate": "2021-03-16T10:02:22+08:00",
-    "lastmod": "2026-12-18",
-    "context": "適用：支援ES2015以上的現代瀏覽器。HTML範例存成獨立檔案，以本地HTTP服務開啟；程式碼僅供讀者複製，不在部落格頁面執行。",
-    "issues": [
-      "缺少摘要"
-    ],
-    "changes": "修正原本隱藏個別儲存格造成的欄位錯位，補上計數與空結果。 2026-12-18：串聯相關練習、具名參考來源。",
-    "sources": [
-      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden",
-      "https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event",
-      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes"
-    ],
-    "verification": "本文HTML直接於jsdom執行，核對DOM／事件與錯誤分支；列印只驗證print呼叫及樣式，紙張輸出未實機測試 2026-12-18：Node 22、26。本文HTML直接於jsdom執行，核對DOM／事件與錯誤分支；列印只驗證print呼叫及樣式，紙張輸出未實機測試",
-    "status": "complete",
-    "published": true,
-    "originalIssues": {
-      "missingDescription": true,
-      "shortBody": false,
-      "emptyCode": false,
-      "templateOrConflict": false
-    },
-    "verificationType": "runtime",
-    "sourceChecks": [
-      {
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden",
-        "status": 200,
-        "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden",
-        "checkedAt": "2026-10-06"
-      },
-      {
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event",
-        "status": 200,
-        "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event",
-        "checkedAt": "2026-10-06"
-      },
-      {
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes",
-        "status": 200,
-        "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes",
-        "checkedAt": "2026-10-06"
-      }
-    ],
-    "versionScope": "適用：支援ES2015以上的現代瀏覽器。HTML範例存成獨立檔案，以本地HTTP服務開啟；程式碼僅供讀者複製，不在部落格頁面執行。",
-    "reviewedAt": "2026-12-18",
-    "checks": {
-      "summary": true,
-      "contextAndVersion": true,
-      "sourcesPreserved": true,
-      "codeFences": true,
-      "internalRefs": true,
-      "validationScopeRecorded": true
-    },
-    "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "串聯相關練習、具名參考來源。本次查核另見逐篇報告。",
-    "audit": {
-      "focus": "篩選整列與空結果",
-      "action": "串聯相關練習、具名參考來源",
-      "sourceIds": "S065 S078 S086 R09",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -3775,7 +3744,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補齊原本空白的安裝章節，採 VM 說明磁碟、網路與帳號設定，標示替代發行版。 2026-12-18：串聯相關練習、具名參考來源。",
+    "changes": "補齊原本空白的安裝章節，採 VM 說明磁碟、網路與帳號設定，標示替代發行版。 2026-12-18：串聯相關練習、具名參考來源。 第二輪：依上下文校訂繁體中文技術用語。",
     "sources": [
       "https://www.centos.org/centos-linux-eol/",
       "https://www.centos.org/centos-stream/",
@@ -3832,13 +3801,13 @@
       "https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/managing_storage_devices/getting-started-with-swap_managing-storage-devices#recommended-system-swap-space_getting-started-with-swap",
       "https://cockpit-project.org/"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "串聯相關練習、具名參考來源。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "CentOS 8 生命週期",
-      "action": "串聯相關練習、具名參考來源",
+      "action": "依上下文校訂繁體中文技術用語。",
       "sourceIds": "S163 S393 S396 S397 R21 R27 R38",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -4271,7 +4240,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補上最長字首優先與 metric 比較，提供有前提的測試路由及精確移除方式。 2026-12-18：串聯相關練習、具名參考來源。",
+    "changes": "補上最長字首優先與 metric 比較，提供有前提的測試路由及精確移除方式。 2026-12-18：串聯相關練習、具名參考來源。 第二輪：依上下文校訂繁體中文技術用語。",
     "sources": [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/route_ws2008",
       "https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netroute",
@@ -4318,13 +4287,13 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "串聯相關練習、具名參考來源。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "路由前綴和介面",
-      "action": "串聯相關練習、具名參考來源",
+      "action": "依上下文校訂繁體中文技術用語。",
       "sourceIds": "S253 S254 S268 R02 R24",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -5387,7 +5356,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補上契約來源、生成方式與限制，提供最小 OpenAPI 檔案。 2026-12-18：校訂繁中用語與排版。",
+    "changes": "補上契約來源、生成方式與限制，提供最小 OpenAPI 檔案。 2026-12-18：校訂繁中用語與排版。 第二輪：依上下文校訂繁體中文技術用語。",
     "sources": [
       "https://spec.openapis.org/oas/v3.0.3.html",
       "https://github.com/slatedocs/slate",
@@ -5445,13 +5414,13 @@
       "https://softnshare.com/opensource-slate/",
       "https://weijutu.github.io/2018/08/02/tools/slate-api-document/"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "校訂繁中用語與排版。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "規格、註解與呈現工具",
-      "action": "校訂繁中用語與排版",
+      "action": "依上下文校訂繁體中文技術用語。",
       "sourceIds": "S031 S218 S338 S345",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -5550,7 +5519,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "保留 0.1 加 0.2 的例子，補上金額表示、四捨五入與分攤規則。 2026-12-18：校訂繁中用語與排版。",
+    "changes": "保留 0.1 加 0.2 的例子，補上金額表示、四捨五入與分攤規則。 2026-12-18：校訂繁中用語與排版。 第二輪：釐清無限循環小數和程式迴圈的差異。",
     "sources": [
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number",
       "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html",
@@ -5600,13 +5569,13 @@
       "https://blog.darkthread.net/blog/about-money-distribution/",
       "https://www.ithome.com.tw/voice/112663"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "校訂繁中用語與排版。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "釐清無限循環小數和程式迴圈的差異。",
     "audit": {
       "focus": "浮點運算與最小整數單位",
-      "action": "校訂繁中用語與排版",
+      "action": "釐清無限循環小數和程式迴圈的差異。",
       "sourceIds": "S002 S085 S138",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -5881,7 +5850,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "修正 maxPostSize 的範圍，補上 Connector、multipart 與獨立 Context 設定方式。 2026-12-18：串聯相關練習。",
+    "changes": "修正 maxPostSize 的範圍，補上 Connector、multipart 與獨立 Context 設定方式。 2026-12-18：串聯相關練習。 第二輪：依上下文校訂繁體中文技術用語。",
     "sources": [
       "https://tomcat.apache.org/tomcat-9.0-doc/config/http.html",
       "https://tomcat.apache.org/tomcat-9.0-doc/config/context.html",
@@ -5928,13 +5897,13 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "Connector 限制與部署位置",
-      "action": "串聯相關練習",
+      "action": "依上下文校訂繁體中文技術用語。",
       "sourceIds": "S171 S347 S348",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -5947,7 +5916,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "修正不合法 XML 佔位值，補上 manager-gui 許可權及 401／403 診斷。 2026-12-18：串聯相關練習。",
+    "changes": "修正不合法 XML 佔位值，補上 manager-gui 許可權及 401／403 診斷。 2026-12-18：串聯相關練習。 第二輪：依上下文校訂繁體中文技術用語。",
     "sources": [
       "https://tomcat.apache.org/tomcat-9.0-doc/manager-howto.html",
       "https://tomcat.apache.org/tomcat-9.0-doc/realm-howto.html"
@@ -5990,13 +5959,13 @@
       "https://blog.csdn.net/begin27/article/details/50966261",
       "https://www.cnblogs.com/0201zcr/p/6668010.html"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "Manager 角色和來源範圍",
-      "action": "串聯相關練習",
+      "action": "依上下文校訂繁體中文技術用語。",
       "sourceIds": "S351 S352",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -6009,7 +5978,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "保留 Springfox 2.2.2 情境，補上相容界線、現代 springdoc 替代與驗證方式。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 2026-12-18：簡化共用先備條件。",
+    "changes": "保留 Springfox 2.2.2 情境，補上相容界線、現代 springdoc 替代與驗證方式。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 2026-12-18：簡化共用先備條件。 第二輪：依上下文校訂繁體中文技術用語。",
     "sources": [
       "https://github.com/springfox/springfox",
       "https://springdoc.org/",
@@ -6056,8 +6025,8 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "簡化共用先備條件。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "verificationUpdatedAt": "2026-10-07T23:45:37+08:00",
     "runtimeEnvironment": {
       "java": "25.0.4.1",
@@ -6069,9 +6038,9 @@
     },
     "audit": {
       "focus": "Repository 與分頁",
-      "action": "簡化共用先備條件",
+      "action": "依上下文校訂繁體中文技術用語。",
       "sourceIds": "S220 S337 S341",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -6406,7 +6375,7 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "整理舊 WebFlux Gateway 配置，補上本地後端、路徑改寫與安全的端點確認。 補上 JDK 25 適用環境與新版替代路線，保留未實測限制。 2026-12-18：標示 2025.0 維護狀態。",
+    "changes": "整理舊 WebFlux Gateway 配置，補上本地後端、路徑改寫與安全的端點確認。 補上 JDK 25 適用環境與新版替代路線，保留未實測限制。 2026-12-18：標示 2025.0 維護狀態。 第二輪：依上下文校訂繁體中文技術用語。",
     "sources": [
       "https://docs.spring.io/spring-cloud-gateway/reference/4.3/spring-cloud-gateway-server-webflux/configuration.html",
       "https://docs.spring.io/spring-cloud-gateway/reference/4.3/appendix.html",
@@ -6480,13 +6449,13 @@
       "https://docs.spring.io/spring-cloud-gateway/docs/current/reference/html/",
       "https://www.cnblogs.com/crazymakercircle/p/11704077.html"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "標示 2025.0 維護狀態。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "自動設定與共用專案",
-      "action": "標示 2025.0 維護狀態",
+      "action": "依上下文校訂繁體中文技術用語。",
       "sourceIds": "S172 S173 S174 S175 S176 S340",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -7056,12 +7025,12 @@
     "title": "Vue 教學 03：列表渲染與穩定的 key",
     "originalDraft": true,
     "originalDate": "2026-03-22T20:03:00+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-18",
     "context": "適用：Vue 3.5 的單檔元件與 Composition API。先依[第 00 章]({{< ref \"/post/vue/vue-00-學習路線總整理.md\" >}})建立 Vite 專案；除另有指定，範例取代 `src/App.vue`。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "以排序與刪除任務示範 v-for，避免用索引作為可變動清單的識別值。",
+    "changes": "以排序與刪除任務示範 v-for，避免用索引作為可變動清單的識別值。 第二輪：對齊畫面「讀文件」與列表項目的說明。",
     "sources": [
       "https://vuejs.org/guide/essentials/list.html"
     ],
@@ -7094,13 +7063,13 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "對齊畫面「讀文件」與列表項目的說明。",
     "audit": {
       "focus": "列表渲染與穩定的 key",
-      "action": "保留原文",
+      "action": "對齊畫面「讀文件」與列表項目的說明。",
       "sourceIds": "S378",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -7228,12 +7197,12 @@
     "title": "Vue 教學 06：生命週期與資源釋放",
     "originalDraft": true,
     "originalDate": "2026-03-22T20:06:00+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-18",
     "context": "適用：Vue 3.5 的單檔元件與 Composition API。先依[第 00 章]({{< ref \"/post/vue/vue-00-學習路線總整理.md\" >}})建立 Vite 專案；除另有指定，範例取代 `src/App.vue`。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "以計時器示範掛載、更新與解除安裝，確保元件移除後不留下背景工作。補上主要 hook、KeepAlive 與 SSR 時機對照。",
+    "changes": "以計時器示範掛載、更新與解除安裝，確保元件移除後不留下背景工作。補上主要 hook、KeepAlive 與 SSR 時機對照。 第二輪：依上下文校訂繁體中文技術用語。",
     "sources": [
       "https://vuejs.org/guide/essentials/lifecycle.html",
       "https://vuejs.org/api/composition-api-lifecycle.html"
@@ -7275,13 +7244,13 @@
     "originalReferences": [
       "https://www.notion.so/98b881454a694080a84fb7988c2b3d8a"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "生命週期與資源釋放",
-      "action": "保留原文",
+      "action": "依上下文校訂繁體中文技術用語。",
       "sourceIds": "S360 S377",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -7289,12 +7258,12 @@
     "title": "Vue 教學 07：自訂 composable 與可重用狀態",
     "originalDraft": true,
     "originalDate": "2026-03-22T20:07:00+08:00",
-    "lastmod": "2026-10-07",
+    "lastmod": "2026-12-18",
     "context": "適用：Vue 3.5 的單檔元件與 Composition API。先依[第 00 章]({{< ref \"/post/vue/vue-00-學習路線總整理.md\" >}})建立 Vite 專案；除另有指定，範例取代 `src/App.vue`。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "把計數器邏輯抽成 useCounter，辨識每次呼叫獨立的狀態與共用單例。",
+    "changes": "把計數器邏輯抽成 useCounter，辨識每次呼叫獨立的狀態與共用單例。 第二輪：依上下文校訂繁體中文技術用語。",
     "sources": [
       "https://vuejs.org/guide/reusability/composables.html"
     ],
@@ -7329,13 +7298,13 @@
     "originalReferences": [
       "https://www.notion.so/98b881454a694080a84fb7988c2b3d8a"
     ],
-    "presentationUpdatedAt": "2026-10-07T20:50:40+08:00",
-    "presentationChanges": "移除制式查核段落與站內紀錄入口，整併參考資料；技術查核日期與證據沿用既有紀錄。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "自訂 composable 與可重用狀態",
-      "action": "保留原文",
+      "action": "依上下文校訂繁體中文技術用語。",
       "sourceIds": "S386",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -7995,12 +7964,12 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "建立帶子頁的任務殼層，理解相對 children path 與第二層 RouterView。 2026-12-18：更新章次與導覽。",
+    "changes": "建立帶子頁的任務殼層，理解相對 children path 與第二層 RouterView。 2026-12-18：更新章次與導覽。 第二輪：明列移除重複動態路徑與舊連結的步驟，補上重新整理檢查。",
     "sources": [
       "https://router.vuejs.org/guide/essentials/nested-routes.html",
       "https://router.vuejs.org/guide/essentials/named-routes.html"
     ],
-    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。",
+    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。 第二輪：Vue Router 4.6.5、5.4.0 的 memory history 和 Chromium 156 檢查巢狀網址重整、具名連結與預覽頁。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -8035,13 +8004,13 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "更新章次與導覽。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "明列移除重複動態路徑與舊連結的步驟，補上重新整理檢查。",
     "audit": {
       "focus": "命名與巢狀路由",
-      "action": "更新章次與導覽",
+      "action": "明列移除重複動態路徑與舊連結的步驟，補上重新整理檢查。",
       "sourceIds": "S325 S328",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -8054,12 +8023,12 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "以任務識別碼變動示範元件重用，避免只在 mounted 讀取一次 params。 2026-12-18：更新章次與導覽。",
+    "changes": "以任務識別碼變動示範元件重用，避免只在 mounted 讀取一次 params。 2026-12-18：更新章次與導覽。 第二輪：從巢狀頁面切回單層任務頁，對齊畫面文字。",
     "sources": [
       "https://router.vuejs.org/guide/essentials/dynamic-matching.html",
       "https://router.vuejs.org/guide/advanced/composition-api.html"
     ],
-    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。",
+    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。 第二輪：Chromium 156 實測任務切換或查詢連結的顯示文字。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -8094,13 +8063,13 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "更新章次與導覽。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "從巢狀頁面切回單層任務頁，對齊畫面文字。",
     "audit": {
       "focus": "路由元件重用與資料重新整理",
-      "action": "更新章次與導覽",
+      "action": "從巢狀頁面切回單層任務頁，對齊畫面文字。",
       "sourceIds": "S318 S323",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -8113,12 +8082,12 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "用任務編號與頁碼比較路徑引數、查詢引數，避免直接把網址值當成可信數字。 2026-12-18：更新章次與導覽。",
+    "changes": "用任務編號與頁碼比較路徑引數、查詢引數，避免直接把網址值當成可信數字。 2026-12-18：更新章次與導覽。 第二輪：銜接網址引數與元件 props。",
     "sources": [
       "https://router.vuejs.org/guide/essentials/dynamic-matching.html",
       "https://router.vuejs.org/guide/essentials/navigation.html"
     ],
-    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證；memory history實測命名參數、query、resolve與守衛導向 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。另測記憶體路由。",
+    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證；memory history實測命名參數、query、resolve與守衛導向 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。另測記憶體路由。 第二輪：Chromium 156 實測任務切換或查詢連結的顯示文字。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -8153,13 +8122,13 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "更新章次與導覽。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "銜接網址引數與元件 props。",
     "audit": {
       "focus": "query 與 params 的接收及驗證",
-      "action": "更新章次與導覽",
+      "action": "銜接網址引數與元件 props。",
       "sourceIds": "S323 S326",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -8172,11 +8141,11 @@
     "issues": [
       "缺少摘要"
     ],
-    "changes": "將 route 轉成元件 props，讓任務頁可獨立使用與測試。 2026-12-18：更新章次與導覽。",
+    "changes": "將 route 轉成元件 props，讓任務頁可獨立使用與測試。 2026-12-18：更新章次與導覽。 第二輪：分開動態任務頁與固定預覽頁，示範三種 props 與具名導航。",
     "sources": [
       "https://router.vuejs.org/guide/essentials/passing-props.html"
     ],
-    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。",
+    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。 第二輪：Vue Router 4.6.5、5.4.0 的 memory history 和 Chromium 156 檢查巢狀網址重整、具名連結與預覽頁。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -8205,13 +8174,13 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "更新章次與導覽。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "分開動態任務頁與固定預覽頁，示範三種 props 與具名導航。",
     "audit": {
       "focus": "路由 props 與解耦的頁面",
-      "action": "更新章次與導覽",
+      "action": "分開動態任務頁與固定預覽頁，示範三種 props 與具名導航。",
       "sourceIds": "S329",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {
@@ -9421,7 +9390,7 @@
     "originalDate": "2026-12-08T00:00:00+08:00",
     "context": "依程式學習、Spring Boot 面試、網路維運與開源探索分類。",
     "issues": [],
-    "changes": "將原稿精簡為依用途排列的七筆站名與完整網址。 2026-12-18：補上面試題來源的站內替代閱讀。",
+    "changes": "將原稿精簡為依用途排列的七筆站名與完整網址。 2026-12-18：補上面試題來源的站內替代閱讀。 第二輪：依四種用途補上七個網站的閱讀建議。",
     "sources": [
       "https://pdai.tech/",
       "https://ddkk.com/",
@@ -9440,19 +9409,19 @@
       "https://www.interviewbit.com/spring-boot-interview-questions/",
       "https://github.com/trending"
     ],
-    "verification": "核對原站頁面、原站搜尋摘錄及 pdai 作者的網站說明。網站驗收與查核範圍見 docs/harness/2026-12-08-developer-bookmarks.md。 2026-12-18：逐站查核，InterviewBit 本輪 404。",
+    "verification": "核對原站頁面、原站搜尋摘錄及 pdai 作者的網站說明。網站驗收與查核範圍見 docs/harness/2026-12-08-developer-bookmarks.md。 2026-12-18：逐站查核，InterviewBit 本輪 404。 第二輪：保留七個網址，Chromium 156 檢查書籤表與分組導讀，未重測外部網站。",
     "status": "complete",
     "published": true,
     "verificationType": "documentation",
     "reviewedAt": "2026-12-18",
     "lastmod": "2026-12-18",
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "補上面試題來源的站內替代閱讀。本次查核另見逐篇報告。",
+    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationChanges": "依四種用途補上七個網站的閱讀建議。",
     "audit": {
       "focus": "七個站點與替代學習入口",
-      "action": "補上面試題來源的站內替代閱讀",
+      "action": "依四種用途補上七個網站的閱讀建議。",
       "sourceIds": "S051 S221 S273 S294 S404 S405 S406",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/harness/2026-12-18-article-quality.md"
     }
   },
   {

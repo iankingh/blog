@@ -10,7 +10,7 @@ tags:
 toc: true
 draft: false
 description: "Windows 有多張網卡時，封包會從哪裡送出？讀懂路由表的前綴與 metric，練習建立和移除暫時規則。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 Windows 有多張網卡時，封包會從哪裡送出？讀懂路由表的前綴與 metric，練習建立和移除暫時規則。
@@ -44,7 +44,7 @@ route delete 10.20.0.0 mask 255.255.255.0 192.168.50.1 if 12
 
 ## 永久規則與限制
 
-route -p add 可保留規則，但 DHCP、VPN 或 interface 改變後可能失效，不一開始就永久化。Windows PowerShell NetTCPIP 提供 New-/Remove-NetRoute 等另一介面，policy store 行為要依命令檔案確認。
+route -p add 可保留規則，但 DHCP、VPN 或 interface 改變後可能失效，不一開始就永久化。Windows PowerShell NetTCPIP 提供 New-/Remove-NetRoute 等另一介面，policy store 行為要查閱各指令的說明文件確認。
 
 新增路由不會讓路由器自動有回程路線，也不開啟遠端防火牆。單向不通檢查回程、NAT 與目的服務；tracert 星號不代表必然故障，部分裝置不回 ICMP。修改前後儲存去識別化 route 輸出，清楚記錄驗證的網路範圍。
 

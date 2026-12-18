@@ -8,7 +8,7 @@ tags:
  - "git"
 toc: true
 description: "這次提交會包含哪些修改？用 status 和 diff 比對工作目錄與暫存區，再練習 add 和 commit。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 這次提交會包含哪些修改？用 status 和 diff 比對工作目錄與暫存區，再練習 add 和 commit。
@@ -41,11 +41,14 @@ git status --short
 
 取消暫存可用 `git restore --staged note.txt`（已有 HEAD 時）；這不會刪除工作目錄內容。不要把 `git restore note.txt` 當同一操作，後者會覆蓋尚未暫存修改。提交前檢查 staged diff，避免把 .env、編譯輸出或不相關檔案帶入。
 
-完成後在父目錄自行移除練習資料夾。這裡不含遠端操作，push 前還需確認 branch、remote 與權限。
+## Git 建議閱讀順序
 
-## 延伸閱讀
+1. **檢查與提交**。在本篇的 `git-note-lab` 修改 `note.txt`，先暫存再多寫一行。比較兩次 `diff`，確認下一次提交會包含哪些內容。
+2. **拆分變更**。參考[提交訊息與拆分原則]({{< ref "/post/git/git-commit-message.md" >}})，試著把兩個不同目的的修改分開提交。
+3. **同步分支**。本篇的練習庫沒有遠端。請換到有 `origin` 和工作分支的測試專案，依[分支同步]({{< ref "/post/git/git-branch-update-master.md" >}})檢查遠端進度，再合併主分支。
+4. **處理意外**。合併時遇到衝突，先看[衝突排除與中止操作]({{< ref "/post/git/git-error.md" >}})。若提交已經完成，改看[如何回復提交或取消暫存]({{< ref "/post/git/git-note.md" >}})。
 
-- [撰寫容易審查的提交訊息]({{< ref "/post/git/git-commit-message.md" >}})
+練習結束後，確認資料沒有其他用途，再從父目錄移除 `git-note-lab`。
 
 ## 參考資料
 

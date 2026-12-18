@@ -11,7 +11,7 @@ tags:
 toc: true
 draft: false
 description: "維護需要 IE11 的舊系統時，先確認 Angular 版本支援範圍，再評估相容層的限制。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 維護需要 IE11 的舊系統時，先確認 Angular 版本支援範圍，再評估相容層的限制。
@@ -26,13 +26,13 @@ Angular13 開始移除 IE11 支援。本篇原本記錄舊 Angular 的 IE11 相�
 
 ## 若仍需重現舊系統
 
-在隔離的歷史測試環境保留原 package.json、lockfile、Node 與 Angular major。核對該 major 的 browser support、tsconfig target、polyfills 入口和 browserslist，依官方當時檔案加入必要 polyfill。`X-UA-Compatible`只能影響舊瀏覽器檔案模式，不會補足 Promise、Proxy 或現代語法。
+在隔離的歷史測試環境保留原 package.json、lockfile、Node 與 Angular major。核對該 major 的 browser support、tsconfig target、polyfills 入口和 browserslist，依當時的官方文件加入必要 polyfill。`X-UA-Compatible`只能影響舊瀏覽器文件模式，不會補足 Promise、Proxy 或現代語法。
 
 原筆記的 Angular2 beta shim、手改 Function.prototype 與 URL polyfill 不應作通用方案；測試用 shim 不等於 production polyfill。程式庫需要額外 polyfill 也要查該版本文件，不能看到弱掃失敗便刪功能使其表面通過。
 
 ## 驗證範圍
 
-測登入、表單、HTTP、下載、路由、中文輸入與 CSS 佈局；記錄 IE 版本／檔案模式、JS 錯誤與實際失敗操作。現代 Chrome 測試通過不代表 IE 可用，語法降版也不代表 DOM/Web API 都可用。
+測登入、表單、HTTP、下載、路由、中文輸入與 CSS 佈局；記錄 IE 版本／文件模式、JS 錯誤與實際失敗操作。現代 Chrome 測試通過不代表 IE 可用，語法降版也不代表 DOM/Web API 都可用。
 
 ## 替代路線
 

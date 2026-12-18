@@ -10,7 +10,7 @@ tags:
 toc: true
 draft: false
 description: "建立帶子頁的任務殼層，理解相對 children path 與第二層 RouterView。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 建立帶子頁的任務殼層，理解相對 children path 與第二層 RouterView。
@@ -18,6 +18,12 @@ lastmod: 2026-12-18T20:39:48+08:00
 <!--more-->
 
 適用：Vue 3.5 與 Vue Router 4。先完成第 00 章環境與[第 14 章的路由骨架]({{< ref "/post/vue/vue-14-認識VueRouter與建立第一個路由專案.md" >}})，後續範例依指定檔案替換。
+
+## 先回到第 14 章的路由設定
+
+本章從首頁與關於頁開始，沿用 `createWebHashHistory()`。如果你接著[第 16 章]({{< ref "/post/vue/vue-16-to的兩種寫法.md" >}})練習，先移除 `router.js` 裡舊的 `/tasks/:id` 紀錄和 `Task` 匯入，並把 `App.vue` 的導覽還原成首頁與關於頁。舊連結使用 `name: 'task'`，本章將改用 `task-detail`。
+
+兩種寫法都會匹配 `/tasks/7`。若同時保留，點具名連結可能看到巢狀頁面，重新整理後卻回到舊的單層頁面。這時先檢查路由表裡是否有兩筆相同的完整路徑。
 
 ## 任務殼層
 
@@ -60,7 +66,7 @@ const taskRoute = {
 }
 ```
 
-將 taskRoute 加入 routes。開 `#/tasks` 顯示殼層和列表，開 `#/tasks/7` 殼層保留、下方顯示詳細資料 7。
+將 `taskRoute` 加入 `routes` 陣列。開啟 `#/tasks` 應看到「任務大廳」與列表。點「任務 7」，網址變成 `#/tasks/7`，大廳標題下方顯示「詳細資料：7」。重新整理或直接貼上同一網址，都應看見相同的標題與明細。
 
 ## 常見問題
 

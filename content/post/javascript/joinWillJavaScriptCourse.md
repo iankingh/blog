@@ -8,7 +8,7 @@ tags:
  - "javaScript"
 toc: true
 description: "把物件傳進 JavaScript 函式後，哪些修改會留在外面？用主控台觀察參數傳遞、型別與作用域。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 把物件傳進 JavaScript 函式後，哪些修改會留在外面？用主控台觀察參數傳遞、型別與作用域。
@@ -61,7 +61,7 @@ let/const 為區塊作用域，const 禁止重新賦值但不禁止物件屬性�
 
 ## 延伸閱讀
 
-- [把陣列資料呈現在表格中]({{< ref "/post/javascript/array-Create-Table.md" >}})
+- [把陣列資料呈現在表格中]({{< ref "/post/javascript/dynamic-table.md" >}})
 
 ## 參考資料
 

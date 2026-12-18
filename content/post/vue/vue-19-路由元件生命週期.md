@@ -10,7 +10,7 @@ tags:
 toc: true
 draft: false
 description: "以任務識別碼變動示範元件重用，避免只在 mounted 讀取一次 params。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 以任務識別碼變動示範元件重用，避免只在 mounted 讀取一次 params。
@@ -21,7 +21,7 @@ lastmod: 2026-12-18T20:39:48+08:00
 
 ## 重用時監看需要的引數
 
-先依[第 16 章]({{< ref "/post/vue/vue-16-to的兩種寫法.md" >}})建立 task 路由，再把 Task.vue 改成：
+先依[第 16 章]({{< ref "/post/vue/vue-16-to的兩種寫法.md" >}})建立單層的 `task` 路由。若剛完成第 18 章，先移除巢狀的 `taskRoute`，再把 `Task.vue` 改成：
 
 ```vue
 <script setup>
@@ -39,7 +39,7 @@ onMounted(() => console.log('Task 元件掛載'))
 </template>
 ```
 
-在任務頁 7、8 間切換應依序顯示讀檔案、寫測試；Console 的 mounted 不會每次都執行，因為同一個路由元件被重用。開任務 9 應顯示找不到任務。
+在任務頁 7、8 間切換應依序顯示「讀文件」、「寫測試」；Console 的 mounted 不會每次都執行，因為同一個路由元件被重用。開任務 9 應顯示找不到任務。
 
 ## 如何載入真實資料
 

@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "標示 CentOS Linux 8 結束維護，區分歷史套件操作與目前受支援系統的安裝確認。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 標示 CentOS Linux 8 結束維護，區分歷史套件操作與目前受支援系統的安裝確認。
@@ -22,7 +22,7 @@ lastmod: 2026-12-18T20:39:48+08:00
 
 CentOS Linux 8 已於 2021-12-31 結束維護。原筆記的 yum/dnf repo 安裝步驟保留為情境說明，不建議為新服務改用 vault 後繼續長期運作。CentOS Stream 與 CentOS Linux 不同發行方式，不能直接視為相同版本的修補升級。
 
-先讀 `/etc/os-release` 與 `uname -m`，確認發行版、major 與架構，再按 Docker 官方對該系統的支援矩陣安裝。不要混用 RHEL、CentOS、Rocky、AlmaLinux 的套件來源；若官方未列出就以供應商檔案或受支援 VM 作替代。
+先讀 `/etc/os-release` 與 `uname -m`，確認發行版、major 與架構，再按 Docker 官方對該系統的支援矩陣安裝。不要混用 RHEL、CentOS、Rocky、AlmaLinux 的套件來源；若官方未列出就以供應商文件或受支援 VM 作替代。
 
 ## 安裝後檢查
 

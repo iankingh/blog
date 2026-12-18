@@ -1,5 +1,5 @@
 ---
-title: "Compodoc：產生 Angular 檔案與檢查輸出"
+title: "Compodoc：產生 Angular 技術文件與檢查輸出"
 date: 2020-07-20T16:17:45+08:00
 categories:
  - "筆記"
@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "用 Compodoc 產生 Angular 文件，指定 tsconfig 和掃描範圍，檢查元件與註解是否出現在輸出中。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-18T23:49:52+08:00
 ---
 
 用 Compodoc 產生 Angular 文件，指定 tsconfig 和掃描範圍，檢查元件與註解是否出現在輸出中。
@@ -28,9 +28,9 @@ npx compodoc -p tsconfig.app.json -d documentation
 npx compodoc -s -d documentation -r 8888
 ```
 
-`-p`指定 TypeScript 專案檔，不是「產生」開關；`-d`指定輸出目錄、`-s`啟動檔案 server、`-r`指定 port。若 workspace 的 tsconfig 僅有 references 或沒有來源，先選真正包含 app 檔案的配置，按安裝版本`npx compodoc --help`確認。
+`-p`指定 TypeScript 專案檔，不是「產生」開關；`-d`指定輸出目錄、`-s`啟動文件預覽伺服器、`-r`指定 port。若 workspace 的 tsconfig 僅有 references 或沒有來源，先選真正包含 app 檔案的配置，按安裝版本`npx compodoc --help`確認。
 
-## 檔案註解
+## 用註解說明服務與方法
 
 ```typescript
 import { Injectable } from '@angular/core';
@@ -46,9 +46,9 @@ export class HelloService {
 
 ## 確認與限制
 
-檔案網站應包含 HelloService、方法與說明，點連結能檢視相應結構。若缺服務先查 tsconfig.include/exclude 和工具解析錯誤。coverage 只表示有沒有註解，不能證明內容正確；介面 HTTP 契約還需 OpenAPI 等獨立文件。
+文件網站應包含 `HelloService`、方法與說明，點連結能檢視相應結構。若缺服務先查 tsconfig.include/exclude 和工具解析錯誤。coverage 只表示有沒有註解，不能證明內容正確；介面 HTTP 契約還需 OpenAPI 等獨立文件。
 
-產物可能含內部路徑、路由及程式碼，不無條件公開到網路。升級 Angular 後核對 Compodoc 支援，不要用全域未知版本生成與 CI 不同的檔案。
+產物可能含內部路徑、路由及程式碼，不無條件公開到網路。升級 Angular 後核對 Compodoc 支援，不要用全域未知版本產生與 CI 不同的文件。
 
 ## 延伸閱讀
 
