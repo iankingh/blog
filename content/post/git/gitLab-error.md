@@ -6,7 +6,7 @@ categories:
  - "筆記"
 tags:
  - "git"
- - "gitLab"
+ - "GitLab"
 toc: true
 description: "GitLab 回傳 401、403 或 SSH 連線失敗時，依序檢查權杖、認證快取、憑證與網路狀態。"
 lastmod: 2026-12-18T20:39:48+08:00

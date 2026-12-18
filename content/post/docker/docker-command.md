@@ -6,7 +6,7 @@ draft: false
 categories:
   - "筆記"
 tags:
- - "docker"
+ - "Docker"
 description: "從啟動到停止一個練習容器，逐步查看 Docker 日誌、資源用量和磁碟空間。"
 lastmod: 2026-12-18T20:39:48+08:00
 ---

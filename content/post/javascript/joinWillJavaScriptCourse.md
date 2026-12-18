@@ -5,7 +5,7 @@ draft: false
 categories:
  - "學習"
 tags:
- - "javaScript"
+ - "JavaScript"
 toc: true
 description: "把物件傳進 JavaScript 函式後，哪些修改會留在外面？用主控台觀察參數傳遞、型別與作用域。"
 lastmod: 2026-12-18T23:49:52+08:00

@@ -8,7 +8,7 @@ categories:
  - "筆記"
 tags:
  - "AP Server"
- - "tomcat"
+ - "Tomcat"
 toc: true
 description: "登入 Tomcat Manager 出現 401 或 403 時，從使用者設定、manager-gui 角色及網路限制找出原因。"
 lastmod: 2026-12-18T23:49:52+08:00

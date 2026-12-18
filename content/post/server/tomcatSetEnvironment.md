@@ -6,7 +6,7 @@ categories:
  - "筆記"
 tags:
  - "AP Server"
- - "tomcat"
+ - "Tomcat"
 toc: true
 description: "Tomcat 的 JNDI 設定、作業系統環境變數和 JVM 引數各在哪裡讀取？對照 context.xml 與 Spring profile 的用途。"
 lastmod: 2026-12-18T20:39:48+08:00
@@ -42,7 +42,7 @@ export CATALINA_OPTS
 
 該檔案由 Tomcat 啟動指令碼讀取，不直接手動執行替代 catalina。Windows 指令碼以 setenv.bat 設定；Windows service 使用服務包裝器的 Java 選項，可能不會讀取指令碼。JAVA_OPTS/CATALINA_OPTS 也不是 Java 語言內建環境變數。
 
-Spring Boot 某些設定來源可讀取 JNDI，但依部署模式與版本而定；standalone jar 不在 TomcatJNDI 容器內。profile 優先順序見[Spring profile]({{< ref "/post/spring-boot/spring-boot-active-profile.md" >}})。
+Spring Boot 某些設定來源可讀取 JNDI，但依部署模式與版本而定；standalone jar 不在 TomcatJNDI 容器內。profile 優先順序見[Spring profile]({{< ref "/post/spring/boot/spring-boot-active-profile.md" >}})。
 
 ## 確認
 

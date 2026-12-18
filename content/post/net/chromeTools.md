@@ -38,7 +38,7 @@ Elements 臨時改 DOM 通常不會被 Overrides 儲存；由 HTML 內嵌 CSS �
 
 ## 延伸閱讀
 
-- [核對前後端 API 契約]({{< ref "/post/other/前後端分離.md" >}})
+- [核對前後端 API 契約]({{< ref "/post/software-design/前後端分離.md" >}})
 
 ## 參考資料
 

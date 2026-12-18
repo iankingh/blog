@@ -4,7 +4,7 @@
 
 - 將原 AI 工具清單改名為「AI 工具與學習資源清單」，同步摘要與開頭說明。
 - 在「Skills 與工作流資源」收錄 Tenten 技能年鑑，在「AI 新聞與學習資源」收錄 AI 郵報，補上用途及來源。
-- 保留 `content/post/ai-tools.md` 路徑、原始發布日期、四個既有工具入口及來源；更新 lastmod 與逐篇查核紀錄。
+- 保留 `content/post/ai/ai-tools.md` 路徑、原始發布日期、四個既有工具入口及來源；更新 lastmod 與逐篇查核紀錄。
 - 本次不新增 ub-mode／pstack 或其他文章，不修改版面、互動、主題、安全設定或依賴；不提交、推送或部署。
 
 ## 驗收
@@ -25,8 +25,8 @@
   - https://www.aiposthub.com/：首頁提供 AI 新聞及各類實戰指南，屬於新聞與學習資源。
 - 查核限於網站定位與公開首頁；未登入、訂閱、安裝 Skills 或重跑個別教學。
 - 已完成：標題、摘要與開頭更新；兩個新章節、網站用途及參考來源；分工文字配合擴充範圍調整。JSON 保留歷史查核並新增兩筆來源與本輪修訂日期，整理報告只追加本次內容。
-- 內容驗收：`/private/tmp/blog-ai-learning-resources-20261031-acceptance.json`，8 項核對通過；使用真實建置 HTML 與 `search-index.json`，確認 `/blog/post/ai-tools/` 保持、唯一搜尋結果使用新標題／摘要並含兩個新增資源。
-- 首輪網站命令：`python3 .github/scripts/verify-blog.py`；證據 `/private/var/folders/pc/ck1ls3rd5hg6920pxlk8xgj00000gn/T/blog-harness-mbobswtj/report.json`，status 為 passed、全部 10 項通過且 source_unchanged 為 true。
-- 文件收尾命令：`python3 .github/scripts/verify-blog.py --output /private/tmp/blog-ai-learning-resources-final-20261031`；結果與各步日誌為 `/private/tmp/blog-ai-learning-resources-final-20261031/report.json` 及 `logs/`。此位置預先記錄，最終成功與否須讀取 report，不能從本段推定。
+- 內容驗收：`blog-ai-learning-resources-20261031-acceptance.json`，8 項核對通過；使用真實建置 HTML 與 `search-index.json`，確認 `/blog/post/ai/ai-tools/` 保持、唯一搜尋結果使用新標題／摘要並含兩個新增資源。
+- 首輪網站命令：`python3 .github/scripts/verify-blog.py`；證據 `blog-harness-mbobswtj/report.json`，status 為 passed、全部 10 項通過且 source_unchanged 為 true。
+- 文件收尾命令：`python3 .github/scripts/verify-blog.py --output blog-ai-learning-resources-final-20261031`；結果與各步日誌為 `blog-ai-learning-resources-final-20261031/report.json` 及 `logs/`。此位置預先記錄，最終成功與否須讀取 report，不能從本段推定。
 - `git diff --check` 通過。本次只改內容，未調整版面或互動，未另做瀏覽器外觀驗收；未登入或驗證外部服務功能、未重跑其他技術教學。未提交、推送或部署。
 - 下一步：確認最終網站 report 為 passed 後交付；後續 ub-mode／pstack 專文依使用者另行要求處理。

@@ -165,7 +165,7 @@ def execute_plan(
 
 
 def site_plan(output: Path) -> list[Step]:
-    scripts = ".github/scripts/"
+    scripts = "scripts/checks/"
     site = str(output / "site")
     return [
         Step("hugo-version", (sys.executable, scripts + "check-tool-version.py", "hugo")),
@@ -177,7 +177,7 @@ def site_plan(output: Path) -> list[Step]:
         Step("comments", ("node", scripts + "check-comments.cjs"), ("node-version",)),
         Step("diagrams", ("node", scripts + "check-diagrams.cjs"), ("node-version",)),
         Step("python-unit-tests", (sys.executable, "-m", "unittest", "discover",
-                                   "-s", scripts, "-p", "test_*.py")),
+                                   "-s", "tests/unit", "-p", "test_*.py")),
         Step("build", ("hugo", "--minify", "--noBuildLock", "--cacheDir",
                        str(output / "cache"), "--destination", site), ("hugo-version",)),
         Step("generated-content", (sys.executable, scripts + "check-note-content.py",

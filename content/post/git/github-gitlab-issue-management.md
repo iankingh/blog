@@ -7,8 +7,8 @@ categories:
   - "筆記"
 tags:
   - "git"
-  - "github"
-  - "gitlab"
+  - "GitHub"
+  - "GitLab"
 toc: true
 draft: false
 ---
@@ -160,7 +160,7 @@ GitLab 官方文件有記載看板排序，Issue 清單置頂則有一項公開�
 
 ## 延伸閱讀
 
-- [寫出可重現的錯誤報告]({{< ref "/post/other/ask-questions.md" >}})
+- [寫出可重現的錯誤報告]({{< ref "/post/resources/ask-questions.md" >}})
 
 ## 參考資料
 

@@ -13,7 +13,7 @@ url: "/about/"
 
 我的開發筆記以 Java、Spring Boot、Angular 和 Vue 為主。遇到難重現的問題，我會試著把它縮小成可以反覆操作的範例。例如在 [HikariCP 連線逾時]({{< relref "post/java/HikariPool-1-error.md" >}})這篇筆記裡，我用本機資料庫示範連線池耗盡後，怎麼確認連線已歸還。
 
-我也把反覆使用的工作流程做成 [AI Agent Skills]({{< relref "projects.md" >}}#agent-skills)，用來撰寫 Git 提交訊息、整理 Instagram 貼文與 YouTube 影片。想了解這些工具怎麼運作，可以從[自製技能清單]({{< relref "post/ai-skills-list.md" >}})查看使用方式和原始碼。
+我也把反覆使用的工作流程做成 [AI Agent Skills]({{< relref "projects.md" >}}#agent-skills)，用來撰寫 Git 提交訊息、整理 Instagram 貼文與 YouTube 影片。想了解這些工具怎麼運作，可以從[自製技能清單]({{< relref "post/ai/ai-skills-list.md" >}})查看使用方式和原始碼。
 
 ## 從筆記認識我
 

@@ -13,7 +13,7 @@
 
 ## 驗收與交班
 
-已從生成的文章 HTML 核對七個完整來源各出現一次，站內連結解析到 `/blog/post/spring-boot/spring-boot-interview/`。第一輪因系統 Hugo 與 Node 版本未符而中止部分步驟。使用官方 Hugo Extended 0.167.0 與 Node.js 26.13.0 重跑後，13 項全數通過。暫存證據目錄名稱為 `blog-harness-iqbjufi3`，內含 `report.json`、各步日誌及生成網站。本輪文章驗收完成，可供審閱。
+已從生成的文章 HTML 核對七個完整來源各出現一次，站內連結解析到 `/blog/post/spring/boot/spring-boot-interview/`。第一輪因系統 Hugo 與 Node 版本未符而中止部分步驟。使用官方 Hugo Extended 0.167.0 與 Node.js 26.13.0 重跑後，13 項全數通過。暫存證據目錄名稱為 `blog-harness-iqbjufi3`，內含 `report.json`、各步日誌及生成網站。本輪文章驗收完成，可供審閱。
 
 ## 2026-12-09 精簡為分類書籤
 

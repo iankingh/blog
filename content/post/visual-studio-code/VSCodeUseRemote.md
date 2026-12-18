@@ -51,7 +51,7 @@ Host note-lab
 
 ## 延伸閱讀
 
-- [管理 Vagrant 虛擬機]({{< ref "/post/other/vagrant.md" >}})
+- [管理 Vagrant 虛擬機]({{< ref "/post/devops/vagrant.md" >}})
 
 ## 參考資料
 

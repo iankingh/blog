@@ -2,11 +2,11 @@
 
 ## 需求與範圍
 
-以 `main` 的 `46534990` 和 140 篇公開筆記為基準。兩篇 JavaScript 表格教學合為一篇，另修訂 28 篇，110 篇原文不變。[逐篇檢核清單](../note-review.json)現有 139 筆。[第一輪審查](../verification/2026-12-18-articles.md)保留合併前的記錄。
+以 `main` 的 `46534990` 和 140 篇公開筆記為基準。兩篇 JavaScript 表格教學合為一篇，另修訂 28 篇，110 篇原文不變。[逐篇檢核清單](../note-review.json)現有 139 筆。[第一輪審查](../verification/reports/2026-12-18-articles.md)保留合併前的記錄。
 
 - [動態表格](../../content/post/javascript/dynamic-table.md)保留 2021-03-16 09:55:35（UTC+8）與七個來源。逐欄比對並顯示整列。兩個舊網址不設轉向，站內引用統一指向 `/blog/post/javascript/dynamic-table/`。
 - [Vue 18](../../content/post/vue/vue-18-命名與巢狀路由.md)說明如何移除舊的單層路由，第 19 章再切回單層。第 20 章銜接[第 21 章](../../content/post/vue/vue-21-路由props配置.md)，預覽頁和具名任務頁可同時使用。
-- [Angular](../../content/post/angular/AngularBsN02.md)與 [Git](../../content/post/git/git-command.md)各自提供閱讀順序。[關注網站](../../content/post/other/developer-bookmarks.md)依用途補上選讀建議。
+- [Angular](../../content/post/angular/AngularBsN02.md)與 [Git](../../content/post/git/git-command.md)各自提供閱讀順序。[關注網站](../../content/post/resources/developer-bookmarks.md)依用途補上選讀建議。
 - 逐句檢查全站「文件／檔案」「項目／專案」「卸載／解除安裝」。保留程式檔案與軟體專案的原意，區分技術文件、列表項目、元件卸載與退出 ISO 映像檔。匯入原稿、影片時間連結、AI 精選與 RPG 版面均保留。
 
 ## 驗收

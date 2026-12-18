@@ -9,4 +9,4 @@
 | 置頂與搜尋 | 三個標題依序連到 Skills 收藏、AI Skills、AI 專案目錄，卡片摘要與搜尋索引一致。 |
 | 鍵盤與主題 | Chromium 於 320、390、1440px 的明暗主題共 36 項檢查通過。Tab 每張卡片停一次，標題有可見焦點。 |
 
-本次待發布版本的本機證據在 `/private/tmp/blog-home-publish.ImGBhE/`，網站報告為 `verification/report.json`，瀏覽器結果為 `browser.json`，同目錄包含桌面與手機截圖。行動版以 Chromium 模擬視窗驗收。
+本次待發布版本的本機證據在 `blog-home-publish.ImGBhE/`，網站報告為 `verification/report.json`，瀏覽器結果為 `browser.json`，同目錄包含桌面與手機截圖。行動版以 Chromium 模擬視窗驗收。

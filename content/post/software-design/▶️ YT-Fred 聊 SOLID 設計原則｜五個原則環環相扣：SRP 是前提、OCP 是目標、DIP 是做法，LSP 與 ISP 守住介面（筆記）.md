@@ -5,7 +5,7 @@ date: 2026-10-20
 lastmod: 2026-12-18T20:39:48+08:00
 description: "依 Fred 的分享串起 SOLID 五個原則，從業務職責、依賴方向到介面契約，以 JDK 25 範例理解可維護性。"
 categories: ["筆記"]
-tags: ["軟體設計", "SOLID", "java"]
+tags: ["軟體設計", "SOLID", "Java"]
 toc: true
 draft: false
 ---

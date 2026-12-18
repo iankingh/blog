@@ -7,7 +7,7 @@
 
 ## 專案與建置
 
-- 最新架構、維護方式、建置與部署說明以根目錄 `readme.md` 為準；Hugo 版本以 `.github/workflows/deploy.yml` 固定的 Extended 版本為準。
+- 最新架構、維護方式、建置與部署說明以根目錄 `README.md` 為準；Hugo 版本以 `.github/workflows/deploy.yml` 固定的 Extended 版本為準。
 - `main` 保存網站原始碼，取得後可直接用 Hugo Extended 建置。
 - `content/` 保存文章，`layouts/` 保存本站版面，`static/` 保存圖片、CSS 與 JavaScript。
 - `public/`、`.local-public/`、`resources/_gen/` 與 `.hugo_build.lock` 為可重新產生的本機建置產物，已由 Git 忽略。
@@ -20,7 +20,7 @@
 - 使用 Markdown 章節，程式碼區塊標明語言，內部文章連結使用 Hugo `ref`／`relref`，圖片補上合適的替代文字。
 - 文末統一為一個「參考資料」區塊，官方文件在前，保留原來源；合併相同網址並保留說明。
 - 技術查核與驗證證據留在 `docs/note-review.md`／JSON；文章保留與操作有關的版本及未實測限制。
-- 修改筆記後同步維護逐篇清單；正式建置的內容、搜尋、連結與安全檢查方式見 `readme.md`。
+- 修改筆記後同步維護逐篇清單；正式建置的內容、搜尋、連結與安全檢查方式見 `README.md`。
 
 ## 主題維護
 

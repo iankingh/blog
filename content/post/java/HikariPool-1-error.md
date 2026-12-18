@@ -5,7 +5,7 @@ lastmod: 2026-12-18T20:39:48+08:00
 description: "依連線池狀態診斷取得連線逾時，以 H2 範例重現耗盡、釋放與再次取得連線。"
 featuredOrder: 5
 categories: ["筆記"]
-tags: ["java", "連線池"]
+tags: ["Java", "連線池"]
 toc: true
 draft: false
 ---

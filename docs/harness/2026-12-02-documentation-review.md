@@ -12,7 +12,7 @@
 | 初次發布 | 照 README 保留原始日期，等實際修訂時才填 `lastmod` | 暫存案例沿用符合其餘內容規則的文章，建立對應檢核清單紀錄後，檢查器回報 `missing lastmod`。 |
 | 草稿與範本 | 由 Hugo 建立草稿，比對本機預覽、PR 驗證與正式發布的要求 | 草稿尚未列入清單時，來源檢查回報清單涵蓋不足。即使登錄清單，檢查器仍要求每一篇都已發布且完成審查。範本末節為「參考」，檢查器要求「參考資料」。 |
 | 站內網址漏寫子路徑 | 檢查器應辨識指向本站文章的錯誤網址 | 在暫存建置首頁加入指向 `/post/missing-review-fixture/` 的連結，生成內容檢查仍回傳 0。目前原始產物的同主機根路徑連結只有刻意連往個人首頁的一筆。 |
-| README 維護入口 | 讀者能找到說明中指名的來源 | 儲存庫沒有 README 所列的 `i18n/zh-tw.yaml`。分享圖腳本讀取 `static/images/rpg-camp.svg`，組合後的 SVG 位於 `.github/assets/ian-java-share.svg`。 |
+| README 維護入口 | 讀者能找到說明中指名的來源 | 儲存庫沒有 README 所列的 `i18n/zh-tw.yaml`。分享圖腳本讀取 `static/images/site/rpg-camp.svg`，組合後的 SVG 位於 `.github/assets/ian-java-share.svg`。 |
 
 ## 當前狀態與交班
 

@@ -4,8 +4,8 @@ date: 2021-03-25T10:21:24+08:00
 categories:
  - "筆記"
 tags:
- - "linux"
- - "docker"
+ - "Linux"
+ - "Docker"
 toc: true
 draft: false
 description: "標示 CentOS Linux 8 結束維護，區分歷史套件操作與目前受支援系統的安裝確認。"

@@ -4,7 +4,7 @@ date: 2020-09-20T19:45:16+08:00
 categories:
   - "筆記"
 tags:
- - "docker"
+ - "Docker"
 toc: true
 draft: false
 description: "把一份 HTML 打包成 Docker 映像，觀察建置目錄、COPY 和快取如何影響容器裡的檔案。"

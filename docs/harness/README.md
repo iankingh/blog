@@ -35,9 +35,9 @@ python3 .github/scripts/verify-blog.py --output /tmp/blog-verification-new --tim
 | 搜尋互動 | 既有 Node 測試：載入、快取、競態、錯誤重試與焦點 |
 | 留言 | 留言板進頁自動載入、文章點擊載入、單次請求、失敗重試、loopback 預覽與留言板固定識別碼 |
 | 圖表 | Pele 固定資源完整性、真實文章圖表、SVG 識別碼、錯誤隔離與載入失敗的來源退路 |
-| Python 單元測試 | 部署版本邏輯、JDK 檢查器與驗證入口的成功／失敗處理 |
+| Python 單元測試 | 文件連結、文章與技能關聯、部署、JDK、驗證入口及錯誤處理 |
 | Hugo 建置 | 正式壓縮建置，網站、快取與資源均放在當輪暫存目錄 |
-| 生成內容 | 搜尋筆數、分頁、內部連結、圖片與錨點 |
+| 生成內容 | 搜尋筆數、標籤大小寫、分頁、內部連結、圖片、錨點與 Finder 暫存檔 |
 | Skills 生成頁面 | 依文章設定核對置頂順序、第二頁不重複置頂，並確認三篇互連／搜尋及獨立技能圖鑑 |
 | 生成安全檢查 | CSP、腳本來源、內嵌程式及事件處理器等既有規則 |
 
@@ -70,6 +70,54 @@ checkpoint 留下已完成的結果。若硬關閉程序，先查殘留程序與
 - CI 無論通過或失敗都嘗試上傳當輪 report 與 logs；網站產物只在驗證成功後交給後續步驟。
 - PR workflow 加入儲存庫不代表已設成分支保護的 required check；該設定需要另外在 GitHub 配置。
 - 日誌可能包含文章或程式片段；提交與分享前依資料性質檢查，環境機密不寫入任務紀錄。
+
+## 任務紀錄索引
+
+依工作主題編排，同一類由新到舊。各次驗收的環境與命令以當時版本為準，重跑請使用上方的現行操作方式。
+
+### 專案維護、工具與發布
+
+- 2026-12-19　[專案目錄與驗證工具整理](2026-12-19-project-layout.md)
+- 2026-12-18　[文件分類與分支整理](2026-12-18-docs-and-branches.md)
+- 2026-12-03　[Blog 專案問題盤點與修復計畫](2026-12-03-project-review-plan.md)
+- 2026-12-02　[發文流程、站內連結與 README 審查](2026-12-02-documentation-review.md)
+- 2026-12-01　[專案授權、留言與 Python 品質檢查](2026-12-01-repository-quality.md)
+- 2026-11-26　[Hugo 獨立建置](2026-11-26-standalone-hugo.md)
+- 2026-11-05　[主分支更名與 Codex 分支清理](2026-11-05-main-branch-migration.md)
+- 2026-11-01　[Node 26 LTS 與維護檢查修正](2026-11-01-node26-review-fixes.md)
+- 2026-10-30　[npm 鎖檔省略 registry resolved 設定筆記](2026-10-30-npm-omit-lockfile-registry-resolved.md)
+- 2026-10-23　[Node.js LTS 與驗證工具升級](2026-10-23-node-lts-upgrade.md)
+
+### 文章、教學與來源
+
+- 2026-12-18　[全站技術筆記合併與逐篇查核](2026-12-18-note-audit.md)
+- 2026-12-18　[第二輪文章品質改善](2026-12-18-article-quality.md)
+- 2026-12-16　[Muse 應用教學精簡](2026-12-16-muse-guide.md)
+- 2026-12-16　[Muse 應用](2026-12-16-muse-applications.md)
+- 2026-12-15　[💡 Muse 點子收錄](2026-12-15-muse-ideas.md)
+- 2026-12-08　[紀錄關注網站](2026-12-08-developer-bookmarks.md)
+- 2026-11-20　[ＡＩ專案目錄](2026-11-20-frontend-ai-workspace.md)
+- 2026-11-17　[GitHub／GitLab Issue 管理教學](2026-11-17-issue-management.md)
+- 2026-11-03　[文獻到 Blog 的寫作流程與 Prototype 試作](2026-11-03-prototype-writing-workflow.md)
+- 2026-10-31　[Skills 收藏、使用教學與首頁置頂](2026-10-31-ai-skills-collection.md)
+- 2026-10-31　[AI 工具與學習資源清單補充](2026-10-31-ai-learning-resources.md)
+- 2026-10-26　[Pele 文章補上影片緣由](2026-10-26-pele-video-origin.md)
+- 2026-10-26　[Pele：Obsidian 使用文章與 Blog 圖表整合](2026-10-26-pele-obsidian.md)
+- 2026-10-26　[Markdown 與 Mermaid 分篇整理](2026-10-26-markdown-mermaid-separation.md)
+- 2026-10-25　[AI Skills 標題、用途介紹與 Codex 補充](2026-10-25-ai-skills-codex-update.md)
+- 2026-10-25　[Skills 置頂筆記與 AI 工具連結清理](2026-10-25-ai-skills-and-tools.md)
+- 2026-10-20　[Fred 抽獎系統與 SOLID 筆記整理至部落格](2026-10-20-fred-notes-to-blog.md)
+
+### 版面、搜尋與閱讀體驗
+
+- 2026-12-17　[技術閱讀與作品導覽](2026-12-17-reader-experience.md)
+- 2026-12-03　[留言板進頁載入與〈AI 專案目錄〉文件範例](2026-12-03-guestbook-and-ai-docs.md)
+- 2026-12-02　[技術筆記的搜尋、手機閱讀與歸檔審查](2026-12-02-reader-review.md)
+- 2026-12-01　[搜尋鍵盤操作與首頁分頁](2026-12-01-search-and-home-navigation.md)
+- 2026-11-25　[首頁文案與置頂筆記驗收](2026-11-25-home-featured-notes.md)
+- 2026-11-24　[全站 UI/UX 審查與局部修正（2026-11-24）](2026-11-24-ui-ux-review.md)
+- 2026-11-04　[冒險者、具體能力、專案與 Blog 串接](2026-11-04-adventurer-learning-loop.md)
+- 2026-10-17　[首頁設計 skills 導入與原排版修整](2026-10-17-home-design-skills.md)
 
 ## 來源
 

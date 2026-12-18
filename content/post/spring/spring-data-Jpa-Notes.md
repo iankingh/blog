@@ -4,7 +4,7 @@ date: 2020-06-04T05:45:59+08:00
 categories:
  - "筆記"
 tags:
- - "java"
+ - "Java"
  - "Spring"
  - "Spring Data JPA"
 toc: true
@@ -19,7 +19,7 @@ lastmod: 2026-12-18T20:39:48+08:00
 
 適用：Spring Boot 3.5.16、JDK 25 與 Maven。程式使用 `jakarta` 套件，舊版 `javax` 寫法另列說明。
 
-先備：先依[共用 Spring Boot 練習專案]({{< ref "/post/spring-boot/spring-boot-interview.md" >}})建立 pom.xml 與 NoteApplication，再加入本文檔案。
+先備：先依[共用 Spring Boot 練習專案]({{< ref "/post/spring/boot/spring-boot-interview.md" >}})建立 pom.xml 與 NoteApplication，再加入本文檔案。
 
 ## 三個層次
 

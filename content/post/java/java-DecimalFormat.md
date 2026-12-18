@@ -5,7 +5,7 @@ lastmod: 2026-12-18T20:39:48+08:00
 description: "比較 DecimalFormat 的格式、Locale 與捨入方式，使用 BigDecimal 避免金額精度誤判。"
 featuredOrder: 6
 categories: ["筆記"]
-tags: ["java"]
+tags: ["Java"]
 toc: true
 draft: false
 ---
@@ -117,7 +117,7 @@ java DecimalFormatDemo
 
 ## 延伸閱讀
 
-- [處理金額計算和捨入]({{< ref "/post/other/算錢用浮點，遲早被人扁.md" >}})
+- [處理金額計算和捨入]({{< ref "/post/javascript/算錢用浮點，遲早被人扁.md" >}})
 
 ## 參考資料
 

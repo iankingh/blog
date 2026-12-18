@@ -33,14 +33,14 @@
 
 ## 本輪驗證與瀏覽器回饋
 
-- 原文比對：`docs/verification/ai-skills-codex-import-2026-10-25.json`。明確新增的導讀、表格說明與 Codex 列不混算成原稿；移除它們後正文與快照相同，三個原始範例完全不變。
+- 原文比對：`docs/verification/reports/ai-skills-codex-import-2026-10-25.json`。明確新增的導讀、表格說明與 Codex 列不混算成原稿；移除它們後正文與快照相同，三個原始範例完全不變。
 - 原稿 SHA-256：`4b2c88213f7433b38094ecb3ce889cd4ac2945ac5ad3a440dfeebc891b55a24a`。舊標題保留於原稿快照，文章新標題是本次使用者明確授權的修訂。
-- 瀏覽器前：`/private/tmp/blog-ai-skills-codex-browser-20261025/report.json`，9 項通過且 source_unchanged 為 true。
+- 瀏覽器前：`blog-ai-skills-codex-browser-20261025/report.json`，9 項通過且 source_unchanged 為 true。
 - 初次桌面截圖發現新定義句的粗體結束標記緊接中文標點及正文，導致 `**` 原樣顯示；將句號移至粗體外後重新建置。修正後在手機 DOM 確認 strong 的文字正確，原稿完全不受影響。
-- 修正後：`/private/tmp/blog-ai-skills-codex-preview-20261025/report.json`，9 項通過且來源未變；133 篇、14 頁尾頁 3 篇及 361 個 HTML 的連結／安全檢查通過。
-- 瀏覽器：`docs/verification/ai-skills-codex-browser-2026-10-25.json`。桌面 1440×1000／手機 390×844；首頁三張精選，新標題第一；搜尋完整新標題命中一篇；文章兩表均含 Codex。頁面寬度與 viewport 一致，手機表格可見寬 314px、內容寬 1171px，ArrowRight 使表格捲動 40px、頁面 scrollX 仍為 0。
+- 修正後：`blog-ai-skills-codex-preview-20261025/report.json`，9 項通過且來源未變；133 篇、14 頁尾頁 3 篇及 361 個 HTML 的連結／安全檢查通過。
+- 瀏覽器：`docs/verification/reports/ai-skills-codex-browser-2026-10-25.json`。桌面 1440×1000／手機 390×844；首頁三張精選，新標題第一；搜尋完整新標題命中一篇；文章兩表均含 Codex。頁面寬度與 viewport 一致，手機表格可見寬 314px、內容寬 1171px，ArrowRight 使表格捲動 40px、頁面 scrollX 仍為 0。
 - 截圖：`/tmp/blog-ai-skills-codex-desktop.png`、`/tmp/blog-ai-skills-codex-mobile.png`、`/tmp/blog-ai-skills-codex-intro-desktop.png`、`/tmp/blog-ai-skills-codex-intro-mobile.png`、`/tmp/blog-ai-skills-codex-table-mobile.png`、`/tmp/blog-ai-skills-codex-home-desktop.png`、`/tmp/blog-ai-skills-codex-home-mobile.png`。
-- 文件收尾後最終命令：`python3 .github/scripts/verify-blog.py --output /tmp/blog-ai-skills-codex-final-20261025`；以 `/private/tmp/blog-ai-skills-codex-final-20261025/report.json` 的 status 與 source_unchanged 為準。前輪報告只代表前輪版本。
+- 文件收尾後最終命令：`python3 .github/scripts/verify-blog.py --output /tmp/blog-ai-skills-codex-final-20261025`；以 `blog-ai-skills-codex-final-20261025/report.json` 的 status 與 source_unchanged 為準。前輪報告只代表前輪版本。
 - 預覽沿用僅綁定 loopback 的 `http://127.0.0.1:1316/blog/post/ai-skills-directories/`；viewport 已還原，保留文章分頁。只更動部落格內容及紀錄，未安裝／搬動任何技能或改工具設定。
 
 ## 提交與推送（2026-10-25）
@@ -49,5 +49,5 @@
 - 範圍：本次新增 AI Skills 筆記及 Codex／用途補充、首頁精選排序、文章可選寬表格、AI 工具失效與重複連結清理，以及原稿快照、查核與瀏覽器證據。開始提交時暫存區為空，所有待提交檔案均屬本次對話範圍。
 - 目標：沿用目前 master 分支，推送 origin/master；既有 workflow 會因 master push 自動執行部署，不額外手動啟動發布流程。
 - 提交訊息：`feat: 新增 AI Skills 置頂筆記並清理工具連結`。
-- 提交前網站命令：`python3 .github/scripts/verify-blog.py --output /tmp/blog-ai-skills-precommit-20261025`；以 `/private/tmp/blog-ai-skills-precommit-20261025/report.json` 的實際 status、各步結果與 source_unchanged 為準。
+- 提交前網站命令：`python3 .github/scripts/verify-blog.py --output /tmp/blog-ai-skills-precommit-20261025`；以 `blog-ai-skills-precommit-20261025/report.json` 的實際 status、各步結果與 source_unchanged 為準。
 - 本次沒有再次更動網站內容、樣式或技術範例；瀏覽器證據及未實測範圍沿用上述最終內容版本，部署結果需依 GitHub 當次工作流程另外判讀。

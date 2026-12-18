@@ -17,13 +17,13 @@ comments: false
 
 [查看網站原始碼](https://github.com/iankingh/blog) · [了解我的背景]({{< relref "about.md" >}})
 
-![技術網站首頁，包含像素營地、五個技術主題入口與三篇 AI 精選](/images/site-home.png "2026 年 12 月的首頁預覽")
+![技術網站首頁，包含像素營地、五個技術主題入口與三篇 AI 精選](/images/site/site-home.png "2026 年 12 月的首頁預覽")
 
 ### 我做了哪些選擇
 
 - **站內搜尋**使用 Hugo 將公開筆記建成 JSON 索引，第一次開啟搜尋時才下載。同頁查詢共用快取，標題和標籤優先，正文命中時顯示附近的文字。每次先列 30 筆，按「顯示更多」繼續閱讀。
 - **學習路線**從[技能圖鑑]({{< relref "skills" >}}#java)開始，五個主題各有入門文章。每篇相關筆記累積 1 EXP，每 10 篇升一級。寫作進度與作品的實作狀態分開呈現。
-- **Mermaid 圖表**由 Pele 繪製，只有含圖表的文章才載入這套工具。若繪製失敗，讀者仍能閱讀原始碼。[查看圖表示範和接入方式]({{< relref "post/other/obsidian-pele.md" >}})。
+- **Mermaid 圖表**由 Pele 繪製，只有含圖表的文章才載入這套工具。若繪製失敗，讀者仍能閱讀原始碼。[查看圖表示範和接入方式]({{< relref "post/obsidian/obsidian-pele.md" >}})。
 
 ### 我怎麼檢查改動
 
@@ -49,7 +49,7 @@ GitHub Actions 先建置網站，檢查文章、站內連結、圖片和腳本�
 
 以上是自製技能的使用與檢查方式。輸出仍需對照實際差異或影音來源。清單裡另列的 ub-mode、pstack 是外部收藏，尚待試用。
 
-[瀏覽完整專案](https://github.com/iankingh/agent-skills) · [閱讀自製技能與工作流清單]({{< relref "post/ai-skills-list.md" >}})
+[瀏覽完整專案](https://github.com/iankingh/agent-skills) · [閱讀自製技能與工作流清單]({{< relref "post/ai/ai-skills-list.md" >}})
 
 ## 個人記帳系統 {#accounting-system}
 

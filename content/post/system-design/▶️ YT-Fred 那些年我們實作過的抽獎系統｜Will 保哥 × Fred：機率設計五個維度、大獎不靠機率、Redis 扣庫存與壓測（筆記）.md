@@ -233,7 +233,7 @@ return 1
 - 已到期但未領取的名額，以及活動結束的邊界如何處理？
 - 壓測是否包含完整入口、重試與結果正確性，而不只測單支 API？
 
-至於模組如何拆分，可以接著閱讀 [Fred 聊 SOLID 設計原則]({{< ref "post/software-design/▶️ YT-Fred 聊 SOLID 設計原則｜五個原則環環相扣：SRP 是前提、OCP 是目標、DIP 是做法，LSP 與 ISP 守住介面（筆記）.md" >}})：抽獎資格、獎項選取、庫存與發獎各有不同變更來源，適合用職責與契約檢查邊界。Redis 指令基礎可參考 [Redis 常用指令]({{< ref "post/redis/redis-command.md" >}})。
+至於模組如何拆分，可以接著閱讀 [Fred 聊 SOLID 設計原則]({{< ref "post/software-design/▶️ YT-Fred 聊 SOLID 設計原則｜五個原則環環相扣：SRP 是前提、OCP 是目標、DIP 是做法，LSP 與 ISP 守住介面（筆記）.md" >}})：抽獎資格、獎項選取、庫存與發獎各有不同變更來源，適合用職責與契約檢查邊界。Redis 指令基礎可參考 [Redis 常用指令]({{< ref "post/database/redis/redis-command.md" >}})。
 
 ## 參考資料
 

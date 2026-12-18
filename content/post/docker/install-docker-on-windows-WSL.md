@@ -4,8 +4,8 @@ date: 2021-06-16T17:10:10+08:00
 categories:
  - "筆記"
 tags:
- - "windows"
- - "docker"
+ - "Windows"
+ - "Docker"
 toc: true
 draft: false
 description: "Windows 啟動 WSL 遇到 0x80370102 或 0xc03a001a 時，依序檢查虛擬化、WSL 狀態和 Docker 整合。"

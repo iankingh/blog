@@ -2,7 +2,7 @@
 
 > [第二輪整理紀錄](harness/2026-12-18-article-quality.md)涵蓋合併後的 139 篇筆記。下表保留當時的篇名與驗證結果，兩篇 JavaScript 表格教學都連到現行整合版。
 
-> 此頁保留 2026 年 10 月的驗證結果。合併與重編章次後的連結指向現行文章，第一輪逐篇查核見[2026 年 12 月逐篇審查](verification/2026-12-18-articles.md)。
+> 此頁保留 2026 年 10 月的驗證結果。合併與重編章次後的連結指向現行文章，第一輪逐篇查核見[2026 年 12 月逐篇審查](verification/reports/2026-12-18-articles.md)。
 
 此次完成 130 篇筆記，原 73 篇公開筆記與 57 篇草稿均已整理並公開。保留檔案路徑、原文章網址與原始發布日期；2026-10-06 開始修訂，2026-10-07 完成逐篇驗證範圍與公開狀態更新，lastmod 使用實際修訂日期。
 
@@ -33,7 +33,7 @@ Windows／IE11、CentOS／Docker daemon、Redis、Tomcat、Nginx、Eclipse、And
 
 | # | 原檔案／文章 | 原狀態 | 修訂重點 | 實際驗證 |
 | --- | --- | --- | --- | --- |
-| 1 | [AI 工具清單：聊天、搜尋與翻譯](../content/post/ai-tools.md) | 公開 → 修訂 | 依用途整理原工具入口與限制，將清單和未來 skills／agents專案的責任分開。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 1 | [AI 工具清單：聊天、搜尋與翻譯](../content/post/ai/ai-tools.md) | 公開 → 修訂 | 依用途整理原工具入口與限制，將清單和未來 skills／agents專案的責任分開。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 2 | [Android Studio 第一個專案：模板、SDK 與執行確認](../content/post/android/AndroidBsN01.md) | 公開 → 修訂 | 保留建立專案流程，補上 Compose／Views差異、Gradle JDK與模擬器驗收。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 3 | [Angular NullInjectorError：定位缺少的 provider](../content/post/angular/Angular-NullInjectorError.md) | 公開 → 修訂 | 補上錯誤鏈閱讀、服務註冊及 HttpClient 的新舊配置差異。 | Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器；執行表單驗證／提交、pipe 方法、圖片無效尺寸或 JS 匯入對應分支（沒有驗證 Canvas 畫素輸出） |
 | 4 | [Angular 範本驅動表單：ngModel 與驗證](../content/post/angular/Angular-forms.md) | 草稿 → 公開 | 補齊原空白筆記，以名稱表單示範 FormsModule、name、required 與提交。 | Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器；執行表單驗證／提交、pipe 方法、圖片無效尺寸或 JS 匯入對應分支（沒有驗證 Canvas 畫素輸出） |
@@ -98,38 +98,38 @@ Windows／IE11、CentOS／Docker daemon、Redis、Tomcat、Nginx、Eclipse、And
 | 63 | [Windows 路由：字首、介面與暫時規則](../content/post/net/windows-route.md) | 公開 → 修訂 | 補上最長字首優先與 metric 比較，提供有前提的測試路由及精確移除方式。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 64 | [Windows 網路排錯：IP、DNS、TCP 與程式](../content/post/net/windowsNetCmd.md) | 公開 → 修訂 | 修正 Run 快捷鍵及混用 Linux netstat 引數，建立分層診斷順序。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 65 | [Windows Nginx：靜態站、反向代理與設定檢查](../content/post/nginx/NginxForwindows.md) | 草稿 → 公開 | 補上完整 nginx.conf，保留 Windows 路徑與 reload 操作並說明平臺限制。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 66 | [FTP、FTPS 與 SFTP：協定和連線埠差異](../content/post/other/FTPvsFTPSvsSFTP.md) | 草稿 → 公開 | 修正主動／被動模式的方向及 FTPS 分類，提供連線選擇與診斷依據。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 67 | [高可用性架構：Active-Active、備援與故障測試](../content/post/other/HighAvailability.md) | 公開 → 修訂 | 查核原 HA 說明，區分負載平衡、資料一致性、RTO/RPO 與單點故障。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 68 | [Java 工程師學習地圖：基礎、交付與架構能力](../content/post/other/Java技術人員技能.md) | 公開 → 修訂 | 將原技術名單整理為可驗證的能力層級，保留 Spring、容器、資料與測試主題。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 69 | [Markdown 筆記：語法、程式碼與 Hugo 差異](../content/post/other/Markdown.md) | 公開 → 修訂 | 保留 Markdown 語法、程式碼、表格、換行與 Hugo 差異，移除圖表渲染教學，改用 markdown-basics 網址。 | 本輪內容與網址驗收見[分篇整理紀錄](harness/2026-10-26-markdown-mermaid-separation.md)；原範例與來源保留，未實際操作外部 Live Editor 或檔案匯出。 |
-| 70 | [系統分析 SA：釐清需求與可驗收規格](../content/post/other/SA.md) | 公開 → 修訂 | 將原對話摘要整理為需求分析流程，補上衝突需求、產物與驗收例子。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 71 | [技術提問：重現步驟、預期結果與診斷證據](../content/post/other/ask-questions.md) | 公開 → 修訂 | 保留原提問與除錯主題，整理成可複製模板，移除難以辨識來源的個人經驗敘事。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 72 | [技術閱讀清單：Spring、全端與 JavaScript 的選讀方式](../content/post/other/book.md) | 草稿 → 公開 | 保留原待讀書單，補上主題、版本限制與閱讀產出，不假裝已完成閱讀。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 73 | [Windows MongoDB：免安裝配置與 mongosh 確認](../content/post/other/mongodb_install.md) | 公開 → 修訂 | 保留 ZIP 安裝情境，補上有效 YAML、資料目錄、localhost 與 shell 測試。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 74 | [Vagrant：VM 生命週期、SSH 與共享檔案](../content/post/other/vagrant.md) | 公開 → 修訂 | 修正 provision 和 ssh-config 的用途，保留歷史 CentOS box並補上目前選版方法。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 75 | [Windows 開發工具清單：用途與安裝後檢查](../content/post/other/windows_裝機必裝.md) | 公開 → 修訂 | 將原裝機名單分類，補上重複功能取捨、來源與版本記錄。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 76 | [Windows 修復環境複製資料：Notepad 與磁碟辨識](../content/post/other/使用notepad指令救援資料.md) | 公開 → 修訂 | 保留 WinRE 檔案對話方塊的操作情境，區分一般檔案複製與真正故障磁碟救援。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 77 | [前後端分離：API 契約、部署與成本](../content/post/other/前後端分離.md) | 公開 → 修訂 | 保留架構比較，補上契約例子、驗證責任與匯入判斷。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 78 | [軟體與網路名詞：NAT、代理、加密與認證](../content/post/other/名詞.md) | 公開 → 修訂 | 補齊原空白術語，修正 ping、Socket 與數位簽章的混淆。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 79 | [API 文件工具：OpenAPI、Slate 與 apiDoc 的選擇](../content/post/other/寫程式API文件的工具.md) | 公開 → 修訂 | 補上契約來源、生成方式與限制，提供最小 OpenAPI 檔案。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 80 | [Mermaid 筆記：流程圖語法、驗證與匯出](../content/post/other/畫流程圖的工具.md) | 草稿 → 公開 | Mermaid 語法集中為專文；接續使用者需求，以 Pele 1.10.0 顯示原流程圖並保留可展開來源，新增 Obsidian 使用文章連結。 | 分篇歷史見[前輪紀錄](harness/2026-10-26-markdown-mermaid-separation.md)；本輪結果及限制見[Pele 整合紀錄](harness/2026-10-26-pele-obsidian.md)，不沿用前輪的程式碼展示驗收。 |
-| 81 | [金額計算與浮點誤差：整數單位、Decimal 與捨入](../content/post/other/算錢用浮點，遲早被人扁.md) | 公開 → 修訂 | 保留 0.1 加 0.2 的例子，補上金額表示、四捨五入與分攤規則。 | Node 實際執行三行浮點／整數輸出，與本文一致；業務捨入規則不由示例推定 |
-| 82 | [Redis 安裝：本機 Docker 與平臺選擇](../content/post/redis/redis-Install.md) | 公開 → 修訂 | 修正 Redis port 對映及舊 Windows 移植版資訊，提供 localhost 測試與停止流程。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 83 | [Redis 指令：鍵值、到期與資料結構](../content/post/redis/redis-command.md) | 草稿 → 公開 | 補齊原本空白的 SET/GET，提供可核對結果的本地練習及 SCAN 注意事項。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 84 | [Redis 設定：監聽、記憶體與持久化](../content/post/redis/redis-config.md) | 草稿 → 公開 | 移除不能直接使用的編號設定片段，補上有效 redis.conf 與核對方式。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 66 | [FTP、FTPS 與 SFTP：協定和連線埠差異](../content/post/network/FTPvsFTPSvsSFTP.md) | 草稿 → 公開 | 修正主動／被動模式的方向及 FTPS 分類，提供連線選擇與診斷依據。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 67 | [高可用性架構：Active-Active、備援與故障測試](../content/post/system-design/HighAvailability.md) | 公開 → 修訂 | 查核原 HA 說明，區分負載平衡、資料一致性、RTO/RPO 與單點故障。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 68 | [Java 工程師學習地圖：基礎、交付與架構能力](../content/post/java/Java技術人員技能.md) | 公開 → 修訂 | 將原技術名單整理為可驗證的能力層級，保留 Spring、容器、資料與測試主題。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 69 | [Markdown 筆記：語法、程式碼與 Hugo 差異](../content/post/markdown/Markdown.md) | 公開 → 修訂 | 保留 Markdown 語法、程式碼、表格、換行與 Hugo 差異，移除圖表渲染教學，改用 markdown-basics 網址。 | 本輪內容與網址驗收見[分篇整理紀錄](harness/2026-10-26-markdown-mermaid-separation.md)；原範例與來源保留，未實際操作外部 Live Editor 或檔案匯出。 |
+| 70 | [系統分析 SA：釐清需求與可驗收規格](../content/post/system-design/SA.md) | 公開 → 修訂 | 將原對話摘要整理為需求分析流程，補上衝突需求、產物與驗收例子。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 71 | [技術提問：重現步驟、預期結果與診斷證據](../content/post/resources/ask-questions.md) | 公開 → 修訂 | 保留原提問與除錯主題，整理成可複製模板，移除難以辨識來源的個人經驗敘事。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 72 | [技術閱讀清單：Spring、全端與 JavaScript 的選讀方式](../content/post/resources/book.md) | 草稿 → 公開 | 保留原待讀書單，補上主題、版本限制與閱讀產出，不假裝已完成閱讀。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 73 | [Windows MongoDB：免安裝配置與 mongosh 確認](../content/post/database/mongodb/mongodb_install.md) | 公開 → 修訂 | 保留 ZIP 安裝情境，補上有效 YAML、資料目錄、localhost 與 shell 測試。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 74 | [Vagrant：VM 生命週期、SSH 與共享檔案](../content/post/devops/vagrant.md) | 公開 → 修訂 | 修正 provision 和 ssh-config 的用途，保留歷史 CentOS box並補上目前選版方法。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 75 | [Windows 開發工具清單：用途與安裝後檢查](../content/post/windows/windows_裝機必裝.md) | 公開 → 修訂 | 將原裝機名單分類，補上重複功能取捨、來源與版本記錄。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 76 | [Windows 修復環境複製資料：Notepad 與磁碟辨識](../content/post/windows/使用notepad指令救援資料.md) | 公開 → 修訂 | 保留 WinRE 檔案對話方塊的操作情境，區分一般檔案複製與真正故障磁碟救援。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 77 | [前後端分離：API 契約、部署與成本](../content/post/software-design/前後端分離.md) | 公開 → 修訂 | 保留架構比較，補上契約例子、驗證責任與匯入判斷。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 78 | [軟體與網路名詞：NAT、代理、加密與認證](../content/post/network/名詞.md) | 公開 → 修訂 | 補齊原空白術語，修正 ping、Socket 與數位簽章的混淆。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 79 | [API 文件工具：OpenAPI、Slate 與 apiDoc 的選擇](../content/post/developer-tools/寫程式API文件的工具.md) | 公開 → 修訂 | 補上契約來源、生成方式與限制，提供最小 OpenAPI 檔案。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 80 | [Mermaid 筆記：流程圖語法、驗證與匯出](../content/post/developer-tools/畫流程圖的工具.md) | 草稿 → 公開 | Mermaid 語法集中為專文；接續使用者需求，以 Pele 1.10.0 顯示原流程圖並保留可展開來源，新增 Obsidian 使用文章連結。 | 分篇歷史見[前輪紀錄](harness/2026-10-26-markdown-mermaid-separation.md)；本輪結果及限制見[Pele 整合紀錄](harness/2026-10-26-pele-obsidian.md)，不沿用前輪的程式碼展示驗收。 |
+| 81 | [金額計算與浮點誤差：整數單位、Decimal 與捨入](../content/post/javascript/算錢用浮點，遲早被人扁.md) | 公開 → 修訂 | 保留 0.1 加 0.2 的例子，補上金額表示、四捨五入與分攤規則。 | Node 實際執行三行浮點／整數輸出，與本文一致；業務捨入規則不由示例推定 |
+| 82 | [Redis 安裝：本機 Docker 與平臺選擇](../content/post/database/redis/redis-Install.md) | 公開 → 修訂 | 修正 Redis port 對映及舊 Windows 移植版資訊，提供 localhost 測試與停止流程。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 83 | [Redis 指令：鍵值、到期與資料結構](../content/post/database/redis/redis-command.md) | 草稿 → 公開 | 補齊原本空白的 SET/GET，提供可核對結果的本地練習及 SCAN 注意事項。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 84 | [Redis 設定：監聽、記憶體與持久化](../content/post/database/redis/redis-config.md) | 草稿 → 公開 | 移除不能直接使用的編號設定片段，補上有效 redis.conf 與核對方式。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 85 | [Tomcat 設定：JNDI、環境變數與 JVM 引數](../content/post/server/tomcatSetEnvironment.md) | 公開 → 修訂 | 保留 context.xml 的 JNDI 情境，說明它與 OS 環境及 Spring profile 的差異。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 86 | [Tomcat server.xml：上傳限制與應用部署](../content/post/server/tomcatSetserverxml.md) | 公開 → 修訂 | 修正 maxPostSize 的範圍，補上 Connector、multipart 與獨立 Context 設定方式。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 87 | [Tomcat Manager：角色、使用者與存取範圍](../content/post/server/tomcatSettingUser.md) | 公開 → 修訂 | 修正不合法 XML 佔位值，補上 manager-gui 許可權及 401／403 診斷。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 88 | [Spring Boot API 文件：Swagger 2 歷史整合與 OpenAPI 3](../content/post/spring-boot/spring-boot-Swagger2.md) | 草稿 → 公開 | 保留 Springfox 2.2.2 情境，補上相容界線、現代 springdoc 替代與驗證方式。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 | JDK 25 原生編譯與執行（25.0.4.1；class 版本 69），Spring Boot 3.5.16／springdoc 2.8.9／H2 2.3.232；本文 HelloController 於 MockMvc 回 /api/hello 與 /v3/api-docs，核對 JSON 與 API 路徑；未用瀏覽器呼叫 Swagger UI 或跑原 Springfox2 |
-| 89 | [Spring Profile 與 Maven Profile：執行期和建置期](../content/post/spring-boot/spring-boot-active-profile.md) | 草稿 → 公開 | 補上可比較的配置與啟動命令，說明 profile 不會自動在兩種工具間同步。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 | JDK 25 原生編譯與執行（25.0.4.1；class 版本 69），Spring Boot 3.5.16／springdoc 2.8.9／H2 2.3.232；本文 BannerConfig 與 application-dev.properties 於 @ActiveProfiles(dev) context 執行，確認 notes.banner=development；Maven profile 未另設情境 |
-| 90 | [ConditionalOnProperty：條件式 Bean 與測試](../content/post/spring-boot/spring-boot-conditionalOnProperty.md) | 草稿 → 公開 | 清除 TODO 與過時註解屬性，完整示範存在、false、true 和缺值的行為。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 | JDK 25 原生編譯與執行（25.0.4.1；class 版本 69），Spring Boot 3.5.16／springdoc 2.8.9／H2 2.3.232；直接編譯本文 DemoConfig／DemoConfigTest，true／false／缺值 3 個 ApplicationContextRunner 測試通過 |
-| 91 | [Spring Boot 核心觀念：自動配置、設定與可驗證回答](../content/post/spring-boot/spring-boot-interview.md) | 公開 → 修訂 | 查核原面試題中的過度簡化說法，補上共用練習專案與實際診斷方式。原二十題主題逐項對照並補上版本界線。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 | JDK 25 原生編譯與執行（25.0.4.1；class 版本 69），Spring Boot 3.5.16／springdoc 2.8.9／H2 2.3.232；本文 NoteApplication 共用入口供 8 個測試使用；未測實際生產服務 |
-| 92 | [Spring Cloud Eureka：服務註冊與健康確認](../content/post/spring-cloud/spring-cloud-Eureka.md) | 草稿 → 公開 | 補齊 server/client 配置、相容版本與本地雙服務確認，區分註冊和負載平衡。 補上 JDK 25 適用環境與新版替代路線，保留未實測限制。 | 官方相容表與 Gateway／Eureka 文件查核，補上 Boot 3.5.16／JDK 25／Cloud 2025.0.x 的替代路線；未在本次編譯或啟動 Spring Cloud 服務／叢集 |
-| 93 | [Spring Cloud Gateway：路由、過濾與 Actuator 邊界](../content/post/spring-cloud/spring-cloud-Gateway.md) | 公開 → 修訂 | 整理舊 WebFlux Gateway 配置，補上本地後端、路徑改寫與安全的端點確認。 補上 JDK 25 適用環境與新版替代路線，保留未實測限制。 | 官方相容表與 Gateway／Eureka 文件查核，補上 Boot 3.5.16／JDK 25／Cloud 2025.0.x 的替代路線；未在本次編譯或啟動 Spring Cloud 服務／叢集 |
+| 88 | [Spring Boot API 文件：Swagger 2 歷史整合與 OpenAPI 3](../content/post/spring/boot/spring-boot-Swagger2.md) | 草稿 → 公開 | 保留 Springfox 2.2.2 情境，補上相容界線、現代 springdoc 替代與驗證方式。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 | JDK 25 原生編譯與執行（25.0.4.1；class 版本 69），Spring Boot 3.5.16／springdoc 2.8.9／H2 2.3.232；本文 HelloController 於 MockMvc 回 /api/hello 與 /v3/api-docs，核對 JSON 與 API 路徑；未用瀏覽器呼叫 Swagger UI 或跑原 Springfox2 |
+| 89 | [Spring Profile 與 Maven Profile：執行期和建置期](../content/post/spring/boot/spring-boot-active-profile.md) | 草稿 → 公開 | 補上可比較的配置與啟動命令，說明 profile 不會自動在兩種工具間同步。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 | JDK 25 原生編譯與執行（25.0.4.1；class 版本 69），Spring Boot 3.5.16／springdoc 2.8.9／H2 2.3.232；本文 BannerConfig 與 application-dev.properties 於 @ActiveProfiles(dev) context 執行，確認 notes.banner=development；Maven profile 未另設情境 |
+| 90 | [ConditionalOnProperty：條件式 Bean 與測試](../content/post/spring/boot/spring-boot-conditionalOnProperty.md) | 草稿 → 公開 | 清除 TODO 與過時註解屬性，完整示範存在、false、true 和缺值的行為。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 | JDK 25 原生編譯與執行（25.0.4.1；class 版本 69），Spring Boot 3.5.16／springdoc 2.8.9／H2 2.3.232；直接編譯本文 DemoConfig／DemoConfigTest，true／false／缺值 3 個 ApplicationContextRunner 測試通過 |
+| 91 | [Spring Boot 核心觀念：自動配置、設定與可驗證回答](../content/post/spring/boot/spring-boot-interview.md) | 公開 → 修訂 | 查核原面試題中的過度簡化說法，補上共用練習專案與實際診斷方式。原二十題主題逐項對照並補上版本界線。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 | JDK 25 原生編譯與執行（25.0.4.1；class 版本 69），Spring Boot 3.5.16／springdoc 2.8.9／H2 2.3.232；本文 NoteApplication 共用入口供 8 個測試使用；未測實際生產服務 |
+| 92 | [Spring Cloud Eureka：服務註冊與健康確認](../content/post/spring/cloud/spring-cloud-Eureka.md) | 草稿 → 公開 | 補齊 server/client 配置、相容版本與本地雙服務確認，區分註冊和負載平衡。 補上 JDK 25 適用環境與新版替代路線，保留未實測限制。 | 官方相容表與 Gateway／Eureka 文件查核，補上 Boot 3.5.16／JDK 25／Cloud 2025.0.x 的替代路線；未在本次編譯或啟動 Spring Cloud 服務／叢集 |
+| 93 | [Spring Cloud Gateway：路由、過濾與 Actuator 邊界](../content/post/spring/cloud/spring-cloud-Gateway.md) | 公開 → 修訂 | 整理舊 WebFlux Gateway 配置，補上本地後端、路徑改寫與安全的端點確認。 補上 JDK 25 適用環境與新版替代路線，保留未實測限制。 | 官方相容表與 Gateway／Eureka 文件查核，補上 Boot 3.5.16／JDK 25／Cloud 2025.0.x 的替代路線；未在本次編譯或啟動 Spring Cloud 服務／叢集 |
 | 94 | [Spring Data JPA：Repository 與分頁查詢](../content/post/spring/spring-data-Jpa-Notes.md) | 公開 → 修訂 | 查核原 Repository 小抄，補上 Entity、查詢範例和新版排序介面的差異。補回原 Repository 介面比較、衍生查詢／JPQL／native 分類，固定 H2 實測。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 | JDK 25 原生編譯與執行（25.0.4.1；class 版本 69），Spring Boot 3.5.16／springdoc 2.8.9／H2 2.3.232；本文 Entity、Repository 與增補查詢片段於 H2 2.3.232 實測分頁、衍生方法、JPQL 與 native query，含查無資料分支；未連 SQL Server 等外部 DB |
 | 95 | [Transactional：代理、回滾與交易範圍](../content/post/spring/spring-transactional.md) | 草稿 → 公開 | 修正 Spring 與 JTA 註解比較，補上真正經過代理的回滾測試與限制。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 | JDK 25 原生編譯與執行（25.0.4.1；class 版本 69），Spring Boot 3.5.16／springdoc 2.8.9／H2 2.3.232；本文 TaskService／TaskServiceTest 經 Spring 真實 proxy 呼叫，例外後查詢確認回滾；未模擬分散式交易 |
-| 96 | [SQL Server T-SQL：建表、修改欄位與交易練習](../content/post/sql/sql-command.md) | 公開 → 修訂 | 修正 SQL Server ADD COLUMN 說法，補上完整暫存表練習與預期查詢結果。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 97 | [SQL Server 許可權：Login、User 與最小角色](../content/post/sql/sql-server.md) | 公開 → 修訂 | 補上伺服器與資料庫身份差異，以無登入測試使用者驗證 SELECT 許可權。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 96 | [SQL Server T-SQL：建表、修改欄位與交易練習](../content/post/database/sql/sql-command.md) | 公開 → 修訂 | 修正 SQL Server ADD COLUMN 說法，補上完整暫存表練習與預期查詢結果。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 97 | [SQL Server 許可權：Login、User 與最小角色](../content/post/database/sql/sql-server.md) | 公開 → 修訂 | 補上伺服器與資料庫身份差異，以無登入測試使用者驗證 SELECT 許可權。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 98 | [VS Code Remote SSH：連線、遠端資料夾與 Vagrant](../content/post/visual-studio-code/VSCodeUseRemote.md) | 公開 → 修訂 | 補齊原測試章節，以示例主機取代真實公網地址，說明遠端server與extension範圍。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 99 | [Vue 教學 00：學習路線與共用練習環境](../content/post/vue/vue-00-學習路線總整理.md) | 草稿 → 公開 | 建立可重現的 Vue 3 練習專案，依基礎、元件、路由、狀態管理與工程化循序完成 31 個主題。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
 | 100 | [Vue 教學 01：宣告式畫面與第一個元件](../content/post/vue/vue-01-Vue概述.md) | 草稿 → 公開 | 用計數器理解 Vue 如何把狀態對映成畫面，區分模板、事件與應用程式掛載。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
@@ -214,7 +214,7 @@ Windows／IE11、CentOS／Docker daemon、Redis、Tomcat、Nginx、Eclipse、And
 - 兩篇互相以 Hugo ref 連結，移除 Obsidian callout／wikilink、私人 Notion 入口與個人練習追蹤。來源檔案未修改，JSON 保留來源檔名、SHA-256 與實際驗證限制。
 - 原筆記的影片時間連結沿用，未重看完整影片或取得新逐字稿；另查閱 Redis、Node.js、k6 與 SOLID 原始文件，工程補充與講者筆記分開說明。
 - 檢查器改為核對全部檢核紀錄的唯一覆蓋，從筆數推導搜尋及分頁；132 篇預期 14 頁，尾頁 2 篇。新增測試覆蓋漏登、重複、錯誤搜尋筆數／網址、錯誤尾頁、缺頁與舊頁殘留，未跳過原先的來源／日期／連結檢查。
-- 範例結果：[fred-examples-results-2026-10-20.json](verification/fred-examples-results-2026-10-20.json)；本輪任務與網站驗證證據見 [任務紀錄](harness/2026-10-20-fred-notes-to-blog.md)。
+- 範例結果：[fred-examples-results-2026-10-20.json](verification/reports/fred-examples-results-2026-10-20.json)；本輪任務與網站驗證證據見 [任務紀錄](harness/2026-10-20-fred-notes-to-blog.md)。
 
 ## 2026-10-26：Markdown 與 Mermaid 分篇
 
@@ -224,21 +224,21 @@ Windows／IE11、CentOS／Docker daemon、Redis、Tomcat、Nginx、Eclipse、And
 
 Mermaid 新增說明已對照官方簡介與 flowchart 文件；原查核資料保留，新增來源查核日期為 2026-10-26。網站與本機瀏覽器驗證結果及限制見[本輪任務紀錄](harness/2026-10-26-markdown-mermaid-separation.md)，不沿用先前網站綠燈，也不宣稱已操作外部 Live Editor 或匯出 SVG／PNG。
 
-本機修正後的網站基準 9 項檢查及 28 個對應案例通過；瀏覽器確認兩篇新頁、目錄、搜尋與舊網址 404。Mermaid 範例原先被主題特殊 hook 以一般文字呈現，現僅將展示語言改為 `text`，保留圖表原始碼並恢復逐行顯示。證據見[對應案例](verification/markdown-mermaid-acceptance-2026-10-26.json)與[瀏覽器紀錄](verification/markdown-mermaid-browser-2026-10-26.json)；文件收尾後的最終來源以任務紀錄所列 report 為準。
+本機修正後的網站基準 9 項檢查及 28 個對應案例通過；瀏覽器確認兩篇新頁、目錄、搜尋與舊網址 404。Mermaid 範例原先被主題特殊 hook 以一般文字呈現，現僅將展示語言改為 `text`，保留圖表原始碼並恢復逐行顯示。證據見[對應案例](verification/reports/markdown-mermaid-acceptance-2026-10-26.json)與[瀏覽器紀錄](verification/reports/markdown-mermaid-browser-2026-10-26.json)；文件收尾後的最終來源以任務紀錄所列 report 為準。
 
 ## 2026-10-26：Pele 與 Obsidian 使用文章、網站圖表整合
 
-接續同日分篇需求，新增 [Pele 使用筆記：在 Obsidian 顯示 Mermaid 圖表](../content/post/other/obsidian-pele.md)，筆記總數由 133 增為 134。文章區分 Mermaid 語法、Pele 函式庫與 Obsidian 應用程式，並標示桌面 1.15.0 是 2026-10-22 的 early access 發布。語法細節連回既有 Mermaid 篇，不重寫同一份語法教學。
+接續同日分篇需求，新增 [Pele 使用筆記：在 Obsidian 顯示 Mermaid 圖表](../content/post/obsidian/obsidian-pele.md)，筆記總數由 133 增為 134。文章區分 Mermaid 語法、Pele 函式庫與 Obsidian 應用程式，並標示桌面 1.15.0 是 2026-10-22 的 early access 發布。語法細節連回既有 Mermaid 篇，不重寫同一份語法教學。
 
 專案固定安裝 npm Pele 1.10.0，保留 lock、MIT 授權及同源瀏覽器資源；Hugo 以站點 render hook 接入，只有含圖表的文章載入函式庫。原 Mermaid 範例恢復 mermaid fence，圖表節點與連線保留；本輪新要求取代前輪不新增渲染器的範圍。CSP、Goldmark unsafe、主題子模組與前輪新網址均保持。
 
 驗收涵蓋文章圖表來源、固定資源完整性、多圖識別、個別語法錯誤隔離、函式庫載入失敗時的來源退路、實際瀏覽器與網站基準；實際結果見[本輪紀錄](harness/2026-10-26-pele-obsidian.md)。Obsidian 端依官方文件說明，未升級應用程式或實測其內建 Pele。
 
-修正後的網站預覽基準 10 項（含 7 個圖表回歸測試）、17 個整合／來源案例與實際瀏覽器驗收通過。證據：[整合案例](verification/pele-integration-2026-10-26.json)、[瀏覽器紀錄](verification/pele-browser-2026-10-26.json)。最終來源與各步日誌以任務紀錄所列最終 report 為準。
+修正後的網站預覽基準 10 項（含 7 個圖表回歸測試）、17 個整合／來源案例與實際瀏覽器驗收通過。證據：[整合案例](verification/reports/pele-integration-2026-10-26.json)、[瀏覽器紀錄](verification/reports/pele-browser-2026-10-26.json)。最終來源與各步日誌以任務紀錄所列最終 report 為準。
 
 ## 2026-10-26：補上 Pele 文章的影片緣由
 
-依使用者補充，在 [Pele 使用筆記](../content/post/other/obsidian-pele.md) 開頭記錄從 MUKI WU（哈囉沐奇）的 [YouTube 分享](https://www.youtube.com/watch?v=-YlDpD8USWY) 認識 Pele 的緣由，參考資料保留完整影片標題與網址。保留原發布日期、文章路徑、範例與官方來源，更新 lastmod 及 JSON 查核紀錄。
+依使用者補充，在 [Pele 使用筆記](../content/post/obsidian/obsidian-pele.md) 開頭記錄從 MUKI WU（哈囉沐奇）的 [YouTube 分享](https://www.youtube.com/watch?v=-YlDpD8USWY) 認識 Pele 的緣由，參考資料保留完整影片標題與網址。保留原發布日期、文章路徑、範例與官方來源，更新 lastmod 及 JSON 查核紀錄。
 
 本輪讀取影片頁面與作者完整說明，確認標題、頻道、發布日期及片長；未整理完整影片或查核其效能數字。驗證範圍及證據見[任務紀錄](harness/2026-10-26-pele-video-origin.md)。
 
@@ -246,28 +246,28 @@ Mermaid 新增說明已對照官方簡介與 flowchart 文件；原查核資料�
 
 新增 [npm 設定筆記：omit-lockfile-registry-resolved](../content/post/node/npm-omit-lockfile-registry-resolved.md)，總數由 134 增為 135 篇。依使用者提供的設定與 npm 官方文件成文，涵蓋 `.npmrc`、欄位前後差異、更新既有鎖檔、`npm ci`、registry 換源情境及限制；本站 npm 設定與鎖檔未修改。
 
-使用 Node.js 26.13.0／npm 11.20.0 對臨時本機 registry 執行安裝，驗證 registry 來源欄位省略、版本與完整性保留、直接 URL 邊界、換源安裝及錯誤雜湊被拒絕；未連公司代理、驗證認證、Git 依賴或量測效能。案例結果見 [npm 隔離證據](verification/npm-omit-lockfile-results-2026-10-30.json)，網站結果、日誌及環境限制見 [任務紀錄](harness/2026-10-30-npm-omit-lockfile-registry-resolved.md)。未更動前輪的 Pele 內容與查核紀錄。
+使用 Node.js 26.13.0／npm 11.20.0 對臨時本機 registry 執行安裝，驗證 registry 來源欄位省略、版本與完整性保留、直接 URL 邊界、換源安裝及錯誤雜湊被拒絕；未連公司代理、驗證認證、Git 依賴或量測效能。案例結果見 [npm 隔離證據](verification/reports/npm-omit-lockfile-results-2026-10-30.json)，網站結果、日誌及環境限制見 [任務紀錄](harness/2026-10-30-npm-omit-lockfile-registry-resolved.md)。未更動前輪的 Pele 內容與查核紀錄。
 
 ## 2026-10-31：AI 工具清單擴充學習資源
 
-將原清單改名為 [AI 工具與學習資源清單](../content/post/ai-tools.md)，保留原始發布日期、文章路徑與四個工具入口。在「Skills 與工作流資源」加入 Tenten 技能年鑑，在「AI 新聞與學習資源」加入 AI 郵報，並同步摘要、開頭、分工說明與參考資料。未新增文章，仍為 135 篇；ub-mode／pstack 留待後續需求。
+將原清單改名為 [AI 工具與學習資源清單](../content/post/ai/ai-tools.md)，保留原始發布日期、文章路徑與四個工具入口。在「Skills 與工作流資源」加入 Tenten 技能年鑑，在「AI 新聞與學習資源」加入 AI 郵報，並同步摘要、開頭、分工說明與參考資料。未新增文章，仍為 135 篇；ub-mode／pstack 留待後續需求。
 
 兩個新增網站的定位以 2026-10-31 公開首頁內容查核，未登入、訂閱、安裝 Skills 或重跑個別教學。原工具的查核紀錄保留為歷史證據。來源比對、生成頁與搜尋案例、網站基準及日誌見 [本輪任務紀錄](harness/2026-10-31-ai-learning-resources.md)。
 
 ## 2026-10-31：Skills 收藏與兩篇使用教學
 
-新增 [AI Skills 清單](../content/post/ai-skills-list.md)、[ub-mode 使用指南](../content/post/ub-mode-guide.md) 與 [pstack 使用指南](../content/post/pstack-guide.md)，總數由 135 增為 138 篇。清單介紹 agent-skills 的三個自製技能與兩個外部收藏，連至真實專案及獨立教學；既有 AI 工具清單保留本日前輪內容，補上清單與專案連結。
+新增 [AI Skills 清單](../content/post/ai/ai-skills-list.md)、[ub-mode 使用指南](../content/post/ai/ub-mode-guide.md) 與 [pstack 使用指南](../content/post/ai/pstack-guide.md)，總數由 135 增為 138 篇。清單介紹 agent-skills 的三個自製技能與兩個外部收藏，連至真實專案及獨立教學；既有 AI 工具清單保留本日前輪內容，補上清單與專案連結。
 
 首頁維持三張置頂，順序為新清單、原 AI Skills 目錄文與 Java 多型；HikariPool、DecimalFormat 依序順延。四篇既有精選僅調整 featuredOrder，正文、原始 date 與 lastmod 不變；技能圖鑑維持。
 
 教學依上游 README、Skill 與官方指南整理；特別區分 Dryer 預設 0.82 與 ub-mode 的 0.8 政策，並補充 pstack Claude Code 命令前綴。兩項外部收藏維持待試用，未安裝或執行產品。來源、網站與瀏覽器驗收及限制見 [本輪任務紀錄](harness/2026-10-31-ai-skills-collection.md)。
 
-本輪修正後的網站基準 10 項檢查及 44 項來源／生成內容／安裝片段案例通過；IAB 完成 1440px 與 390px 瀏覽器驗收，手機表格改用既有 wideTables 設定，表格與程式碼已實際鍵盤橫向捲動。證據見 [內容案例](verification/ai-skills-acceptance-2026-10-31.json) 與 [瀏覽器紀錄](verification/ai-skills-browser-2026-10-31.json)；最終來源以任務紀錄所列收尾 report 為準。
+本輪修正後的網站基準 10 項檢查及 44 項來源／生成內容／安裝片段案例通過；IAB 完成 1440px 與 390px 瀏覽器驗收，手機表格改用既有 wideTables 設定，表格與程式碼已實際鍵盤橫向捲動。證據見 [內容案例](verification/reports/ai-skills-acceptance-2026-10-31.json) 與 [瀏覽器紀錄](verification/reports/ai-skills-browser-2026-10-31.json)；最終來源以任務紀錄所列收尾 report 為準。
 
 ## 2026-11-01：Node 26 LTS 與 Pele 版本同步
 
 重新安裝 Node 26.13.0 LTS，統一專案與 CI 的 Node 版本，並將根目錄 Pele 更新為 1.13.0。
-[Pele 使用筆記](../content/post/other/obsidian-pele.md) 同步本站版本與固定安裝命令，保留原始 date、路徑、圖表內容及參考資料；只有實際修訂的文章更新 lastmod 與 JSON 查核紀錄。
+[Pele 使用筆記](../content/post/obsidian/obsidian-pele.md) 同步本站版本與固定安裝命令，保留原始 date、路徑、圖表內容及參考資料；只有實際修訂的文章更新 lastmod 與 JSON 查核紀錄。
 
 可重用的 Skills 安裝保留與生成頁面案例已納入網站統一驗證；歷史 44 項驗收仍保留原紀錄。
 7 個圖表案例通過，新的瀏覽器範圍、最終網站報告及剩餘限制見 [本輪任務紀錄](harness/2026-11-01-node26-review-fixes.md)。未操作或升級 Obsidian，也未重跑全部技術教學。

@@ -4,7 +4,7 @@ date: 2020-09-20T20:29:24+08:00
 categories:
   - "筆記"
 tags:
- - "docker"
+ - "Docker"
 toc: true
 draft: false
 description: "容器重建後，資料還在嗎？比較 volume、主機目錄與唯讀掛載，練習寫入、備份和還原。"

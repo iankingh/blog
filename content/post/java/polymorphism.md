@@ -5,7 +5,7 @@ lastmod: 2026-12-18T20:39:48+08:00
 description: "用完整 Java 範例理解共同型別、方法覆寫與執行期派發，並區分多型和多載。"
 featuredOrder: 4
 categories: ["筆記"]
-tags: ["Polymorphism", "java"]
+tags: ["Polymorphism", "Java"]
 toc: true
 draft: false
 ---

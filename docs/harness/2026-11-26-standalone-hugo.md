@@ -16,6 +16,6 @@
 ## 當前狀態與交班
 
 - 來源為 main 的 bd26d698。本次改動完成於工作區。
-- 對照產物及結果位於 `/private/tmp/blog-hugo-final.QCtGTY/parity.json`，同目錄的 `compare.py` 記錄比較方式。瀏覽器與 XML 邊界證據分別為 `/private/tmp/blog-hugo-standalone.C0j5nX/browser.log` 和 `xml-edge-result.txt`。
-- 完整網站驗證命令為 `python3 .github/scripts/verify-blog.py --output /private/tmp/blog-hugo-final.QCtGTY/verification`，結果與逐步日誌見該目錄的 `report.json` 及 `logs/`。本機 Hugo 為 0.168.0，CI 固定 0.167.0。
+- 對照產物及結果位於 `blog-hugo-final.QCtGTY/parity.json`，同目錄的 `compare.py` 記錄比較方式。瀏覽器與 XML 邊界證據分別為 `blog-hugo-standalone.C0j5nX/browser.log` 和 `xml-edge-result.txt`。
+- 完整網站驗證命令為 `python3 .github/scripts/verify-blog.py --output blog-hugo-final.QCtGTY/verification`，結果與逐步日誌見該目錄的 `report.json` 及 `logs/`。本機 Hugo 為 0.168.0，CI 固定 0.167.0。
 - 建置只需 Hugo Extended；完整驗證另用 Git、Python 與 Node。發布由既有工作流程處理。

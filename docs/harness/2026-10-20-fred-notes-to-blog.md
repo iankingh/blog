@@ -33,9 +33,9 @@
 - 起始來源 commit：`ea29c4947b1857c95725927ca9c7bcaa8e77cd7e`。
 - 首輪網站：`python3 .github/scripts/verify-blog.py --output /tmp/blog-fred-site-20261020`，9 項通過且來源未變；132 篇／14 頁（尾頁 2 篇）與 358 個 HTML 的連結及安全檢查通過。
 - 文件收尾後最終網站命令：`python3 .github/scripts/verify-blog.py --output /tmp/blog-fred-final-20261020`；report 為 `/tmp/blog-fred-final-20261020/report.json`，以其中 status 為準。
-- 新增單元測試：`python3 -m unittest discover -s .github/scripts -p test_note_content.py`，6 項通過，包含重複／漏登與分頁、索引失敗案例。
-- 教學範例：`python3 docs/verification/check-fred-examples.py --results /tmp/blog-fred-examples-20261020.json`，Node 26.5.0、JDK 25.0.4.1；6 個 class 為 69。已保存結果於 `docs/verification/fred-examples-results-2026-10-20.json`。
-- 瀏覽器：`docs/verification/fred-browser-checks-2026-10-20.json`；兩篇均有完整 H1、目錄、4 張表格與可捲動程式碼，390／1440px 無頁面溢位；沒有私人 Notion 連結。Fred 搜尋命中兩篇，目錄定位到 Java 範例標題，首頁第 14 頁兩篇。
+- 新增單元測試：`python3 -m unittest discover -s tests/unit -p test_note_content.py`，6 項通過，包含重複／漏登與分頁、索引失敗案例。
+- 教學範例：`python3 scripts/examples/check-fred-examples.py --results /tmp/blog-fred-examples-20261020.json`，Node 26.5.0、JDK 25.0.4.1；6 個 class 為 69。已保存結果於 `docs/verification/reports/fred-examples-results-2026-10-20.json`。
+- 瀏覽器：`docs/verification/reports/fred-browser-checks-2026-10-20.json`；兩篇均有完整 H1、目錄、4 張表格與可捲動程式碼，390／1440px 無頁面溢位；沒有私人 Notion 連結。Fred 搜尋命中兩篇，目錄定位到 Java 範例標題，首頁第 14 頁兩篇。
 - 截圖：`/tmp/blog-fred-mobile-preview.png`、`/tmp/blog-fred-lottery-preview.png`。預覽 `http://localhost:1315/blog/`，兩篇文章分頁已開啟，viewport 已還原。
 - 限制：影片依原稿整理，未重新觀看、取得新字幕或逐一驗證時間。Redis Lua 僅文件查核；沒有 Redis 叢集、真實雲端、活動服務負載或實體手機測試。
 

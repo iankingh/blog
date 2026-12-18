@@ -21,7 +21,7 @@ lastmod: 2026-12-18T20:39:48+08:00
 
 在 Preferences → General → Workspace，Text file encoding 選 Other:UTF-8，New text file line delimiter 可選 Unix。套用後檢查 Project → Properties → Resource，確認專案採繼承或明確 UTF-8；個別檔案也可能有自己的編碼覆寫。
 
-![Eclipse 工作區 UTF-8 與換行設定](/images/eclipse/eclipseSettingUtf-8.png)
+![Eclipse 工作區 UTF-8 與換行設定](/images/posts/eclipse/eclipseSettingUtf-8.png)
 
 ## 建置工具
 

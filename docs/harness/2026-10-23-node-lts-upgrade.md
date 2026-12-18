@@ -14,7 +14,7 @@
 | --- | --- | --- | --- |
 | 相依套件安裝 | 一般 npm install 可解析，不使用 legacy-peer-deps | `/private/tmp/codex-node-upgrade-20261023/logs/blog__docs__verification-install.log` | 通過 |
 | Vue／Angular／JS 範例 | 隔離目錄以新 lockfile 安裝並通過三支檢查 | `/private/tmp/codex-node-upgrade-20261023/logs/blog__docs__verification-check-1.log` | 通過 |
-| 網站基準 | verify-blog.py 全部通過 | `/private/tmp/blog-node24-upgrade-ready-20261023/report.json`（以 status 為準） | 結果見 report |
+| 網站基準 | verify-blog.py 全部通過 | `blog-node24-upgrade-ready-20261023/report.json`（以 status 為準） | 結果見 report |
 
 ## 當前狀態與交班
 

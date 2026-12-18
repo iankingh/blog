@@ -5,8 +5,8 @@ draft: false
 categories:
  - "筆記"
 tags:
- - "java"
- - "spring"
+ - "Java"
+ - "Spring"
 toc: true
 description: "加了 @Transactional，發生例外時資料會回滾嗎？透過代理呼叫與測試，對照 Spring 和 JTA 的交易規則。"
 lastmod: 2026-12-18T20:39:48+08:00
@@ -18,7 +18,7 @@ lastmod: 2026-12-18T20:39:48+08:00
 
 適用：Spring Boot 3.5.16、JDK 25 與 Maven。
 
-先備：先依[共用 Spring Boot 練習專案]({{< ref "/post/spring-boot/spring-boot-interview.md" >}})建立 pom.xml 與 NoteApplication，再加入本文檔案。
+先備：先依[共用 Spring Boot 練習專案]({{< ref "/post/spring/boot/spring-boot-interview.md" >}})建立 pom.xml 與 NoteApplication，再加入本文檔案。
 
 ## 註解與預設
 
@@ -76,7 +76,7 @@ mvn test -Dtest=TaskServiceTest 應通過；測試本身不包@Transactional，�
 
 ## 延伸閱讀
 
-- [將 API 行為記錄在 OpenAPI 文件]({{< ref "/post/spring-boot/spring-boot-Swagger2.md" >}})
+- [將 API 行為記錄在 OpenAPI 文件]({{< ref "/post/spring/boot/spring-boot-Swagger2.md" >}})
 
 ## 參考資料
 

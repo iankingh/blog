@@ -18,4 +18,4 @@
 
 已完成。以 Hugo 的 prompt 程式碼區塊模板取代原稿中的 details 標記，沿用文章複製功能。來源與作品網址改為有文字的連結。003、005、020、021 的編輯限於移除去重、看板或私人對話附註，以及改用篇內編號。
 
-暫存證據位於 `muse-note.1Dp5Cs`，其中 `baseline/report.json` 記錄首輪整站驗證，`browser.json` 和同層 PNG 記錄瀏覽器結果。瀏覽器讀取的 `/blog/post/muse-ideas/` 產物與首輪驗證頁面逐位元一致。未寫入系統剪貼簿，未登入外站、逐一執行 Prompt 或重現貼文成果。後續增補點子時，同步核對數量、索引、來源與修訂日期。
+暫存證據位於 `muse-note.1Dp5Cs`，其中 `baseline/report.json` 記錄首輪整站驗證，`browser.json` 和同層 PNG 記錄瀏覽器結果。瀏覽器讀取的 `/blog/post/ai/muse-ideas/` 產物與首輪驗證頁面逐位元一致。未寫入系統剪貼簿，未登入外站、逐一執行 Prompt 或重現貼文成果。後續增補點子時，同步核對數量、索引、來源與修訂日期。

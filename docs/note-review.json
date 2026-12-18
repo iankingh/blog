@@ -1,6 +1,6 @@
 [
   {
-    "path": "content/post/ai-tools.md",
+    "path": "content/post/ai/ai-tools.md",
     "title": "AI 工具與學習資源清單",
     "originalDraft": false,
     "originalDate": "2024-07-02T20:47:15+08:00",
@@ -97,7 +97,7 @@
       "focus": "工具用途、登入需求與學習資源",
       "action": "串聯相關練習",
       "sourceIds": "S186 S214 S244 S284 S304 S334 S394",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -178,7 +178,7 @@
       "focus": "SDK、Gradle JDK 與範本差異",
       "action": "校訂繁中用語與排版",
       "sourceIds": "S054 S055 S056 S057",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -247,7 +247,7 @@
       "focus": "provider 範圍與注入錯誤",
       "action": "串聯相關練習",
       "sourceIds": "S010 S012 S018",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -327,7 +327,7 @@
       "focus": "FormGroup、電子郵件驗證、送出與重設、ngModel 與空白姓名",
       "action": "合併兩種表單，改連有建立步驟的專案結構篇、具名參考來源",
       "sourceIds": "S013 S014 S015 S016 S017 R06",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -400,7 +400,7 @@
       "focus": "peerDependencies 與版本查詢",
       "action": "串聯相關練習",
       "sourceIds": "S025 S030 S128 S130",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -612,7 +612,7 @@
       "focus": "生命週期、表單及路由",
       "action": "串聯相關練習、具名參考來源",
       "sourceIds": "S009 S011 S019 S021 R13 R16",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -684,7 +684,7 @@
       "focus": "base href、靜態檔與重新整理",
       "action": "串聯相關練習",
       "sourceIds": "S006 S029 S349",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -748,7 +748,7 @@
       "focus": "依功能分組與共用邊界",
       "action": "串聯相關練習",
       "sourceIds": "S020 S027",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -1006,7 +1006,7 @@
       "focus": "Canvas 尺寸與跨來源圖片",
       "action": "串聯相關練習",
       "sourceIds": "S067 S075",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -1067,7 +1067,7 @@
       "focus": "JavaCompile 和 Javadoc 編碼",
       "action": "補充編譯與 Javadoc 的官方編碼選項",
       "sourceIds": "S125 S126",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -1129,7 +1129,7 @@
       "focus": "啟動、記錄及容器狀態",
       "action": "串聯相關練習",
       "sourceIds": "S098 S106",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -1200,7 +1200,7 @@
       "focus": "Compose 網路與服務就緒條件",
       "action": "串聯相關練習",
       "sourceIds": "S095 S096 S108",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -1268,7 +1268,7 @@
       "focus": "建置上下文與快取",
       "action": "串聯相關練習",
       "sourceIds": "S093 S094 S109",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -1406,7 +1406,7 @@
       "focus": "掛載類型與還原條件",
       "action": "串聯相關練習、具名參考來源",
       "sourceIds": "S101 S102 S103 R01 R07 R25 R26 R39",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -1667,7 +1667,7 @@
       "focus": "工作區、檔案和建置編碼",
       "action": "補上有效的文字編碼文件",
       "sourceIds": "S184 S242 S279",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -1728,7 +1728,7 @@
       "focus": "JUnit Jupiter 與 Maven 設定",
       "action": "串聯相關練習",
       "sourceIds": "S248 S280",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -1791,7 +1791,7 @@
       "focus": "目標提交、差異與空白路徑",
       "action": "串聯相關練習",
       "sourceIds": "S189 S191",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -1859,7 +1859,7 @@
       "focus": "fetch、快轉、合併順序",
       "action": "串聯相關練習",
       "sourceIds": "S192 S193 S194",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -1987,7 +1987,7 @@
       "focus": "Conventional Commits 格式",
       "action": "串聯相關練習",
       "sourceIds": "S190 S398",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -2056,7 +2056,7 @@
       "focus": "stash 還原、衝突處理與中止",
       "action": "串聯相關練習",
       "sourceIds": "S192 S195 S199",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -2129,7 +2129,7 @@
       "focus": "遠端、忽略與回復操作",
       "action": "將未具名的第 1 篇換成明確連結",
       "sourceIds": "S196 S197 S198 S202",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -2197,7 +2197,7 @@
       "focus": "HTTPS 權杖與 SSH 選擇",
       "action": "串聯相關練習",
       "sourceIds": "S118 S124 S201",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -2266,7 +2266,7 @@
       "focus": "本站 Chroma 與選用 Prism",
       "action": "辨識 RPG 版面與舊 NexT 的差異",
       "sourceIds": "S234 S235 S305",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -2336,7 +2336,7 @@
       "focus": "留言板識別碼與文章按需載入",
       "action": "說明文章與留言板的識別碼差異",
       "sourceIds": "S232 S239 S240",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -2404,7 +2404,7 @@
       "focus": "Hugo 預覽條件與 GA4 載入",
       "action": "區分 Hugo 預覽和靜態正式產物",
       "sourceIds": "S088 S232 S344",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -2483,7 +2483,7 @@
       "focus": "新文章欄位、搜尋索引與資源",
       "action": "移除首次發布範例中的 lastmod、具名參考來源",
       "sourceIds": "S216 S230 S233 S236 S237 R20",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -2543,7 +2543,7 @@
       "focus": "HikariCP 連線池等待逾時",
       "action": "釐清 H2 模擬限制",
       "sourceIds": "S207",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -2624,7 +2624,7 @@
       "focus": "heap 診斷範圍與 JVM 參數",
       "action": "整理 Java 先備條件與系列導覽",
       "sourceIds": "S140 S145 S149 S154",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -2706,7 +2706,7 @@
       "focus": "Locale、格式化與捨入",
       "action": "以捨入練習取代誤植的連線池說明",
       "sourceIds": "S139 S146 S147 S148",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -2780,7 +2780,7 @@
       "focus": "編譯與執行期錯誤",
       "action": "整理 Java 先備條件與系列導覽",
       "sourceIds": "S053 S141 S150",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -2859,7 +2859,7 @@
       "focus": "JDK 25 安裝與版本辨識",
       "action": "移除要求先讀自己的先備條件",
       "sourceIds": "S141 S142 S150 S151",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -2938,7 +2938,7 @@
       "focus": "入口類別與編譯",
       "action": "整理 Java 先備條件與系列導覽",
       "sourceIds": "S140 S141 S149 S150",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -3014,7 +3014,7 @@
       "focus": "基本型別與預設值",
       "action": "修復指向首頁的 JLS 連結",
       "sourceIds": "S144 S153 S159",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -3095,7 +3095,7 @@
       "focus": "作用域與明確賦值",
       "action": "修復指向首頁的 JLS 連結",
       "sourceIds": "S143 S152 S155 S160",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -3160,7 +3160,7 @@
       "focus": "介面、繼承與覆寫",
       "action": "整理 Java 先備條件與系列導覽",
       "sourceIds": "S156 S158",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -3221,7 +3221,7 @@
       "focus": "派發與多載的差別",
       "action": "以派發練習取代誤植的連線池說明",
       "sourceIds": "S157",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -3289,7 +3289,7 @@
       "focus": "HEIC 轉檔及 URL 釋放",
       "action": "校訂繁中用語與排版",
       "sourceIds": "S005 S070 S204",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -3350,7 +3350,7 @@
       "focus": "列印樣式與觸發",
       "action": "校訂繁中用語與排版",
       "sourceIds": "S072 S074",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -3519,7 +3519,7 @@
       "focus": "媒體查詢與事件",
       "action": "串聯相關練習",
       "sourceIds": "S071 S073 S079",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -3731,7 +3731,7 @@
       "focus": "舊版 EFAK、KRaft 與 listeners",
       "action": "區分 Kafka 4.0 與舊設定",
       "sourceIds": "S219 S249 S250 S407",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -3864,7 +3864,7 @@
       "focus": "路徑、複製與檔案權限",
       "action": "串聯相關練習",
       "sourceIds": "S401 S402",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -3925,7 +3925,7 @@
       "focus": "監聽埠與防火牆區域",
       "action": "串聯相關練習、具名參考來源",
       "sourceIds": "S187 S276 R40",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -3995,7 +3995,7 @@
       "focus": "IP 位址、子網路與 CIDR",
       "action": "串聯相關練習、具名參考來源",
       "sourceIds": "S161 S418 S422 R03 R04 R42 R47",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -4105,7 +4105,7 @@
       "focus": "TLS 握手、憑證與協定差異",
       "action": "串聯相關練習、具名參考來源",
       "sourceIds": "S137 S421 S423 S425 R22 R23 R36 R37 R41",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -4166,7 +4166,7 @@
       "focus": "Local Overrides 與回應覆寫",
       "action": "串聯相關練習、具名參考來源",
       "sourceIds": "S058 S059 R14",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -4227,7 +4227,7 @@
       "focus": "名稱解析與 hosts 優先順序",
       "action": "串聯相關練習、具名參考來源",
       "sourceIds": "S162 S264 R10",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -4363,7 +4363,7 @@
       "focus": "DNS、TCP 與應用層排錯",
       "action": "串聯相關練習、具名參考來源",
       "sourceIds": "S255 S266 S267 R28",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -4442,11 +4442,11 @@
       "focus": "Windows Nginx 路徑與代理",
       "action": "串聯相關練習、具名參考來源",
       "sourceIds": "S286 S288 S289 R11",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/FTPvsFTPSvsSFTP.md",
+    "path": "content/post/network/FTPvsFTPSvsSFTP.md",
     "title": "FTP、FTPS 與 SFTP：協定和連線埠差異",
     "originalDraft": true,
     "originalDate": "2023-07-27T18:55:20Z",
@@ -4510,11 +4510,11 @@
       "focus": "FTP、FTPS、SFTP 及被動模式",
       "action": "串聯相關練習",
       "sourceIds": "S275 S420 S427",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/HighAvailability.md",
+    "path": "content/post/system-design/HighAvailability.md",
     "title": "高可用性架構：Active-Active、備援與故障測試",
     "originalDraft": false,
     "originalDate": "2021-04-18T15:42:33+08:00",
@@ -4582,11 +4582,11 @@
       "focus": "故障範圍與復原指標",
       "action": "串聯相關練習",
       "sourceIds": "S090 S257 S342",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/Java技術人員技能.md",
+    "path": "content/post/java/Java技術人員技能.md",
     "title": "Java 工程師學習地圖：基礎、交付與架構能力",
     "originalDraft": false,
     "originalDate": "2021-03-15T09:33:44+08:00",
@@ -4655,11 +4655,11 @@
       "focus": "學習順序及可驗收成果",
       "action": "串聯相關練習",
       "sourceIds": "S052 S127 S306 S339",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/Markdown.md",
+    "path": "content/post/markdown/Markdown.md",
     "title": "Markdown 筆記：語法、程式碼與 Hugo 差異",
     "originalDraft": false,
     "originalDate": "2020-11-06T22:22:00+08:00",
@@ -4725,11 +4725,11 @@
       "focus": "Markdown 方言與 Goldmark",
       "action": "串聯相關練習",
       "sourceIds": "S228 S231 S336",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/SA.md",
+    "path": "content/post/system-design/SA.md",
     "title": "系統分析 SA：釐清需求與可驗收規格",
     "originalDraft": false,
     "originalDate": "2021-03-15T09:34:44+08:00",
@@ -4784,11 +4784,11 @@
       "focus": "需求範圍及驗收條件",
       "action": "釐清排除項目並銜接原型試驗",
       "sourceIds": "S333 S403",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/ask-questions.md",
+    "path": "content/post/resources/ask-questions.md",
     "title": "技術提問：重現步驟、預期結果與診斷證據",
     "originalDraft": false,
     "originalDate": "2023-06-30T07:38:52+08:00",
@@ -4845,11 +4845,11 @@
       "focus": "最小重現與去識別化",
       "action": "串聯相關練習",
       "sourceIds": "S001 S343",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/book.md",
+    "path": "content/post/resources/book.md",
     "title": "技術閱讀清單：Spring、全端與 JavaScript 的選讀方式",
     "originalDraft": true,
     "originalDate": "2021-03-15T10:02:31+08:00",
@@ -4918,11 +4918,11 @@
       "focus": "書目、版次及原教材入口",
       "action": "對齊選書摘要與書目內容、具名參考來源",
       "sourceIds": "S185 S408 S409 S429 R12 R15 R30 R31 R33 R43 R44 R45 R46",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/mongodb_install.md",
+    "path": "content/post/database/mongodb/mongodb_install.md",
     "title": "Windows MongoDB：免安裝配置與 mongosh 確認",
     "originalDraft": false,
     "originalDate": "2023-07-30T22:37:01+08:00",
@@ -4989,11 +4989,11 @@
       "focus": "MongoDB 版本與 mongosh",
       "action": "校訂繁中用語與排版",
       "sourceIds": "S415 S416 S417",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/vagrant.md",
+    "path": "content/post/devops/vagrant.md",
     "title": "Vagrant：VM 生命週期、SSH 與共享檔案",
     "originalDraft": false,
     "originalDate": "2021-03-03T13:45:46+08:00",
@@ -5064,11 +5064,11 @@
       "focus": "Vagrant、Box 與共享資料",
       "action": "串聯相關練習",
       "sourceIds": "S060 S061 S062 S063",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/windows_裝機必裝.md",
+    "path": "content/post/windows/windows_裝機必裝.md",
     "title": "Windows 開發工具清單：用途與安裝後檢查",
     "originalDraft": false,
     "originalDate": "2021-10-06T09:12:56+08:00",
@@ -5137,11 +5137,11 @@
       "focus": "開發工具取得管道",
       "action": "串聯相關練習、具名參考來源",
       "sourceIds": "S045 S203 S269 S431 R17",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/使用notepad指令救援資料.md",
+    "path": "content/post/windows/使用notepad指令救援資料.md",
     "title": "Windows 修復環境複製資料：Notepad 與磁碟辨識",
     "originalDraft": false,
     "originalDate": "2021-03-15T09:50:02+08:00",
@@ -5196,11 +5196,11 @@
       "focus": "WinRE 與加密磁碟限制",
       "action": "釐清避免覆蓋原始檔的操作",
       "sourceIds": "S265 S270",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/前後端分離.md",
+    "path": "content/post/software-design/前後端分離.md",
     "title": "前後端分離：API 契約、部署與成本",
     "originalDraft": false,
     "originalDate": "2021-03-03T13:45:46+08:00",
@@ -5262,11 +5262,11 @@
       "focus": "API 契約、CORS 與部署",
       "action": "修正水平擴充用語",
       "sourceIds": "S080 S337 S424",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/名詞.md",
+    "path": "content/post/network/名詞.md",
     "title": "軟體與網路名詞：NAT、代理、加密與認證",
     "originalDraft": false,
     "originalDate": "2021-02-27T10:54:25+08:00",
@@ -5343,11 +5343,11 @@
       "focus": "NAT、加密、雜湊與簽章",
       "action": "校訂繁中用語與排版",
       "sourceIds": "S136 S419 S423 S426",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/寫程式API文件的工具.md",
+    "path": "content/post/developer-tools/寫程式API文件的工具.md",
     "title": "API 文件工具：OpenAPI、Slate 與 apiDoc 的選擇",
     "originalDraft": false,
     "originalDate": "2021-07-20T06:49:34+08:00",
@@ -5424,7 +5424,7 @@
     }
   },
   {
-    "path": "content/post/other/畫流程圖的工具.md",
+    "path": "content/post/developer-tools/畫流程圖的工具.md",
     "title": "Mermaid 筆記：流程圖語法、驗證與匯出",
     "originalDraft": true,
     "originalDate": "2023-07-16T11:37:44+08:00",
@@ -5506,11 +5506,11 @@
       "focus": "流程圖節點與渲染",
       "action": "保留原文",
       "sourceIds": "S281 S282 S283 S400",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/算錢用浮點，遲早被人扁.md",
+    "path": "content/post/javascript/算錢用浮點，遲早被人扁.md",
     "title": "金額計算與浮點誤差：整數單位、Decimal 與捨入",
     "originalDraft": false,
     "originalDate": "2021-03-22T11:14:01+08:00",
@@ -5579,7 +5579,7 @@
     }
   },
   {
-    "path": "content/post/redis/redis-Install.md",
+    "path": "content/post/database/redis/redis-Install.md",
     "title": "Redis 安裝：本機 Docker 與平臺選擇",
     "originalDraft": false,
     "originalDate": "2020-05-20T10:11:13+08:00",
@@ -5639,11 +5639,11 @@
       "focus": "容器連接埠、資料與清理順序",
       "action": "保留容器到下一篇練習結束、具名參考來源",
       "sourceIds": "S312 S313 R18",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/redis/redis-command.md",
+    "path": "content/post/database/redis/redis-command.md",
     "title": "Redis 指令：鍵值、到期與資料結構",
     "originalDraft": true,
     "originalDate": "2021-04-06T10:15:58+08:00",
@@ -5705,11 +5705,11 @@
       "focus": "鍵值、TTL 與 SCAN 游標",
       "action": "補上安裝、退出與清理順序",
       "sourceIds": "S307 S308 S309",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/redis/redis-config.md",
+    "path": "content/post/database/redis/redis-config.md",
     "title": "Redis 設定：監聽、記憶體與持久化",
     "originalDraft": true,
     "originalDate": "2021-04-06T10:22:06+08:00",
@@ -5771,7 +5771,7 @@
       "focus": "原生配置、記憶體與持久化",
       "action": "區分 Docker 與原生程序的埠號",
       "sourceIds": "S311 S314 S315",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -5837,7 +5837,7 @@
       "focus": "JNDI 與 JVM 環境設定",
       "action": "校訂繁中用語與排版",
       "sourceIds": "S206 S346 S350",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -5969,7 +5969,7 @@
     }
   },
   {
-    "path": "content/post/spring-boot/spring-boot-Swagger2.md",
+    "path": "content/post/spring/boot/spring-boot-Swagger2.md",
     "title": "Spring Boot API 文件：Swagger 2 歷史整合與 OpenAPI 3",
     "originalDraft": true,
     "originalDate": "2020-07-03T16:01:24+08:00",
@@ -6044,7 +6044,7 @@
     }
   },
   {
-    "path": "content/post/spring-boot/spring-boot-active-profile.md",
+    "path": "content/post/spring/boot/spring-boot-active-profile.md",
     "title": "Spring Profile 與 Maven Profile：執行期和建置期",
     "originalDraft": true,
     "originalDate": "2023-07-06T11:48:00Z",
@@ -6121,11 +6121,11 @@
       "focus": "代理交易與回滾",
       "action": "簡化共用先備條件",
       "sourceIds": "S166 S167 S277",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/spring-boot/spring-boot-conditionalOnProperty.md",
+    "path": "content/post/spring/boot/spring-boot-conditionalOnProperty.md",
     "title": "ConditionalOnProperty：條件式 Bean 與測試",
     "originalDraft": true,
     "originalDate": "2021-02-03T11:41:55+08:00",
@@ -6191,11 +6191,11 @@
       "focus": "文件端點與 Spring Boot 相容性",
       "action": "合併重複的先備說明、具名參考來源",
       "sourceIds": "S164 S165 R08 R32 R34 R35",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/spring-boot/spring-boot-interview.md",
+    "path": "content/post/spring/boot/spring-boot-interview.md",
     "title": "Spring Boot 核心觀念：自動配置、設定與可驗證回答",
     "originalDraft": false,
     "originalDate": "2021-03-16T13:17:45+08:00",
@@ -6302,11 +6302,11 @@
       "focus": "建置期與執行期設定",
       "action": "連至 Profile、JPA 與 API 文件",
       "sourceIds": "S166 S168 S169 S170 S246 S278",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/spring-cloud/spring-cloud-Eureka.md",
+    "path": "content/post/spring/cloud/spring-cloud-Eureka.md",
     "title": "Spring Cloud Eureka：服務註冊與健康確認",
     "originalDraft": true,
     "originalDate": "2021-03-04T09:48:06+08:00",
@@ -6362,11 +6362,11 @@
       "focus": "條件屬性與測試分支",
       "action": "標示 2025.0 維護狀態、具名參考來源",
       "sourceIds": "S177 S340 R05",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/spring-cloud/spring-cloud-Gateway.md",
+    "path": "content/post/spring/cloud/spring-cloud-Gateway.md",
     "title": "Spring Cloud Gateway：路由、過濾與 Actuator 邊界",
     "originalDraft": false,
     "originalDate": "2021-04-12T14:08:40+08:00",
@@ -6534,7 +6534,7 @@
       "focus": "Eureka 舊組合與支援狀態",
       "action": "簡化共用先備條件",
       "sourceIds": "S178 S179 S180",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -6613,11 +6613,11 @@
       "focus": "Gateway 路由、Actuator 與支援狀態",
       "action": "簡化共用先備條件",
       "sourceIds": "S181 S182 S245",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/sql/sql-command.md",
+    "path": "content/post/database/sql/sql-command.md",
     "title": "SQL Server T-SQL：建表、修改欄位與交易練習",
     "originalDraft": false,
     "originalDate": "2021-03-15T09:31:14+08:00",
@@ -6682,11 +6682,11 @@
       "focus": "暫存表與交易回復",
       "action": "校訂繁中用語與排版",
       "sourceIds": "S258 S259 S261",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/sql/sql-server.md",
+    "path": "content/post/database/sql/sql-server.md",
     "title": "SQL Server 許可權：Login、User 與最小角色",
     "originalDraft": false,
     "originalDate": "2021-08-02T22:03:19+08:00",
@@ -6755,7 +6755,7 @@
       "focus": "Login、User 與資料庫角色",
       "action": "串聯相關練習",
       "sourceIds": "S256 S260 S262 S263",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -6826,7 +6826,7 @@
       "focus": "SSH 連線與遠端目錄",
       "action": "串聯相關練習",
       "sourceIds": "S043 S044 S062",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -6892,7 +6892,7 @@
       "focus": "學習路線與共用練習環境",
       "action": "依五階段重建 29 個主題的目錄",
       "sourceIds": "S354 S385 S390",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -6951,7 +6951,7 @@
       "focus": "宣告式畫面與第一個元件",
       "action": "整合重複的上一章與目錄連結",
       "sourceIds": "S359 S384",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -7017,7 +7017,7 @@
       "focus": "模板語法、表單與條件渲染",
       "action": "保留原文",
       "sourceIds": "S375 S376 S381",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -7137,7 +7137,7 @@
       "focus": "ref、reactive 與模板引用",
       "action": "保留原文",
       "sourceIds": "S362 S379 S380",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -7189,7 +7189,7 @@
       "focus": "watch 與副作用清理",
       "action": "保留原文",
       "sourceIds": "S382",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -7363,7 +7363,7 @@
       "focus": "進階響應式、唯讀資料與插槽",
       "action": "保留原文",
       "sourceIds": "S361 S371",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -7429,7 +7429,7 @@
       "focus": "元件拆分、props 與事件",
       "action": "更新跨章引用",
       "sourceIds": "S368 S369 S373",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -7488,7 +7488,7 @@
       "focus": "Composition API 的組織方式",
       "action": "保留原文",
       "sourceIds": "S363 S383",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -7554,7 +7554,7 @@
       "focus": "元件通訊與 Pinia 的分工",
       "action": "更新跨章引用",
       "sourceIds": "S300 S303 S368",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -7620,7 +7620,7 @@
       "focus": "attrs、公開方法與依賴注入",
       "action": "保留原文",
       "sourceIds": "S367 S370 S380",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -7686,7 +7686,7 @@
       "focus": "v-model、自訂指令與衍生資料",
       "action": "更新跨章引用",
       "sourceIds": "S372 S374 S387",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -7758,7 +7758,7 @@
       "focus": "路由的角色與網址對映、建立可運作的路由骨架",
       "action": "合併路由概念和可操作骨架",
       "sourceIds": "S317 S323 S332",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -7826,7 +7826,7 @@
       "focus": "匹配、重新導向與找不到頁面",
       "action": "更新章次與導覽",
       "sourceIds": "S322 S330 S331",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -7885,7 +7885,7 @@
       "focus": "to 的字串與物件寫法",
       "action": "更新章次與導覽",
       "sourceIds": "S325 S326",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -7951,7 +7951,7 @@
       "focus": "history、hash 與部署基底",
       "action": "更新章次與導覽",
       "sourceIds": "S287 S324 S357",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -8246,7 +8246,7 @@
       "focus": "replace 與瀏覽器歷史、程式導航與失敗處理",
       "action": "合併兩種導航實驗並說明失敗處理",
       "sourceIds": "S320 S326 S327",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -8305,7 +8305,7 @@
       "focus": "守衛、延遲載入與導航測試",
       "action": "更新章次與導覽",
       "sourceIds": "S319 S321",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -8371,7 +8371,7 @@
       "focus": "Pinia 狀態、getter 與非同步 action",
       "action": "更新章次與導覽",
       "sourceIds": "S301 S302 S303",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -8437,7 +8437,7 @@
       "focus": "Vuex 4 與既有狀態管理維護",
       "action": "更新章次與導覽",
       "sourceIds": "S299 S391 S392",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -8510,7 +8510,7 @@
       "focus": "Vite 建置、環境變數與資源路徑",
       "action": "更新章次與導覽",
       "sourceIds": "S353 S354 S356 S358",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -8569,7 +8569,7 @@
       "focus": "Transition 與列表動畫",
       "action": "更新章次與導覽",
       "sourceIds": "S365 S366",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -8635,7 +8635,7 @@
       "focus": "SSR 的伺服器邊界與最小範例",
       "action": "修正文字節點與 SSR 用語",
       "sourceIds": "S291 S364 S388",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -8701,7 +8701,7 @@
       "focus": "電影目錄實作與本地模擬資料",
       "action": "更新章次與導覽",
       "sourceIds": "S066 S355 S377",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -8750,7 +8750,7 @@
       "focus": "權重邊界、無效值與單次抽取",
       "action": "修正每次比較都重抽的測試，保留影片原文",
       "sourceIds": "S035 S238 S247 S274 S290 S310 S316 S434",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -8798,11 +8798,11 @@
       "focus": "SOLID 原則與範例輸出",
       "action": "串聯相關練習",
       "sourceIds": "S004 S032 S033 S034 S335 S399 S433",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/ai-skills-directories.md",
+    "path": "content/post/ai/ai-skills-directories.md",
     "title": "AI Skills",
     "originalDraft": false,
     "originalDate": "2026-10-25T00:17:31+08:00",
@@ -8848,11 +8848,11 @@
       "focus": "Agent Skills 規格、四個目錄及 Rules 邊界",
       "action": "保留原稿，補充文件搬遷與技能清單",
       "sourceIds": "S003 S037 S039 S040 S049 S050 S089 S091 S092 S112 S135 S251",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/obsidian-pele.md",
+    "path": "content/post/obsidian/obsidian-pele.md",
     "title": "Pele 使用筆記：在 Obsidian 顯示 Mermaid 圖表",
     "originalDraft": false,
     "originalDate": "2026-10-26T22:03:30+08:00",
@@ -8950,7 +8950,7 @@
       "focus": "Pele 渲染與原始碼退路",
       "action": "保留原文",
       "sourceIds": "S217 S243 S292 S295 S296 S297 S298 S432",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -8969,7 +8969,7 @@
       "https://docs.npmjs.com/cli/v11/commands/npm-install/",
       "https://docs.npmjs.com/cli/v11/commands/npm-ci/"
     ],
-    "verification": "npm 11.20.0 對臨時 loopback registry 執行真實 npm install／ci；核對預設 false、專案設定、移除既有 registry resolved、保留 version／integrity、直接 tarball URL 保留來源、改用新 registry 安裝且不改鎖檔，以及錯誤雜湊以 EINTEGRITY 失敗。改回 false 不保證補回既有 resolved。結果見 docs/verification/npm-omit-lockfile-results-2026-10-30.json；網站基準與各步日誌見 docs/harness/2026-10-30-npm-omit-lockfile-registry-resolved.md。未測公司代理、認證、Git 依賴、其他 npm 版本或安裝效能；未重跑其他技術教學。 2026-12-18：Node 26.13、npm 11.20，23 個套件版本與完整性相同，省略 Vue resolved 後 npm ci 成功。",
+    "verification": "npm 11.20.0 對臨時 loopback registry 執行真實 npm install／ci；核對預設 false、專案設定、移除既有 registry resolved、保留 version／integrity、直接 tarball URL 保留來源、改用新 registry 安裝且不改鎖檔，以及錯誤雜湊以 EINTEGRITY 失敗。改回 false 不保證補回既有 resolved。結果見 docs/verification/reports/npm-omit-lockfile-results-2026-10-30.json；網站基準與各步日誌見 docs/harness/2026-10-30-npm-omit-lockfile-registry-resolved.md。未測公司代理、認證、Git 依賴、其他 npm 版本或安裝效能；未重跑其他技術教學。 2026-12-18：Node 26.13、npm 11.20，23 個套件版本與完整性相同，省略 Vue resolved 後 npm ci 成功。",
     "status": "complete",
     "published": true,
     "verificationType": "local-npm-and-documentation",
@@ -9026,11 +9026,11 @@
       "focus": "npm 鎖檔的 resolved 與 integrity",
       "action": "保留原文",
       "sourceIds": "S129 S131 S132 S133 S134",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/ai-skills-list.md",
+    "path": "content/post/ai/ai-skills-list.md",
     "title": "AI Skills 清單：自製技能與工作流收藏",
     "originalDraft": false,
     "originalDate": "2026-10-31T00:28:15+08:00",
@@ -9043,7 +9043,7 @@
       "https://github.com/unclebob/ub-mode/blob/master/README.md",
       "https://github.com/cursor/plugins/blob/main/pstack/README.md"
     ],
-    "verification": "上游文件與本機專案內容查核，完整來源 Git blob SHA 見 docs/verification/ai-skills-sources-2026-10-31.json；來源／生成內容案例、網站基準與實際瀏覽器結果見 docs/harness/2026-10-31-ai-skills-collection.md。未安裝或試用外部技能、外掛及品質工具，文件查核不代表產品功能實測。 2026-12-18：專案入口與站內互連，未試用外部技能。",
+    "verification": "上游文件與本機專案內容查核，完整來源 Git blob SHA 見 docs/verification/reports/ai-skills-sources-2026-10-31.json；來源／生成內容案例、網站基準與實際瀏覽器結果見 docs/harness/2026-10-31-ai-skills-collection.md。未安裝或試用外部技能、外掛及品質工具，文件查核不代表產品功能實測。 2026-12-18：專案入口與站內互連，未試用外部技能。",
     "status": "complete",
     "published": true,
     "verificationType": "documentation",
@@ -9083,11 +9083,11 @@
       "focus": "自製技能與兩個外部收藏的來源",
       "action": "串聯相關練習",
       "sourceIds": "S208 S214 S225",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/ub-mode-guide.md",
+    "path": "content/post/ai/ub-mode-guide.md",
     "title": "ub-mode 使用指南：TDD、重構與品質檢查",
     "originalDraft": false,
     "originalDate": "2026-10-31T00:28:15+08:00",
@@ -9102,7 +9102,7 @@
       "https://github.com/unclebob/dryer/blob/master/README.md",
       "https://github.com/unclebob/mutator/blob/main/README.md"
     ],
-    "verification": "上游文件與本機專案內容查核，完整來源 Git blob SHA 見 docs/verification/ai-skills-sources-2026-10-31.json；來源／生成內容案例、網站基準與實際瀏覽器結果見 docs/harness/2026-10-31-ai-skills-collection.md。未安裝或試用外部技能、外掛及品質工具，文件查核不代表產品功能實測。 2026-12-18：安裝複製腳本五種情境通過，未執行上游品質工具。",
+    "verification": "上游文件與本機專案內容查核，完整來源 Git blob SHA 見 docs/verification/reports/ai-skills-sources-2026-10-31.json；來源／生成內容案例、網站基準與實際瀏覽器結果見 docs/harness/2026-10-31-ai-skills-collection.md。未安裝或試用外部技能、外掛及品質工具，文件查核不代表產品功能實測。 2026-12-18：安裝複製腳本五種情境通過，未執行上游品質工具。",
     "status": "complete",
     "published": true,
     "verificationType": "documentation",
@@ -9169,11 +9169,11 @@
       "focus": "TDD、品質工具及安裝複製行為",
       "action": "保留原文",
       "sourceIds": "S222 S223 S224 S225 S226",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/pstack-guide.md",
+    "path": "content/post/ai/pstack-guide.md",
     "title": "pstack 使用指南：從任務規劃到開發與驗證",
     "originalDraft": false,
     "originalDate": "2026-10-31T00:28:15+08:00",
@@ -9189,7 +9189,7 @@
       "https://github.com/cursor/plugins/blob/main/pstack/docs/harness/claude-code.md",
       "https://github.com/cursor/plugins/blob/main/pstack/README.md"
     ],
-    "verification": "上游文件與本機專案內容查核，完整來源 Git blob SHA 見 docs/verification/ai-skills-sources-2026-10-31.json；來源／生成內容案例、網站基準與實際瀏覽器結果見 docs/harness/2026-10-31-ai-skills-collection.md。未安裝或試用外部技能、外掛及品質工具，文件查核不代表產品功能實測。 2026-12-18：上游文件核對，未執行外掛。",
+    "verification": "上游文件與本機專案內容查核，完整來源 Git blob SHA 見 docs/verification/reports/ai-skills-sources-2026-10-31.json；來源／生成內容案例、網站基準與實際瀏覽器結果見 docs/harness/2026-10-31-ai-skills-collection.md。未安裝或試用外部技能、外掛及品質工具，文件查核不代表產品功能實測。 2026-12-18：上游文件核對，未執行外掛。",
     "status": "complete",
     "published": true,
     "verificationType": "documentation",
@@ -9265,7 +9265,7 @@
       "focus": "上游工作流、安裝與驗收條件",
       "action": "保留原文",
       "sourceIds": "S208 S209 S210 S211 S212 S213",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -9300,7 +9300,7 @@
       "focus": "原型試驗、影片及引用來源",
       "action": "保留原文",
       "sourceIds": "S435",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
@@ -9347,11 +9347,11 @@
       "focus": "GitHub 與 GitLab 範本和錨點",
       "action": "串聯相關練習",
       "sourceIds": "S110 S111 S114 S115 S116 S117 S119 S120 S121 S122 S123 S227 S229",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/frontend-ai-workspace.md",
+    "path": "content/post/ai/frontend-ai-workspace.md",
     "title": "AI 專案目錄",
     "originalDraft": false,
     "originalDate": "2026-11-20T00:00:00+08:00",
@@ -9380,11 +9380,11 @@
       "focus": "專案指令、技能及文件分工",
       "action": "串聯相關練習",
       "sourceIds": "S038 S040 S041 S042 S046 S087 S113 S293 S389 S395",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   },
   {
-    "path": "content/post/other/developer-bookmarks.md",
+    "path": "content/post/resources/developer-bookmarks.md",
     "title": "關注網站",
     "originalDraft": false,
     "originalDate": "2026-12-08T00:00:00+08:00",
@@ -9425,7 +9425,7 @@
     }
   },
   {
-    "path": "content/post/muse-ideas.md",
+    "path": "content/post/ai/muse-ideas.md",
     "title": "Muse 應用",
     "lastmod": "2026-12-16",
     "originalDraft": false,
@@ -9582,7 +9582,7 @@
       "focus": "Muse 隱私、空間與提醒入口",
       "action": "保留原文",
       "sourceIds": "S036 S183 S215 S285 S410 S411 S412 S413 S414 S428",
-      "evidence": "docs/verification/2026-12-18-articles.md"
+      "evidence": "docs/verification/reports/2026-12-18-articles.md"
     }
   }
 ]

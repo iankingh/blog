@@ -96,16 +96,16 @@ params:
   mainSections: ["post"]
   author: Ian Huang
   description: "我是 Ian，全端工程師、AI 規劃師。這裡記錄全端開發、AI 規劃、解題實作與持續學習。"
-  sharingImage: images/ian-java-share.png
+  sharingImage: images/site/ian-java-share.png
   keywords: Programmer & Architect,程式師,架構師,個人,筆記,技術
   favicon:
-    svg: /imgs/icons/rpg-compass.svg
-    icon: /imgs/icons/rpg-compass.ico
-    small: /imgs/icons/rpg-compass-16.png
-    medium: /imgs/icons/rpg-compass-32.png
-    appleTouchIcon: /imgs/icons/rpg-compass-180.png
+    svg: /images/icons/rpg-compass.svg
+    icon: /images/icons/rpg-compass.ico
+    small: /images/icons/rpg-compass-16.png
+    medium: /images/icons/rpg-compass-32.png
+    appleTouchIcon: /images/icons/rpg-compass-180.png
   avatar:
-    url: imgs/author.png
+    url: images/site/author.png
   creativeCommons:
     post: true
   openGraph:
@@ -126,3 +126,14 @@ params:
 services:
   disqus:
     shortname: https-iankingh-github-io
+
+# 本機預覽與發布都排除 Finder 產生的中繼資料。
+module:
+  mounts:
+    - source: static
+      target: static
+      files:
+        - "! .DS_Store"
+        - "! **/.DS_Store"
+        - "! ._*"
+        - "! **/._*"

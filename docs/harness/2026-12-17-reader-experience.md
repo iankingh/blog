@@ -18,6 +18,6 @@
 
 ## 當前狀態與交班
 
-- 完成本機建置與驗收。暫存證據目錄 `blog-reader.52pRkqoQ` 內的 `after-ui/report.json` 與 `after-ui/logs/` 記錄網站修改後的測試，`browser.json`、`home390.png`、`pinned.png` 與 `more.png` 保存瀏覽器量測和畫面。網站內的 [首頁截圖](../../static/images/site-home.png) 隨作品頁保留。
+- 完成本機建置與驗收。暫存證據目錄 `blog-reader.52pRkqoQ` 內的 `after-ui/report.json` 與 `after-ui/logs/` 記錄網站修改後的測試，`browser.json`、`home390.png`、`pinned.png` 與 `more.png` 保存瀏覽器量測和畫面。網站內的 [首頁截圖](../../static/images/site/site-home.png) 隨作品頁保留。
 - 先前使用系統版 Hugo 與 Node 未符合專案的版本檢查，改用已核對 SHA-256 的官方指定版本。瀏覽器首次比對選單文字時把圖示旁的空白算入名稱，調整為忽略前後空白後重新確認導覽與目標頁。
 - 本輪修訂導言與摘要會影響最近更新排序。未重跑技術教學、未以 iOS Safari 或實體手機測試，未發布或部署。後續若要發布，需一併核對尚未追蹤的書籤文章與既有未提交調整。

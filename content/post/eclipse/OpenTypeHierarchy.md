@@ -21,7 +21,7 @@ lastmod: 2026-12-18T23:49:52+08:00
 
 在 Java 編輯器選取 class 或 interface 名稱，右鍵選 Open Type Hierarchy，預設 F4；也可由 Navigate 選單進入。Hierarchy 視窗可切換完整、父型別或子型別階層，點選階層中的項目即可開啟對應的原始碼。方法選取可搭配階層檢視檢查覆寫，但查「誰呼叫此方法」要用 Call Hierarchy，不是 Type Hierarchy。
 
-![Eclipse Type Hierarchy 的型別階層視窗](/images/eclipse/OpenTypeHierarchy.png)
+![Eclipse Type Hierarchy 的型別階層視窗](/images/posts/eclipse/OpenTypeHierarchy.png)
 
 ## 練習與確認
 

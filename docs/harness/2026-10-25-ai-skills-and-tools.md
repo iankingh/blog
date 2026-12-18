@@ -11,11 +11,11 @@
 
 | 案例（正常／錯誤／邊界） | 預期結果 | 實際證據 | 狀態 |
 | --- | --- | --- | --- |
-| 原文完整匯入 | 標題、正文、章節與範例完整，補充與原文分開 | `docs/verification/ai-skills-import-2026-10-25.json`；三個範例、全文與快照相同 | 通過 |
+| 原文完整匯入 | 標題、正文、章節與範例完整，補充與原文分開 | `docs/verification/reports/ai-skills-import-2026-10-25.json`；三個範例、全文與快照相同 | 通過 |
 | 精選順序 | 首頁三張且 Skills 第一；第二頁不顯示；Java 圖鑑保留 DecimalFormat | 瀏覽器 JSON：三張精選順序、第二頁零張精選／10 張筆記卡、Java 三筆入口 | 通過 |
 | 清理連結 | Phind 兩入口、Monica /home、Poe /ChatGPT、Felo /search 不再出現於 AI 工具文章 | 匯入檢查 JSON、瀏覽器四列工具與四筆參考入口 | 通過 |
 | 文章數邊界 | 搜尋 133 篇，首頁與筆記共 14 頁，末頁 3 篇 | 寬表格修正後網站 report：9 項通過，361 個 HTML 的連結／安全檢查通過 | 通過 |
-| 桌面／手機 | 長標題可讀，表格和程式碼可捲動，頁面不水平溢位 | `docs/verification/ai-skills-browser-2026-10-25.json`，1440／390px；手機表格實際鍵盤水平捲動 40px | 通過 |
+| 桌面／手機 | 長標題可讀，表格和程式碼可捲動，頁面不水平溢位 | `docs/verification/reports/ai-skills-browser-2026-10-25.json`，1440／390px；手機表格實際鍵盤水平捲動 40px | 通過 |
 
 網站基準：`python3 .github/scripts/verify-blog.py`。
 
@@ -30,7 +30,7 @@
 
 ## 首輪驗證與修正
 
-- `/private/tmp/blog-ai-skills-initial-20261025/report.json`：來源、搜尋互動、Python 測試、Hugo 建置與安全檢查通過；生成內容檢查失敗，不能算整輪通過。
+- `blog-ai-skills-initial-20261025/report.json`：來源、搜尋互動、Python 測試、Hugo 建置與安全檢查通過；生成內容檢查失敗，不能算整輪通過。
 - 失敗日誌為同目錄 `logs/generated-content.log`：檢核清單有 133 篇，但搜尋索引不足 133 篇。
 - 原因：新文章只填 `date: 2026-10-25`，Hugo 依預設 UTC 解讀；台灣已跨日而 UTC 尚未跨日，導致新文章被視為 future 而排除。
 - 修正：新文章 date 使用與 lastmod 相同的台灣時間戳及 `+08:00`；同步新文章 originalDate，不改站台時區、建置旗標或檢查標準。既有文章日期不變。
@@ -77,13 +77,13 @@ Monica 首頁可讀，Poe 首頁導向登入畫面；未登入或提交資料。
 
 ## 驗證證據與限制
 
-- 原文與軟連結：`docs/verification/ai-skills-import-2026-10-25.json`。
-- 瀏覽器：`docs/verification/ai-skills-browser-2026-10-25.json`；包含初始窄表格量測與修正後量測，最後採修正後的結果。
+- 原文與軟連結：`docs/verification/reports/ai-skills-import-2026-10-25.json`。
+- 瀏覽器：`docs/verification/reports/ai-skills-browser-2026-10-25.json`；包含初始窄表格量測與修正後量測，最後採修正後的結果。
 - 桌面首頁截圖：`/tmp/blog-ai-skills-home-desktop.png`；手機首頁：`/tmp/blog-ai-skills-home-mobile.png`。
 - 文章桌面／手機截圖：`/tmp/blog-ai-skills-article-desktop.png`、`/tmp/blog-ai-skills-article-mobile.png`；寬表格修正後：`/tmp/blog-ai-skills-table-desktop.png`、`/tmp/blog-ai-skills-table-mobile.png`。
 - AI 工具清單：`/tmp/blog-ai-tools-desktop.png`、`/tmp/blog-ai-tools-mobile.png`。
-- 瀏覽器前完整網站：`/private/tmp/blog-ai-skills-browser-20261025/report.json`，9 項通過且來源未變。
-- 寬表格修正後完整網站：`/private/tmp/blog-ai-skills-wide-tables-20261025/report.json`，9 項通過且來源未變；含 36 個 Python 單元測試、搜尋互動、133 篇／14 頁尾頁 3 篇及 361 個 HTML 的連結／安全檢查。
-- 文件收尾後最終命令：`python3 .github/scripts/verify-blog.py --output /tmp/blog-ai-skills-final-20261025`；以 `/private/tmp/blog-ai-skills-final-20261025/report.json` 的實際 status 與 source_unchanged 為準，不沿用先前版本的通過狀態。
+- 瀏覽器前完整網站：`blog-ai-skills-browser-20261025/report.json`，9 項通過且來源未變。
+- 寬表格修正後完整網站：`blog-ai-skills-wide-tables-20261025/report.json`，9 項通過且來源未變；含 36 個 Python 單元測試、搜尋互動、133 篇／14 頁尾頁 3 篇及 361 個 HTML 的連結／安全檢查。
+- 文件收尾後最終命令：`python3 .github/scripts/verify-blog.py --output /tmp/blog-ai-skills-final-20261025`；以 `blog-ai-skills-final-20261025/report.json` 的實際 status 與 source_unchanged 為準，不沿用先前版本的通過狀態。
 - 執行環境：Hugo Extended 0.168.0、Node 26.12.1、Python 3.13.17。部署固定 Hugo 0.167.0、.nvmrc 為 Node 24.22.1；本輪使用現有本機工具，未安裝依賴或重現這兩個 CI 固定版本，不宣稱與 CI 環境完全相同。
 - 本機靜態預覽為 `http://127.0.0.1:1316/blog/`，只綁定 loopback；初次 sandbox bind 被拒後，透過工具審批啟動成功。未開放外網、未登入第三方工具、未提交／推送／部署。

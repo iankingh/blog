@@ -52,7 +52,7 @@ routing mesh 將 published port 分派到 task，多主機要核對 overlay 和�
 
 ## 延伸閱讀
 
-- [定義高可用服務的故障測試]({{< ref "/post/other/HighAvailability.md" >}})
+- [定義高可用服務的故障測試]({{< ref "/post/system-design/HighAvailability.md" >}})
 
 ## 參考資料
 

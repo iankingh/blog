@@ -21,6 +21,6 @@
 
 - 基準為 `main` 的 `eab12d58`，開工時工作目錄乾淨。
 - `HEAD` 已追蹤的 `content/post/software-design/prototype-for-requirement-clarification 2.md` 沒有查核清單項目，正文與正式檔相同，差異是正式檔多了 `abilities` front matter。原工作目錄保留兩份檔案。
-- 驗證命令為 `python3 .github/scripts/verify-blog.py`。原工作目錄報告在 `/private/var/folders/pc/ck1ls3rd5hg6920pxlk8xgj00000gn/T/blog-harness-31tq11e3/report.json`，隔離副本報告在 `/private/tmp/blog-issue-management.ROfNdL/evidence/report.json`。
+- 驗證命令為 `python3 .github/scripts/verify-blog.py`。原工作目錄報告在 `blog-harness-31tq11e3/report.json`，隔離副本報告在 `blog-issue-management.ROfNdL/evidence/report.json`。
 - 本機使用 Hugo Extended 0.168.0，CI 固定為 0.167.0。平台步驟以公開原例與官方文件核對，遠端操作與部署未執行。
 - 後續若要推送與部署，需先處理原儲存庫的重複文章並重跑完整驗證。
