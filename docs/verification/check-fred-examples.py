@@ -43,6 +43,12 @@ def main():
         node_output = run(['node', 'weighted-draw.mjs'], work)
         if node_output != 'PASS: 機率區間與無效輸入':
             raise ValueError(f'Unexpected Node output: {node_output}')
+        # A last-bucket draw must be compared to every row without redrawing.
+        source = (work / 'weighted-draw.mjs').read_text()
+        replay = source.replace("import { randomInt } from 'node:crypto';",
+                                "let calls = 0; function randomInt(n) { calls++; return n - 1; }")
+        (work / 'single-draw.mjs').write_text(replay + '\nassert.equal(calls, 1);\n')
+        run(['node', 'single-draw.mjs'], work)
         # Enumerate the full random-index space to check the stated weights.
         with (work / 'weighted-draw.mjs').open('a') as stream:
             stream.write('\nconst counts = new Map(table.map(row => [row.prize, 0]));\n'
@@ -61,7 +67,7 @@ def main():
             'checkedAt': datetime.now(timezone.utc).isoformat(),
             'status': 'passed', 'jdk': versions,
             'node': run(['node', '--version'], work),
-            'nodeChecks': '8 boundaries, 4 invalid inputs, random selection, all 10000 indices',
+            'nodeChecks': '8 boundaries, 4 invalid inputs, single random selection, all 10000 indices',
             'nodeOutput': node_output, 'javaOutput': java_output,
             'javaClassCount': classes, 'classMajorVersion': 69,
             'javaChecks': 'two memory-store configurations, save/read, overwrite, blank id rejected',

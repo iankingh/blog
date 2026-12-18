@@ -10,20 +10,20 @@ tags:
  - "Spring Cloud"
 toc: true
 description: "在本機設定 Eureka Server 和 Client，檢查服務註冊與健康狀態，釐清服務發現和負載平衡的分工。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 在本機設定 Eureka Server 和 Client，檢查服務註冊與健康狀態，釐清服務發現和負載平衡的分工。
 
 <!--more-->
 
-適用：Spring Cloud Netflix的歷史Eureka架構；本文舊配置僅檔案查核，未架設外部註冊叢集。
+適用：Spring Cloud Netflix 的歷史 Eureka 架構；本文舊配置僅文件查核，未架設外部註冊叢集。
 
 ## 版本組合
 
-原筆記是Spring Cloud Netflix的歷史情境。可重現舊組合為Boot2.7.18、Cloud2021.0.9（已屬歷史維護線）；新系統按官方release train對應Boot的major選BOM，不任意拼湊。以下配置概念以舊組合示意，執行前需建立兩個獨立Boot專案，Java與版本遵照該組合。
+原筆記是 Spring Cloud Netflix 的歷史情境。可重現舊組合為 Boot2.7.18、Cloud2021.0.9（已屬歷史維護線）；新系統按官方 release train 對應 Boot 的 major 選 BOM，不任意拼湊。以下配置概念以舊組合示意，執行前需建立兩個獨立 Boot 專案，Java 與版本遵照該組合。
 
-pom加入Cloud BOM至dependencyManagement、版本固定2021.0.9，server依賴spring-cloud-starter-netflix-eureka-server。啟動類：
+pom 加入 Cloud BOM 至 dependencyManagement、版本固定 2021.0.9，server 依賴 spring-cloud-starter-netflix-eureka-server。啟動類：
 
 ```java
 package notes.registry;
@@ -37,7 +37,7 @@ public class RegistryApplication {
 }
 ```
 
-server的application.yml：
+server 的 application.yml：
 
 ```yaml
 server:
@@ -50,7 +50,7 @@ eureka:
 
 ## Client
 
-另一個Boot專案加入spring-cloud-starter-netflix-eureka-client與相同BOM，設定：
+另一個 Boot 專案加入 spring-cloud-starter-netflix-eureka-client 與相同 BOM，設定：
 
 ```yaml
 spring:
@@ -64,22 +64,26 @@ eureka:
       defaultZone: http://127.0.0.1:8761/eureka/
 ```
 
-先啟動server再client，瀏覽8761，應在Apps看到NOTE-SERVICE與UP。defaultZone是Map的特定key，注意大小寫。多server地址逗號分隔，但不等於已完成HA拓撲。
+先啟動 server 再 client，瀏覽 8761，應在 Apps 看到 NOTE-SERVICE 與 UP。defaultZone 是 Map 的特定 key，注意大小寫。多 server 地址逗號分隔，但不等於已完成 HA 拓撲。
 
 ## 排錯與限制
 
-client註冊有心跳與快取延遲，關掉instance後不一定立刻消失；先看client日誌、server連線與instance地址。Docker內127.0.0.1是自己，需改服務名稱。註冊中心不會自動代理HTTP，也不能提供業務授權；負載均衡client需另配。
+client 註冊有心跳與快取延遲，關掉 instance 後不一定立刻消失；先看 client 日誌、server 連線與 instance 地址。Docker 內 127.0.0.1 是自己，需改服務名稱。註冊中心不會自動代理 HTTP，也不能提供業務授權；負載均衡 client 需另配。
 
-生產註冊中心限制網路並認證，保護dashboard。Kubernetes等環境也有其他發現方式，選Eureka需考慮現有生態，而非所有微服務都必須部署。相容版本、實機啟動與故障測試範圍應獨立記錄。
+生產註冊中心限制網路並認證，保護 dashboard。Kubernetes 等環境也有其他發現方式，選 Eureka 需考慮現有生態，而非所有微服務都必須部署。相容版本、實機啟動與故障測試範圍應獨立記錄。
 
-## JDK 25 的新版路線
+## JDK 25 與既有版本的相容性
 
-若要與本系列的 JDK 25 練習一致，採 Spring Boot 3.5.16、`java.version=25`，並依官方相容表選 Spring Cloud 2025.0.x 的 BOM；此處的舊版組合不作為 JDK 25 的編譯成果。2025.0.x 是對應 Boot 3.5 的版本線，是否仍受支援須另查官方維護狀態。
+要重現本系列的 JDK 25 練習環境，可搭配 Spring Boot 3.5.16、`java.version=25` 與 Spring Cloud 2025.0.x 的 BOM。2025.0 對應 Boot 3.5，已列在官方開源支援範圍之外。新服務請先從[支援版本表](https://github.com/spring-cloud/spring-cloud-release/wiki/Supported-Versions)選擇仍受維護的組合。舊版範例沒有在 JDK 25 上執行。
 
 Eureka server／client 分別使用 `spring-cloud-starter-netflix-eureka-server` 與 `spring-cloud-starter-netflix-eureka-client`；套用 BOM 後確認實際依賴，不能直接沿用 Cloud 2021.0.9。本文尚未以新版組合啟動雙服務或叢集，前面的預期註冊結果是操作確認方法。
+
+## 延伸閱讀
+
+- [比較服務註冊與閘道路由的責任]({{< ref "/post/spring-cloud/spring-cloud-Gateway.md" >}})
 
 ## 參考資料
 
 - [Eureka官方文件](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html)
 - [Release train](https://spring.io/projects/spring-cloud#overview)
-- [原始參考入口 1](http://www.ityouknow.com/springcloud/2017/05/10/springcloud-eureka.html)
+- [純潔的微笑：Spring Cloud 服務註冊與探索（舊連結回傳 404）](http://www.ityouknow.com/springcloud/2017/05/10/springcloud-eureka.html)

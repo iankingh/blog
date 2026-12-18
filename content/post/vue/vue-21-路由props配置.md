@@ -1,5 +1,5 @@
 ---
-title: "Vue 教學 22：路由 props 與解耦的頁面"
+title: "Vue 教學 21：路由 props 與解耦的頁面"
 date: 2026-03-22T20:22:00+08:00
 categories:
 - "筆記"
@@ -10,14 +10,14 @@ tags:
 toc: true
 draft: false
 description: "將 route 轉成元件 props，讓任務頁可獨立使用與測試。"
-lastmod: 2026-10-07T20:50:40+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 將 route 轉成元件 props，讓任務頁可獨立使用與測試。
 
 <!--more-->
 
-適用：Vue 3.5 與 Vue Router 4。使用[第 15 章路由骨架]({{< ref "/post/vue/vue-15-路由基本接線.md" >}})；涉及 task 路由時，先加入第 17 章的 `/tasks/:id` 與 Task.vue。
+適用：Vue 3.5 與 Vue Router 4。使用[第 14 章路由骨架]({{< ref "/post/vue/vue-14-認識VueRouter與建立第一個路由專案.md" >}})；先加入[第 16 章]({{< ref "/post/vue/vue-16-to的兩種寫法.md" >}})的 `/tasks/:id` 與 Task.vue。
 
 ## 讓頁面只接收資料
 
@@ -50,10 +50,9 @@ const converted = {
 
 props:true 只傳 params，不會自動傳 query。命名檢視需對每個 view 指定 props。若把 id 轉成數字，先檢查格式與範圍，避免 `Number('')` 變成 0。props 函式負責對映資料，不應在其中發請求或更改 store。
 
-
 ## 章節導覽
 
-[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-21-路由傳參query與params.md" >}}) · [下一章]({{< ref "/post/vue/vue-23-replace屬性.md" >}})
+[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-20-路由傳參query與params.md" >}}) · [下一章]({{< ref "/post/vue/vue-22-程式導航與瀏覽器歷史.md" >}})
 
 ## 參考資料
 

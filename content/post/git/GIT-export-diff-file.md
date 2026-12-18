@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "如何只匯出兩次 Git 提交間變動的檔案？用腳本處理含空白的路徑，另列已刪除的檔案。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 如何只匯出兩次 Git 提交間變動的檔案？用腳本處理含空白的路徑，另列已刪除的檔案。
@@ -60,6 +60,10 @@ python3 export_diff.py HEAD~1 HEAD ./export-result
 changed.zip 包含 TARGET 的新增／修改檔，deleted.json 列出部署時需另外處理的刪除路徑；rename 以刪除＋新增記錄。以含空白檔名、只有刪除、無差異三種情境核對，解壓後再比對目標提交。
 
 此指令碼選用 UTF-8 路徑，非 UTF-8 repository 需另設編碼策略；大量路徑可能超過 OS argv 上限，應改批次或先匯出完整版本再取檔。Git submodule 的內容不由父 repository 的 archive 打包。差異檔也不是完整可部署成品，仍需建置與依賴確認。
+
+## 延伸閱讀
+
+- [區分暫存內容和已提交版本]({{< ref "/post/git/git-command.md" >}})
 
 ## 參考資料
 

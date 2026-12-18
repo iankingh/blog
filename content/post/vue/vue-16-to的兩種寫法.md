@@ -1,5 +1,5 @@
 ---
-title: "Vue 教學 17：to 的字串與物件寫法"
+title: "Vue 教學 16：to 的字串與物件寫法"
 date: 2026-03-22T20:17:00+08:00
 categories:
 - "筆記"
@@ -10,14 +10,14 @@ tags:
 toc: true
 draft: false
 description: "比較固定網址與命名路由導航，避免以 path 搭配 params 造成引數遺失。"
-lastmod: 2026-10-07T20:50:40+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 比較固定網址與命名路由導航，避免以 path 搭配 params 造成引數遺失。
 
 <!--more-->
 
-適用：Vue 3.5 與 Vue Router 4。先完成第 00 章環境與[第 15 章的路由骨架]({{< ref "/post/vue/vue-15-路由基本接線.md" >}})，後續範例依指定檔案替換。
+適用：Vue 3.5 與 Vue Router 4。先完成第 00 章環境與[第 14 章的路由骨架]({{< ref "/post/vue/vue-14-認識VueRouter與建立第一個路由專案.md" >}})，後續範例依指定檔案替換。
 
 ## 加入任務頁
 
@@ -46,10 +46,9 @@ router.js 匯入 Task，加入 `{ path: '/tasks/:id', name: 'task', component: T
 
 在程式測試可用 `router.resolve({ name: 'task', params: { id: '8' } }).href` 確認結果含 `/tasks/8`，不需真的導頁。網址中的資料不可信，接收後仍要驗證型別與授權。
 
-
 ## 章節導覽
 
-[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-16-Vue-Router基礎.md" >}}) · [下一章]({{< ref "/post/vue/vue-18-history與hash模式.md" >}})
+[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-15-Vue-Router基礎.md" >}}) · [下一章]({{< ref "/post/vue/vue-17-history與hash模式.md" >}})
 
 ## 參考資料
 

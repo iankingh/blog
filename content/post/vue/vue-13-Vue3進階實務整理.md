@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "完成可雙向繫結的輸入元件，對照 Vue 3 的 modelValue 協定與 defineModel。"
-lastmod: 2026-10-07T20:50:40+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 完成可雙向繫結的輸入元件，對照 Vue 3 的 modelValue 協定與 defineModel。
@@ -57,10 +57,9 @@ Vue 2 預設使用 `value` / `input`，Vue 3 改為 `modelValue` / `update:model
 
 directive 使用於元件時可能套在根節點，遇到多根元件要改在明確 DOM 上使用。computed getter 維持無副作用；非同步搜尋用第 05 章的 watch 清理模式。
 
-
 ## 章節導覽
 
-[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-12-元件通訊進階.md" >}}) · [下一章]({{< ref "/post/vue/vue-14-路由核心概念.md" >}})
+[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-12-元件通訊進階.md" >}}) · [下一章]({{< ref "/post/vue/vue-14-認識VueRouter與建立第一個路由專案.md" >}})
 
 ## 參考資料
 

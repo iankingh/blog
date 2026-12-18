@@ -8,18 +8,18 @@ tags:
 toc: true
 draft: false
 description: "在 Eclipse 和 Maven 執行同一個 JUnit 5 測試，核對相依套件與執行結果，排查 IDE 找不到測試的原因。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 在 Eclipse 和 Maven 執行同一個 JUnit 5 測試，核對相依套件與執行結果，排查 IDE 找不到測試的原因。
 
 <!--more-->
 
-適用：JUnit Jupiter 5.10.3、Java 8以上與支援JUnit5的Eclipse。這是原JUnit5情境，非宣稱最新major。
+適用：JUnit Jupiter 5.10.3、Java 8 以上與支援 JUnit5 的 Eclipse。這是原 JUnit5 情境，非宣稱最新 major。
 
 ## 建立測試
 
-已有Maven Java專案在pom.xml加入測試依賴與plugin：
+已有 Maven Java 專案在 pom.xml 加入測試依賴與 plugin：
 
 ```xml
 <dependencies>
@@ -33,7 +33,7 @@ lastmod: 2026-12-17T21:56:20+08:00
 </plugin></plugins></build>
 ```
 
-只整合既有相應節點，不在pom放兩組dependencies/build。新增 `src/test/java/MathTest.java`：
+只整合既有相應節點，不在 pom 放兩組 dependencies/build。新增 `src/test/java/MathTest.java`：
 
 ```java
 import org.junit.jupiter.api.Test;
@@ -44,15 +44,19 @@ class MathTest {
 }
 ```
 
-更新Maven Project後右鍵測試 → Run As → JUnit Test，預期1 tests、0 failures。`mvn test`也應成功。把預期4改成5應得到失敗，還原後再成功，確認測試確實有執行。
+更新 Maven Project 後右鍵測試 → Run As → JUnit Test，預期 1 tests、0 failures。`mvn test`也應成功。把預期 4 改成 5 應得到失敗，還原後再成功，確認測試確實有執行。
 
 ## 非 Maven 專案
 
-原操作是Build Path → Add Library → JUnit → JUnit5。這適合IDE練習，但CI仍需有明確依賴；不要同時手動加一組與Maven帶入另一組。Run Configurations的Test runner選JUnit5，確認使用的JRE。
+原操作是 Build Path → Add Library → JUnit → JUnit5。這適合 IDE 練習，但 CI 仍需有明確依賴；不要同時手動加一組與 Maven 帶入另一組。Run Configurations 的 Test runner 選 JUnit5，確認使用的 JRE。
 
 ## 常見問題
 
-「No tests found」檢查import是否Jupiter、檔案是否在test source、名稱是否符合建置工具掃描規則；JUnit4的org.junit.Test不是同一API。JUnit assertions不依賴JVM的-ea，和Java assert不同。版本升級先核對Java最低版本與extension相容性，保留lock／pom記錄。
+「No tests found」檢查 import 是否 Jupiter、檔案是否在 test source、名稱是否符合建置工具掃描規則；JUnit4 的 org.junit.Test 不是同一 API。JUnit assertions 不依賴 JVM 的-ea，和 Java assert 不同。版本升級先核對 Java 最低版本與 extension 相容性，保留 lock／pom 記錄。
+
+## 延伸閱讀
+
+- [確認 Eclipse 和命令列使用的 JDK]({{< ref "/post/java/java_tutorial_0.md" >}})
 
 ## 參考資料
 

@@ -10,14 +10,14 @@ tags:
 toc: true
 draft: false
 description: "Windows 有多張網卡時，封包會從哪裡送出？讀懂路由表的前綴與 metric，練習建立和移除暫時規則。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 Windows 有多張網卡時，封包會從哪裡送出？讀懂路由表的前綴與 metric，練習建立和移除暫時規則。
 
 <!--more-->
 
-適用：Windows IPv4路由表。本文新增規則僅示意隔離測試拓撲，本次macOS未修改Windows路由。
+適用：Windows IPv4 路由表。本文新增規則僅示意隔離測試拓撲，本次 macOS 未修改 Windows 路由。
 
 ## 先讀目前配置
 
@@ -28,11 +28,11 @@ Get-NetRoute -AddressFamily IPv4 | Sort-Object DestinationPrefix, RouteMetric
 Get-NetIPInterface -AddressFamily IPv4
 ```
 
-路由先比最長字首，不能單看metric低就一定優先；相同字首比較route與interface等成本。目的網段、遮罩、下一跳與interface要配對，gateway通常需在該介面可達範圍內。
+路由先比最長字首，不能單看 metric 低就一定優先；相同字首比較 route 與 interface 等成本。目的網段、遮罩、下一跳與 interface 要配對，gateway 通常需在該介面可達範圍內。
 
 ## 隔離測試示意
 
-只有測試機確實有介面12、地址192.168.50.x/24與可用router192.168.50.1時，才使用：
+只有測試機確實有介面 12、地址 192.168.50.x/24 與可用 router192.168.50.1 時，才使用：
 
 ```cmd
 route add 10.20.0.0 mask 255.255.255.0 192.168.50.1 metric 20 if 12
@@ -40,18 +40,22 @@ route print 10.20.*
 route delete 10.20.0.0 mask 255.255.255.0 192.168.50.1 if 12
 ```
 
-實際介面ID由前述命令取得，本文數字是拓撲示例不是你的電腦資訊。新增後檢查只有這條規則變化，測試目標網段服務，再刪除精確同一規則。不要用route -f清全部路由；遠端操作前準備恢復連線方式。
+實際介面 ID 由前述命令取得，本文數字是拓撲示例不是你的電腦資訊。新增後檢查只有這條規則變化，測試目標網段服務，再刪除精確同一規則。不要用 route -f 清全部路由；遠端操作前準備恢復連線方式。
 
 ## 永久規則與限制
 
-route -p add可保留規則，但DHCP、VPN或interface改變後可能失效，不一開始就永久化。Windows PowerShell NetTCPIP提供New-/Remove-NetRoute等另一介面，policy store行為要依命令檔案確認。
+route -p add 可保留規則，但 DHCP、VPN 或 interface 改變後可能失效，不一開始就永久化。Windows PowerShell NetTCPIP 提供 New-/Remove-NetRoute 等另一介面，policy store 行為要依命令檔案確認。
 
-新增路由不會讓路由器自動有回程路線，也不開啟遠端防火牆。單向不通檢查回程、NAT與目的服務；tracert星號不代表必然故障，部分裝置不回ICMP。修改前後儲存去識別化route輸出，清楚記錄驗證的網路範圍。
+新增路由不會讓路由器自動有回程路線，也不開啟遠端防火牆。單向不通檢查回程、NAT 與目的服務；tracert 星號不代表必然故障，部分裝置不回 ICMP。修改前後儲存去識別化 route 輸出，清楚記錄驗證的網路範圍。
+
+## 延伸閱讀
+
+- [比對路由與實際連線狀況]({{< ref "/post/net/windowsNetCmd.md" >}})
 
 ## 參考資料
 
 - [Windows route](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/route_ws2008)
 - [Get-NetRoute](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netroute)
 - [New-NetRoute](https://learn.microsoft.com/en-us/powershell/module/nettcpip/new-netroute)
-- [原始參考入口 1](https://jemmywalker.pixnet.net/blog/post/38323627)
-- [原始參考入口 2](http://ctwivan.blogspot.com/2010/08/windowsstatic-route.html)
+- [Windows route 初體驗](https://jemmywalker.pixnet.net/blog/post/38323627)
+- [CTW Ivan：Windows Static Route](http://ctwivan.blogspot.com/2010/08/windowsstatic-route.html)

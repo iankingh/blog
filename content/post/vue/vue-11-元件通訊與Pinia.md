@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "依狀態的使用範圍選擇 props、事件、provide 或 Pinia，並練習 storeToRefs。"
-lastmod: 2026-10-07T20:50:40+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 依狀態的使用範圍選擇 props、事件、provide 或 Pinia，並練習 storeToRefs。
@@ -62,8 +62,7 @@ const { count, doubled } = storeToRefs(store)
 
 ## 訂閱與儲存
 
-`$subscribe` 適合監看 store 修改，但 localStorage 可能被停用、容量不足或 JSON 損壞，持久化須有 try/catch 與版本遷移。不要儲存 access token 等敏感資料來示範便利性。非同步 action 要處理 loading、錯誤和重複呼叫，第 26 章給出本地資料示例。
-
+`$subscribe` 適合監看 store 修改，但 localStorage 可能被停用、容量不足或 JSON 損壞，持久化須有 try/catch 與版本遷移。不要儲存 access token 等敏感資料來示範便利性。非同步 action 要處理 loading、錯誤和重複呼叫，第 24 章給出本地資料示例。
 
 ## 章節導覽
 

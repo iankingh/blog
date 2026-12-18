@@ -8,7 +8,7 @@ categories:
 tags:
  - "docker"
 description: "從啟動到停止一個練習容器，逐步查看 Docker 日誌、資源用量和磁碟空間。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 從啟動到停止一個練習容器，逐步查看 Docker 日誌、資源用量和磁碟空間。
@@ -65,6 +65,10 @@ docker rm note-web
 | 清理空間 | `docker system df -v` 先查佔用；system prune 會清理停止容器、未用網路、可清理映像／build cache，`-a`／`--volumes` 改變範圍，須先確認資料 |
 
 本篇只操作具名的練習資源；原先 stop／rm 全部 container 的組合指令不作預設做法。移除 volume 是資料生命週期決定，不能只因容器停止就推定資料不需要。
+
+## 延伸閱讀
+
+- [將靜態頁面建成映像]({{< ref "/post/docker/docker-file.md" >}})
 
 ## 參考資料
 

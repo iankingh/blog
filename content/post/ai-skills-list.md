@@ -2,7 +2,7 @@
 title: "AI Skills 清單：自製技能與工作流收藏"
 description: "我把寫 Git 提交訊息、整理 IG 和 YouTube 筆記的流程做成了 Skill。這裡收著原始碼，也列了我收藏的 ub-mode 和 pstack。"
 date: 2026-10-31T00:28:15+08:00
-lastmod: 2026-11-25T21:55:16+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 featuredSummary: "從 Git 提交到影音筆記，挑選適合的 Skill。"
 featuredOrder: 1
 categories: ["筆記"]
@@ -48,6 +48,10 @@ ub-mode 著重寫程式時應遵守的紀律與品質檢查；pstack 則提供�
 - **需要設計探索、分工與多角度審查**：先讀 pstack 教學，從小任務開始，提供明確的完成條件與驗證方式。
 
 其他聊天、搜尋、翻譯與學習入口，另見 [AI 工具與學習資源清單]({{< ref "post/ai-tools.md" >}})。技能檔案與外部收藏的後續異動，以 [agent-skills README](https://github.com/iankingh/agent-skills) 為入口。
+
+## 延伸閱讀
+
+- [把技能放進 AI 專案目錄]({{< ref "/post/frontend-ai-workspace.md" >}})
 
 ## 參考資料
 

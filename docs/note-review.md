@@ -1,5 +1,7 @@
 # 全部筆記整理與驗證報告
 
+> 此頁保留 2026 年 10 月的驗證結果。合併與重編章次後的連結指向現行文章，最新一輪查核見[2026 年 12 月逐篇審查](verification/2026-12-18-articles.md)。
+
 此次完成 130 篇筆記，原 73 篇公開筆記與 57 篇草稿均已整理並公開。保留檔案路徑、原文章網址與原始發布日期；2026-10-06 開始修訂，2026-10-07 完成逐篇驗證範圍與公開狀態更新，lastmod 使用實際修訂日期。
 
 64 篇有隔離執行、編譯或模擬流程測試，另 66 篇以官方文件、原廠入口或規格查核。編譯通過、假資料與實際平台執行分別記錄，不能互相替代。
@@ -32,7 +34,7 @@ Windows／IE11、CentOS／Docker daemon、Redis、Tomcat、Nginx、Eclipse、And
 | 1 | [AI 工具清單：聊天、搜尋與翻譯](../content/post/ai-tools.md) | 公開 → 修訂 | 依用途整理原工具入口與限制，將清單和未來 skills／agents專案的責任分開。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 2 | [Android Studio 第一個專案：模板、SDK 與執行確認](../content/post/android/AndroidBsN01.md) | 公開 → 修訂 | 保留建立專案流程，補上 Compose／Views差異、Gradle JDK與模擬器驗收。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 3 | [Angular NullInjectorError：定位缺少的 provider](../content/post/angular/Angular-NullInjectorError.md) | 公開 → 修訂 | 補上錯誤鏈閱讀、服務註冊及 HttpClient 的新舊配置差異。 | Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器；執行表單驗證／提交、pipe 方法、圖片無效尺寸或 JS 匯入對應分支（沒有驗證 Canvas 畫素輸出） |
-| 4 | [Angular 範本驅動表單：ngModel 與驗證](../content/post/angular/Angular-forms-Template-Driven-Forms.md) | 草稿 → 公開 | 補齊原空白筆記，以名稱表單示範 FormsModule、name、required 與提交。 | Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器；執行表單驗證／提交、pipe 方法、圖片無效尺寸或 JS 匯入對應分支（沒有驗證 Canvas 畫素輸出） |
+| 4 | [Angular 範本驅動表單：ngModel 與驗證](../content/post/angular/Angular-forms.md) | 草稿 → 公開 | 補齊原空白筆記，以名稱表單示範 FormsModule、name、required 與提交。 | Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器；執行表單驗證／提交、pipe 方法、圖片無效尺寸或 JS 匯入對應分支（沒有驗證 Canvas 畫素輸出） |
 | 5 | [Angular Reactive Forms：模型、驗證與提交](../content/post/angular/Angular-forms.md) | 草稿 → 公開 | 整理兩種表單的適用情境，補上型別化 FormGroup 與完整範例。 | Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器；執行表單驗證／提交、pipe 方法、圖片無效尺寸或 JS 匯入對應分支（沒有驗證 Canvas 畫素輸出） |
 | 6 | [Angular npm 安裝錯誤：peer dependency 診斷](../content/post/angular/Angular-npm-Error.md) | 公開 → 修訂 | 補上 Node、Angular、TypeScript 相容檢查，避免以 force 跳過真正的版本衝突。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 7 | [Angular CLI 專案結構：舊 NgModule 與新版差異](../content/post/angular/AngularBsN02.md) | 公開 → 修訂 | 保留 Angular 初學專案架構，補上設定檔責任、生成版本差異與啟動檢查。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
@@ -141,24 +143,24 @@ Windows／IE11、CentOS／Docker daemon、Redis、Tomcat、Nginx、Eclipse、And
 | 110 | [Vue 教學 11：元件通訊與 Pinia 的分工](../content/post/vue/vue-11-元件通訊與Pinia.md) | 草稿 → 公開 | 依狀態的使用範圍選擇 props、事件、provide 或 Pinia，並練習 storeToRefs。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證；本文store/composable直接匯入測試狀態、action與錯誤分支 |
 | 111 | [Vue 教學 12：attrs、公開方法與依賴注入](../content/post/vue/vue-12-元件通訊進階.md) | 草稿 → 公開 | 完成可聚焦的輸入元件，示範屬性透傳、defineExpose 與跨層 provide / inject。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
 | 112 | [Vue 教學 13：v-model、自訂指令與衍生資料](../content/post/vue/vue-13-Vue3進階實務整理.md) | 草稿 → 公開 | 完成可雙向繫結的輸入元件，對照 Vue 3 的 modelValue 協定與 defineModel。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
-| 113 | [Vue 教學 14：路由的角色與網址對映](../content/post/vue/vue-14-路由核心概念.md) | 草稿 → 公開 | 釐清 Router、RouterLink、RouterView 與頁面元件的分工，建立 SPA 路由的操作流程。 | Vue Router API文件查核；memory history實測命名參數、query、resolve與守衛導向 |
-| 114 | [Vue 教學 15：建立可運作的路由骨架](../content/post/vue/vue-15-路由基本接線.md) | 草稿 → 公開 | 提供入口、路由器、兩個頁面與展示區的完整檔案，作為後續路由章節的基礎。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
-| 115 | [Vue 教學 16：匹配、重新導向與找不到頁面](../content/post/vue/vue-16-Vue-Router基礎.md) | 草稿 → 公開 | 在共用骨架加入任務頁、重新導向與 404，檢查路由匹配的完整行為。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
-| 116 | [Vue 教學 17：to 的字串與物件寫法](../content/post/vue/vue-17-to的兩種寫法.md) | 草稿 → 公開 | 比較固定網址與命名路由導航，避免以 path 搭配 params 造成引數遺失。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證；memory history實測命名參數、query、resolve與守衛導向 |
-| 117 | [Vue 教學 18：history、hash 與部署基底](../content/post/vue/vue-18-history與hash模式.md) | 草稿 → 公開 | 說明兩種網址模式、子目錄部署與重新整理 404 的修正方式。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
-| 118 | [Vue 教學 19：命名與巢狀路由](../content/post/vue/vue-19-命名與巢狀路由.md) | 草稿 → 公開 | 建立帶子頁的任務殼層，理解相對 children path 與第二層 RouterView。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
-| 119 | [Vue 教學 20：路由元件重用與資料重新整理](../content/post/vue/vue-20-路由元件生命週期.md) | 草稿 → 公開 | 以任務識別碼變動示範元件重用，避免只在 mounted 讀取一次 params。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
-| 120 | [Vue 教學 21：query 與 params 的接收及驗證](../content/post/vue/vue-21-路由傳參query與params.md) | 草稿 → 公開 | 用任務編號與頁碼比較路徑引數、查詢引數，避免直接把網址值當成可信數字。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證；memory history實測命名參數、query、resolve與守衛導向 |
-| 121 | [Vue 教學 22：路由 props 與解耦的頁面](../content/post/vue/vue-22-路由props配置.md) | 草稿 → 公開 | 將 route 轉成元件 props，讓任務頁可獨立使用與測試。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
-| 122 | [Vue 教學 23：replace 與瀏覽器歷史](../content/post/vue/vue-23-replace屬性.md) | 草稿 → 公開 | 透過返回鍵實驗 push 與 replace，選擇適合登入導向與篩選更新的行為。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
-| 123 | [Vue 教學 24：程式導航與失敗處理](../content/post/vue/vue-24-程式設計式導航.md) | 草稿 → 公開 | 按操作結果導航，使用 useRouter、push、replace 與 navigation failure 判斷完成狀態。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
-| 124 | [Vue 教學 25：守衛、延遲載入與導航測試](../content/post/vue/vue-25-Vue-Router進階.md) | 草稿 → 公開 | 完成本機模擬登入守衛，理解前端攔截的限制與 lazy route 的建置行為。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證；memory history實測命名參數、query、resolve與守衛導向 |
-| 125 | [Vue 教學 26：Pinia 狀態、getter 與非同步 action](../content/post/vue/vue-26-Pinia集中式狀態管理.md) | 草稿 → 公開 | 以本地任務資料完成 loading、錯誤與 storeToRefs 的操作流程。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證；本文store/composable直接匯入測試狀態、action與錯誤分支 |
-| 126 | [Vue 教學 27：Vuex 4 與既有狀態管理維護](../content/post/vue/vue-27-Vuex狀態管理.md) | 草稿 → 公開 | 保留 Vuex 的 state、getter、mutation、action 流程，並對照新專案的 Pinia 路線。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證；本文store/composable直接匯入測試狀態、action與錯誤分支 |
-| 127 | [Vue 教學 28：Vite 建置、環境變數與資源路徑](../content/post/vue/vue-28-Vite工具.md) | 草稿 → 公開 | 補齊 Vite 專案設定，區分開發服務、正式建置與公開環境變數。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
-| 128 | [Vue 教學 29：Transition 與列表動畫](../content/post/vue/vue-29-Vue動畫.md) | 草稿 → 公開 | 完成進出場與排序動畫，讓 key、CSS class 與降低動態偏好互相配合。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
-| 129 | [Vue 教學 30：SSR 的伺服器邊界與最小範例](../content/post/vue/vue-30-SSR服務端渲染.md) | 草稿 → 公開 | 使用 Node 與 Vue server-renderer 回傳 HTML，釐清 SSR、hydration 與跨請求狀態。 | 直接匯入本文createPage，SSR renderToString輸出及文字轉義通過；HTTP與hydration非此測試範圍 |
-| 130 | [Vue 教學 31：電影目錄實作與本地模擬資料](../content/post/vue/vue-31-實戰doubanmovie.md) | 草稿 → 公開 | 保留豆瓣電影專案的搜尋與列表情境，以本地 JSON 完成可重現的載入、錯誤與篩選流程。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
+| 113 | [Vue 教學 14：路由的角色與網址對映](../content/post/vue/vue-14-認識VueRouter與建立第一個路由專案.md) | 草稿 → 公開 | 釐清 Router、RouterLink、RouterView 與頁面元件的分工，建立 SPA 路由的操作流程。 | Vue Router API文件查核；memory history實測命名參數、query、resolve與守衛導向 |
+| 114 | [Vue 教學 15：建立可運作的路由骨架](../content/post/vue/vue-14-認識VueRouter與建立第一個路由專案.md) | 草稿 → 公開 | 提供入口、路由器、兩個頁面與展示區的完整檔案，作為後續路由章節的基礎。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
+| 115 | [Vue 教學 16：匹配、重新導向與找不到頁面](../content/post/vue/vue-15-Vue-Router基礎.md) | 草稿 → 公開 | 在共用骨架加入任務頁、重新導向與 404，檢查路由匹配的完整行為。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
+| 116 | [Vue 教學 17：to 的字串與物件寫法](../content/post/vue/vue-16-to的兩種寫法.md) | 草稿 → 公開 | 比較固定網址與命名路由導航，避免以 path 搭配 params 造成引數遺失。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證；memory history實測命名參數、query、resolve與守衛導向 |
+| 117 | [Vue 教學 18：history、hash 與部署基底](../content/post/vue/vue-17-history與hash模式.md) | 草稿 → 公開 | 說明兩種網址模式、子目錄部署與重新整理 404 的修正方式。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
+| 118 | [Vue 教學 19：命名與巢狀路由](../content/post/vue/vue-18-命名與巢狀路由.md) | 草稿 → 公開 | 建立帶子頁的任務殼層，理解相對 children path 與第二層 RouterView。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
+| 119 | [Vue 教學 20：路由元件重用與資料重新整理](../content/post/vue/vue-19-路由元件生命週期.md) | 草稿 → 公開 | 以任務識別碼變動示範元件重用，避免只在 mounted 讀取一次 params。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
+| 120 | [Vue 教學 21：query 與 params 的接收及驗證](../content/post/vue/vue-20-路由傳參query與params.md) | 草稿 → 公開 | 用任務編號與頁碼比較路徑引數、查詢引數，避免直接把網址值當成可信數字。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證；memory history實測命名參數、query、resolve與守衛導向 |
+| 121 | [Vue 教學 22：路由 props 與解耦的頁面](../content/post/vue/vue-21-路由props配置.md) | 草稿 → 公開 | 將 route 轉成元件 props，讓任務頁可獨立使用與測試。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
+| 122 | [Vue 教學 23：replace 與瀏覽器歷史](../content/post/vue/vue-22-程式導航與瀏覽器歷史.md) | 草稿 → 公開 | 透過返回鍵實驗 push 與 replace，選擇適合登入導向與篩選更新的行為。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
+| 123 | [Vue 教學 24：程式導航與失敗處理](../content/post/vue/vue-22-程式導航與瀏覽器歷史.md) | 草稿 → 公開 | 按操作結果導航，使用 useRouter、push、replace 與 navigation failure 判斷完成狀態。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
+| 124 | [Vue 教學 25：守衛、延遲載入與導航測試](../content/post/vue/vue-23-Vue-Router進階.md) | 草稿 → 公開 | 完成本機模擬登入守衛，理解前端攔截的限制與 lazy route 的建置行為。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證；memory history實測命名參數、query、resolve與守衛導向 |
+| 125 | [Vue 教學 26：Pinia 狀態、getter 與非同步 action](../content/post/vue/vue-24-Pinia集中式狀態管理.md) | 草稿 → 公開 | 以本地任務資料完成 loading、錯誤與 storeToRefs 的操作流程。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證；本文store/composable直接匯入測試狀態、action與錯誤分支 |
+| 126 | [Vue 教學 27：Vuex 4 與既有狀態管理維護](../content/post/vue/vue-25-Vuex狀態管理.md) | 草稿 → 公開 | 保留 Vuex 的 state、getter、mutation、action 流程，並對照新專案的 Pinia 路線。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證；本文store/composable直接匯入測試狀態、action與錯誤分支 |
+| 127 | [Vue 教學 28：Vite 建置、環境變數與資源路徑](../content/post/vue/vue-26-Vite工具.md) | 草稿 → 公開 | 補齊 Vite 專案設定，區分開發服務、正式建置與公開環境變數。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
+| 128 | [Vue 教學 29：Transition 與列表動畫](../content/post/vue/vue-27-Vue動畫.md) | 草稿 → 公開 | 完成進出場與排序動畫，讓 key、CSS class 與降低動態偏好互相配合。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
+| 129 | [Vue 教學 30：SSR 的伺服器邊界與最小範例](../content/post/vue/vue-28-SSR服務端渲染.md) | 草稿 → 公開 | 使用 Node 與 Vue server-renderer 回傳 HTML，釐清 SSR、hydration 與跨請求狀態。 | 直接匯入本文createPage，SSR renderToString輸出及文字轉義通過；HTTP與hydration非此測試範圍 |
+| 130 | [Vue 教學 31：電影目錄實作與本地模擬資料](../content/post/vue/vue-29-實戰doubanmovie.md) | 草稿 → 公開 | 保留豆瓣電影專案的搜尋與列表情境，以本地 JSON 完成可重現的載入、錯誤與篩選流程。 | SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 |
 
 ## 重跑與原始紀錄
 

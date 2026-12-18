@@ -1,7 +1,7 @@
 ---
 title: "Java 數字格式：DecimalFormat 與 BigDecimal"
 date: 2020-05-26T08:59:50+08:00
-lastmod: 2026-10-07T23:41:34+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 description: "比較 DecimalFormat 的格式、Locale 與捨入方式，使用 BigDecimal 避免金額精度誤判。"
 featuredOrder: 6
 categories: ["筆記"]
@@ -98,7 +98,7 @@ java DecimalFormatDemo
 ## 限制與常見錯誤
 
 - `Locale.US` 是本文重現結果的選擇；多語系畫面應依目標使用者的 Locale 呈現。
-- `DecimalFormat` 不是執行緒安全的物件，不要把單一例項放進多執行緒共用且沒有同步的服務。
+- `DecimalFormat` 不是執行緒安全的物件，不要把單一實例放進多執行緒共用且沒有同步的服務。
 - 數值 `0.125` 使用 `%` 會變成 `12.50%`；已經以 `12.5` 表達百分比的資料，不能再套用同樣轉換。
 - 把 `$` 寫進 pattern 只會加上字元，不會選擇貨幣或進行匯率轉換。
 - 若需要處理輸入字串，`parse()` 的規則與回傳型別也必須另外確認，不能只靠輸出格式推斷。
@@ -113,13 +113,11 @@ java DecimalFormatDemo
 - [Java SE 21：RoundingMode（歷史參考）](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/RoundingMode.html)
 - [Oracle Java Tutorials：Customizing Formats](https://docs.oracle.com/javase/tutorial/i18n/format/decimalFormat.html)
 
-## 修訂確認
+試著將 `1.005` 分別用 `HALF_UP` 和 `HALF_EVEN` 取到小數第二位。以字串建立 `BigDecimal` 時，結果分別是 `1.01` 與 `1.00`。
 
-原有完整範例保留；本文是可控的學習情境，實際系統還需依資料庫延遲與併發負載調整。查核不代表任何引數能直接適用所有 production 服務。
+## 延伸閱讀
 
-## 系列導覽
-
-[00 環境]({{< ref "/post/java/java_tutorial_0.md" >}}) · [01 第一支程式]({{< ref "/post/java/java_tutorial_1.md" >}}) · [02 型別]({{< ref "/post/java/java_tutorial_2.md" >}}) · [03 變數]({{< ref "/post/java/java_tutorial_3.md" >}}) · [04 物件導向]({{< ref "/post/java/java_tutorial_4.md" >}}) · [多型範例]({{< ref "/post/java/polymorphism.md" >}})
+- [處理金額計算和捨入]({{< ref "/post/other/算錢用浮點，遲早被人扁.md" >}})
 
 ## 參考資料
 

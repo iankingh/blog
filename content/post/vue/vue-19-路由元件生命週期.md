@@ -1,5 +1,5 @@
 ---
-title: "Vue 教學 20：路由元件重用與資料重新整理"
+title: "Vue 教學 19：路由元件重用與資料重新整理"
 date: 2026-03-22T20:20:00+08:00
 categories:
 - "筆記"
@@ -10,18 +10,18 @@ tags:
 toc: true
 draft: false
 description: "以任務識別碼變動示範元件重用，避免只在 mounted 讀取一次 params。"
-lastmod: 2026-10-07T20:50:40+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 以任務識別碼變動示範元件重用，避免只在 mounted 讀取一次 params。
 
 <!--more-->
 
-適用：Vue 3.5 與 Vue Router 4。先完成第 00 章環境與[第 15 章的路由骨架]({{< ref "/post/vue/vue-15-路由基本接線.md" >}})，後續範例依指定檔案替換。
+適用：Vue 3.5 與 Vue Router 4。先完成第 00 章環境與[第 14 章的路由骨架]({{< ref "/post/vue/vue-14-認識VueRouter與建立第一個路由專案.md" >}})，後續範例依指定檔案替換。
 
 ## 重用時監看需要的引數
 
-先依第 17 章建立 task 路由，再把 Task.vue 改成：
+先依[第 16 章]({{< ref "/post/vue/vue-16-to的兩種寫法.md" >}})建立 task 路由，再把 Task.vue 改成：
 
 ```vue
 <script setup>
@@ -47,10 +47,9 @@ onMounted(() => console.log('Task 元件掛載'))
 
 給 RouterView 元件綁 `:key="route.fullPath"` 可強迫重建，但可能失去輸入內容與捲動狀態，不應用它掩蓋重新整理設計。KeepAlive 另有 activated / deactivated，快取與重用是不同機制。
 
-
 ## 章節導覽
 
-[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-19-命名與巢狀路由.md" >}}) · [下一章]({{< ref "/post/vue/vue-21-路由傳參query與params.md" >}})
+[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-18-命名與巢狀路由.md" >}}) · [下一章]({{< ref "/post/vue/vue-20-路由傳參query與params.md" >}})
 
 ## 參考資料
 

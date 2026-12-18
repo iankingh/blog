@@ -2,7 +2,7 @@
 title: "▶️ YT-Fred 那些年我們實作過的抽獎系統｜Will 保哥 × Fred：機率設計五個維度、大獎不靠機率、Redis 扣庫存與壓測（筆記）"
 slug: fred-lottery-system
 date: 2026-10-20
-lastmod: 2026-10-20T21:35:29+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 description: "從五個需求維度整理抽獎活動，區分機率、獎品上限與放獎節奏，並說明 Redis 扣庫存、冪等與壓測的邊界。"
 categories: ["筆記"]
 tags: ["系統設計", "Redis", "高併發"]
@@ -147,7 +147,8 @@ for (const [index, prize] of [
 for (const invalid of [-1, 10000, 1.5, NaN]) {
   assert.throws(() => draw(invalid), RangeError);
 }
-assert.ok(table.some(row => row.prize === draw()));
+const selected = draw();
+assert.ok(table.some(row => row.prize === selected));
 console.log('PASS: 機率區間與無效輸入');
 ```
 
@@ -157,7 +158,7 @@ console.log('PASS: 機率區間與無效輸入');
 PASS: 機率區間與無效輸入
 ```
 
-`randomInt(total)` 的範圍是 `0 <= index < total`，因此每段區間使用上界不含的判斷；API 也避免取模偏差，見 [Node.js 文件](https://nodejs.org/api/crypto.html#cryptorandomintmin-max-callback)。這個範例只選結果，**沒有扣庫存、扣抽獎次數或發獎**。測試使用可控索引核對邊界，不以隨機跑幾次的分布來證明活動公平。
+`randomInt(total)` 的範圍是 `0 <= index < total`，因此每段區間使用上界不含的判斷；API 也避免取模偏差，見 [Node.js 文件](https://nodejs.org/api/crypto.html#cryptorandomintmin-max-callback)。這個範例只選結果，**沒有扣庫存、扣抽獎次數或發獎**。測試先抽一次，再用同一個結果比對所有獎項。在 `some` 裡呼叫 `draw()` 會讓每次比較都重新抽獎，即使每次抽到的獎項都有效，也可能全部比對失敗。測試使用可控索引核對邊界，不以隨機跑幾次的分布來證明活動公平。
 
 ## 庫存：Redis 原子操作能解決哪一段？
 

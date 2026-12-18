@@ -1,7 +1,7 @@
 ---
 title: "HikariCP 連線逾時：診斷與可重現範例"
 date: 2021-05-06T21:18:55+08:00
-lastmod: 2026-10-07T23:41:34+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 description: "依連線池狀態診斷取得連線逾時，以 H2 範例重現耗盡、釋放與再次取得連線。"
 featuredOrder: 5
 categories: ["筆記"]
@@ -169,13 +169,11 @@ Windows 的 classpath 分隔符改用 `;`，執行時使用 `java -cp ".;lib/*" 
 - [H2：Database URL 與 Embedded Mode](https://h2database.com/html/features.html#database_url)
 - 原始問題參考：[Stack Overflow：HikariPool connection timeout](https://stackoverflow.com/questions/47758091/hikaripool-1-connection-is-not-available-request-timed-out-after-30000ms-for)。本文已補上獨立重現步驟與限制。
 
-## 修訂確認
+本機 H2 範例只用來重現等待逾時。正式服務的連線池大小與逾時值，需依資料庫延遲及併發負載調整。
 
-原有完整範例保留；本文是可控的學習情境，實際系統還需依資料庫延遲與併發負載調整。查核不代表任何引數能直接適用所有 production 服務。
+## 延伸閱讀
 
-## 系列導覽
-
-[00 環境]({{< ref "/post/java/java_tutorial_0.md" >}}) · [01 第一支程式]({{< ref "/post/java/java_tutorial_1.md" >}}) · [02 型別]({{< ref "/post/java/java_tutorial_2.md" >}}) · [03 變數]({{< ref "/post/java/java_tutorial_3.md" >}}) · [04 物件導向]({{< ref "/post/java/java_tutorial_4.md" >}}) · [多型範例]({{< ref "/post/java/polymorphism.md" >}})
+- [檢查交易邊界與連線占用時間]({{< ref "/post/spring/spring-transactional.md" >}})
 
 ## 參考資料
 

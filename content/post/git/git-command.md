@@ -8,7 +8,7 @@ tags:
  - "git"
 toc: true
 description: "這次提交會包含哪些修改？用 status 和 diff 比對工作目錄與暫存區，再練習 add 和 commit。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 這次提交會包含哪些修改？用 status 和 diff 比對工作目錄與暫存區，再練習 add 和 commit。
@@ -41,7 +41,11 @@ git status --short
 
 取消暫存可用 `git restore --staged note.txt`（已有 HEAD 時）；這不會刪除工作目錄內容。不要把 `git restore note.txt` 當同一操作，後者會覆蓋尚未暫存修改。提交前檢查 staged diff，避免把 .env、編譯輸出或不相關檔案帶入。
 
-完成後在父目錄自行移除練習資料夾。這裡不含遠端操作，push 前還需確認 branch、remote 與許可權。
+完成後在父目錄自行移除練習資料夾。這裡不含遠端操作，push 前還需確認 branch、remote 與權限。
+
+## 延伸閱讀
+
+- [撰寫容易審查的提交訊息]({{< ref "/post/git/git-commit-message.md" >}})
 
 ## 參考資料
 

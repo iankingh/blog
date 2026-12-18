@@ -10,26 +10,26 @@ tags:
  - "Spring boot"
 toc: true
 description: "維護 Springfox 2.2.2 的 Swagger 2 文件時，如何確認版本相容性？用 springdoc 範例對照 OpenAPI 3 的設定與輸出。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 維護 Springfox 2.2.2 的 Swagger 2 文件時，如何確認版本相容性？用 springdoc 範例對照 OpenAPI 3 的設定與輸出。
 
 <!--more-->
 
-適用：保留原 Spring／Spring Boot 歷史筆記；可重現練習統一採 Spring Boot 3.5.16、JDK 25 與 Maven，使用 jakarta 套件。編譯目標為 Java 25；上線仍需核對依賴及部署環境。
+適用：Spring Boot 3.5.16、JDK 25 與 Maven。
 
 先備：先依[共用 Spring Boot 練習專案]({{< ref "/post/spring-boot/spring-boot-interview.md" >}})建立 pom.xml 與 NoteApplication，再加入本文檔案。
 
 ## 原版本與限制
 
-原筆記使用springfox-swagger2／springfox-swagger-ui 2.2.2與Spring Boot早期版本，配置Docket、@EnableSwagger2與Swagger2註解。不能直接用於Boot3的jakarta架構，亦不建議為遷就舊庫關閉新版框架功能。Swagger2檔案格式與SwaggerUI產品是不同概念，OpenAPI3不是只改頁面名稱。
+原筆記使用 springfox-swagger2／springfox-swagger-ui 2.2.2 與 Spring Boot 早期版本，配置 Docket、@EnableSwagger2 與 Swagger2 註解。不能直接用於 Boot3 的 jakarta 架構，亦不建議為遷就舊庫關閉新版框架功能。Swagger2 檔案格式與 SwaggerUI 產品是不同概念，OpenAPI3 不是只改頁面名稱。
 
-若維護原系統，先保留依賴／Boot／Spring版本並核對`/v2/api-docs`和`/swagger-ui.html`。原Swagger2Markup → AsciiDoc → HTML/PDF流程還要固定plugin與輸出工具版本，離線產物生成需獨立CI驗證，不能只新增依賴就宣稱完整。
+若維護原系統，先保留依賴／Boot／Spring 版本並核對`/v2/api-docs`和`/swagger-ui.html`。原 Swagger2Markup → AsciiDoc → HTML/PDF 流程還要固定 plugin 與輸出工具版本，離線產物生成需獨立 CI 驗證，不能只新增依賴就宣稱完整。
 
 ## 新練習：springdoc
 
-使用共用Boot3.5.16專案，在dependencies加入：
+使用共用 Boot3.5.16 專案，在 dependencies 加入：
 
 ```xml
 <dependency>
@@ -37,7 +37,7 @@ lastmod: 2026-12-17T21:56:20+08:00
 </dependency>
 ```
 
-新增src/main/java/notes/HelloController.java：
+新增 src/main/java/notes/HelloController.java：
 
 ```java
 package notes;
@@ -55,9 +55,9 @@ public class HelloController {
 
 ## 操作與確認
 
-執行mvn spring-boot:run。GET `/api/hello`應回`{"message":"campfire"}`，`/v3/api-docs`應包含openapi與/api/hello，開`/swagger-ui/index.html`能看到並呼叫介面。WebFlux專案需對應webflux starter，不混用webmvc與webflux UI依賴。
+執行 mvn spring-boot:run。GET `/api/hello`應回`{"message":"campfire"}`，`/v3/api-docs`應包含 openapi 與/api/hello，開`/swagger-ui/index.html`能看到並呼叫介面。WebFlux 專案需對應 webflux starter，不混用 webmvc 與 webflux UI 依賴。
 
-springdoc2.x對應Boot3、3.x對應Boot4的版本線，安裝前檢視相容表與修補版。前端檔案能開啟不代表契約完整，還需描述錯誤回應、認證、DTO欄位與範例。公開API文件不加入真正token，UI endpoint依部署政策授權。
+springdoc2.x 對應 Boot3、3.x 對應 Boot4 的版本線，安裝前檢視相容表與修補版。前端檔案能開啟不代表契約完整，還需描述錯誤回應、認證、DTO 欄位與範例。公開 API 文件不加入真正 token，UI endpoint 依部署政策授權。
 
 ## 參考資料
 

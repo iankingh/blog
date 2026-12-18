@@ -8,14 +8,14 @@ tags:
  - "SQL"
 toc: true
 description: "在同一個 SQL Server 連線建立暫存表，練習新增欄位、設定預設值與回滾交易，逐步核對查詢結果。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 在同一個 SQL Server 連線建立暫存表，練習新增欄位、設定預設值與回滾交易，逐步核對查詢結果。
 
 <!--more-->
 
-適用：SQL Server2019/2022的T-SQL；在測試session操作#暫存表，不對正式資料庫做DDL。
+適用：SQL Server2019/2022 的 T-SQL；在測試 session 操作#暫存表，不對正式資料庫做 DDL。
 
 ## 單一 session 的完整練習
 
@@ -34,21 +34,21 @@ SELECT Id, Title, Done FROM #NoteTasks ORDER BY Id;
 DROP TABLE #NoteTasks;
 ```
 
-第一次SELECT的Done應為1、0，rollback後0、0。N字首為Unicode字串，中文欄位用nvarchar；#暫存表在目前session，換連線後看不到是預期。
+第一次 SELECT 的 Done 應為 1、0，rollback 後 0、0。N 字首為 Unicode 字串，中文欄位用 nvarchar；#暫存表在目前 session，換連線後看不到是預期。
 
 ## ALTER 與 DEFAULT
 
-T-SQL增加欄位是`ALTER TABLE table ADD column type`，不是通用`ADD COLUMN`。新增default constraint為未提供值的INSERT設預設，不會把明確寫入NULL自動改成預設；既有資料補值要按nullable與WITH VALUES規則規劃。
+T-SQL 增加欄位是`ALTER TABLE table ADD column type`，不是通用`ADD COLUMN`。新增 default constraint 為未提供值的 INSERT 設預設，不會把明確寫入 NULL 自動改成預設；既有資料補值要按 nullable 與 WITH VALUES 規則規劃。
 
-大量表DDL可能鎖表、重建或影響索引，正式改動先做migration、備份與回復設計。測試temp table的成本不等於production大表成本。
+大量表 DDL 可能鎖表、重建或影響索引，正式改動先做 migration、備份與回復設計。測試 temp table 的成本不等於 production 大表成本。
 
 ## 查詢與許可權
 
-SELECT指定必要欄位並提供穩定ORDER BY，TOP無排序不保證取到哪筆。client引數使用引數化，不把使用者輸入拼成SQL。登入LOGIN、DB USER與角色授權見[SQL Server帳號篇]({{< ref "/post/sql/sql-server.md" >}})，不要為日常查詢隨意授db_owner。
+SELECT 指定必要欄位並提供穩定 ORDER BY，TOP 無排序不保證取到哪筆。client 引數使用引數化，不把使用者輸入拼成 SQL。登入 LOGIN、DB USER 與角色授權見[SQL Server帳號篇]({{< ref "/post/sql/sql-server.md" >}})，不要為日常查詢隨意授 db_owner。
 
 ## 驗證範圍
 
-本次無SQL Server instance，T-SQL依官方文件查核；共通INSERT/UPDATE/ROLLBACK邏輯可以本地SQLite模擬，但#table、bit、N字串與許可權並非SQLite語法，不能把模擬通過稱為SQL Server實機通過。
+本次無 SQL Server instance，T-SQL 依官方文件查核；共通 INSERT/UPDATE/ROLLBACK 邏輯可以本地 SQLite 模擬，但#table、bit、N 字串與權限並非 SQLite 語法，不能把模擬通過稱為 SQL Server 實機通過。
 
 ## 參考資料
 

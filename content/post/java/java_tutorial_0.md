@@ -10,18 +10,18 @@ tags:
 - "JDK"
 toc: true
 description: "以 JDK 25 整理 Windows 安裝、版本確認與 PATH 排錯，完成第一個編譯練習。"
-lastmod: 2026-10-07T23:41:34+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 以 JDK 25 整理 Windows 安裝、版本確認與 PATH 排錯，完成第一個編譯練習。
 
 <!--more-->
 
-適用：JDK 25 編譯與執行；保留原筆記的基礎語法與教學情境。先安裝 JDK 25，並依第 0 篇確認編譯／執行環境。
+適用：第一次在 Windows 安裝 JDK 的讀者。從下載 JDK 25 開始，完成後可在終端機編譯並執行 Java 程式。
 
 ## 安裝與環境變數
 
-原筆記的 `jdk1.8.0_111` 是歷史示意，不應再下載該舊修補版本。本系列統一安裝 JDK 25；若維護既有 Java 8 系統，另依該系統的相容版本處理。JDK 包含 javac，僅安裝 JRE 不能編譯本系列程式。
+舊教材常以 `jdk1.8.0_111` 為例。本系列統一安裝 JDK 25；若維護既有 Java 8 系統，另依該系統的相容版本處理。JDK 包含 javac，僅安裝 JRE 不能編譯本系列程式。
 
 Windows 安裝後以實際目錄設定 JAVA_HOME，例如 `C:\Program Files\Java\jdk-25`，不要在值末尾加 `bin` 或引號；將 `%JAVA_HOME%\bin` 加入 Path，重新開終端。
 
@@ -55,12 +55,9 @@ JDK can compile and run
 
 若 javac 找不到，先修正 JDK／PATH，不要下載來源不明的 class 或把所有目錄加入 Path。下一篇說明完整的編譯與 classpath。
 
-
 ## 系列導覽
 
-[00 環境]({{< ref "/post/java/java_tutorial_0.md" >}}) · [01 第一支程式]({{< ref "/post/java/java_tutorial_1.md" >}}) · [02 型別]({{< ref "/post/java/java_tutorial_2.md" >}}) · [03 變數]({{< ref "/post/java/java_tutorial_3.md" >}}) · [04 物件導向]({{< ref "/post/java/java_tutorial_4.md" >}}) · [多型範例]({{< ref "/post/java/polymorphism.md" >}})
-
-[下一章]({{< ref "/post/java/java_tutorial_1.md" >}})
+00 環境 · [01 第一支程式]({{< ref "/post/java/java_tutorial_1.md" >}}) · [02 型別]({{< ref "/post/java/java_tutorial_2.md" >}}) · [03 變數]({{< ref "/post/java/java_tutorial_3.md" >}}) · [04 物件導向]({{< ref "/post/java/java_tutorial_4.md" >}}) · [多型範例]({{< ref "/post/java/polymorphism.md" >}})
 
 ## 參考資料
 

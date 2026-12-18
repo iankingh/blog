@@ -31,7 +31,7 @@ node /tmp/blog-web-lab/check-angular-examples.mjs
 node /tmp/blog-web-lab/check-additional-examples.mjs
 ```
 
-Vue 驗證 38 個 SFC、30 個 Vite 建置、直接匯入 store／composable、memory history 與 SSR 字串；14 章為路由概念，30 章為 SSR，兩者不用一般 Vite SPA 建置。Angular 使用 `ngc` 的 strict／strictTemplates 編譯，表單／pipe 等方法另執行測試；輔助 Home／About 元件是 fixture。
+Vue 驗證 38 個 SFC、30 個 Vite 建置、直接匯入 store／composable、memory history 與 SSR 字串；第 14 章同時提供路由概念與可執行的骨架。第 22 章的兩個 App.vue 分別建置，第 28 章直接測試 SSR。Angular 使用 `ngc` 的 strict／strictTemplates 編譯，同一篇表單內的兩個元件分別編譯，逐一測試範本驅動與回應式表單，另測試 pipe 等方法；輔助 Home／About 元件是 fixture。
 
 JavaScript DOM 使用 jsdom；列印只確認呼叫與樣式。matchMedia 的裝置能力是模擬值，HEIC 解碼器回傳假 Blob，用來核對事件與清理，不代表實際圖片解碼。Canvas 僅編譯與測錯誤尺寸，未驗證像素、方向或色彩。
 

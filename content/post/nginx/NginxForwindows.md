@@ -8,18 +8,18 @@ tags:
 toc: true
 draft: false
 description: "在 Windows 上用 Nginx 提供靜態頁面與反向代理，從 nginx.conf 語法檢查到重新載入，逐步確認設定。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 在 Windows 上用 Nginx 提供靜態頁面與反向代理，從 nginx.conf 語法檢查到重新載入，逐步確認設定。
 
 <!--more-->
 
-適用：Windows版Nginx本機測試；官方Windows版有功能／效能限制，正式服務按平臺需求評估。
+適用：Windows 版 Nginx 本機測試；官方 Windows 版有功能／效能限制，正式服務按平臺需求評估。
 
 ## 本地配置
 
-下載官方Windows版並解壓，使用無空格測試路徑如C:/nginx-note，在該目錄執行。conf/nginx.conf：
+下載官方 Windows 版並解壓，使用無空格測試路徑如 C:/nginx-note，在該目錄執行。conf/nginx.conf：
 
 ```nginx
 worker_processes 1;
@@ -39,7 +39,7 @@ http {
 }
 ```
 
-html/index.html放一段自製文字；另起本機8085後端，例如在有hello.txt的目錄使用Python http.server。PowerShell：
+html/index.html 放一段自製文字；另起本機 8085 後端，例如在有 hello.txt 的目錄使用 Python http.server。PowerShell：
 
 ```powershell
 .\nginx.exe -t
@@ -47,17 +47,21 @@ Start-Process .\nginx.exe
 .\nginx.exe -s reload
 ```
 
-8087首頁顯示本地HTML，`/api/hello.txt`傳至後端`/hello.txt`。proxy_pass末尾斜線影響匹配prefix替換，不帶斜線會有不同路徑行為，需以實際後端請求確認。
+8087 首頁顯示本地 HTML，`/api/hello.txt`傳至後端`/hello.txt`。proxy_pass 末尾斜線影響匹配 prefix 替換，不帶斜線會有不同路徑行為，需以實際後端請求確認。
 
 ## 管理與診斷
 
-quit優雅結束，stop快速結束，reopen重開日誌，reload載入配置；修改前先-t確認。命令必須在正確prefix目錄或明確-p/-c，不能因找到nginx.exe就假設讀到預期conf。logs/error.log看啟動、port衝突與upstream錯。
+quit 優雅結束，stop 快速結束，reopen 重開日誌，reload 載入配置；修改前先-t 確認。命令必須在正確 prefix 目錄或明確-p/-c，不能因找到 nginx.exe 就假設讀到預期 conf。logs/error.log 看啟動、port 衝突與 upstream 錯。
 
 ## 反向代理與負載
 
-upstream多節點會按策略分派，但單純新增節點不處理session／資料一致性。HTTPS、header、超時、上傳大小與WebSocket要依需求另配；示例沒有開放公網也沒有宣稱完整安全閘道器。
+upstream 多節點會按策略分派，但單純新增節點不處理 session／資料一致性。HTTPS、header、超時、上傳大小與 WebSocket 要依需求另配；示例沒有開放公網也沒有宣稱完整安全閘道器。
 
-Windows路徑使用正斜線，官方該平臺版本不是Windows service，不能把Start-Process當完成服務管理。正式Linux通常有不同process/IO能力與維護路線，原Windows筆記只作本機概念練習。
+Windows 路徑使用正斜線，官方該平臺版本不是 Windows service，不能把 Start-Process 當完成服務管理。正式 Linux 通常有不同 process/IO 能力與維護路線，原 Windows 筆記只作本機概念練習。
+
+## 延伸閱讀
+
+- [核對 HTTPS 與憑證設定]({{< ref "/post/net/SSLandTLSandHttps.md" >}})
 
 ## 參考資料
 
@@ -76,4 +80,4 @@ Windows路徑使用正斜線，官方該平臺版本不是Windows service，不�
 - [gzip](http://nginx.org/en/docs/http/ngx_http_gzip_module.html)
 - [gzip_proxied](http://nginx.org/en/docs/http/ngx_http_gzip_module.html#gzip_proxied)
 - [Full Configuration](https://www.nginx.com/resources/wiki/start/topics/examples/full/)
-- [原始參考入口 1](https://blog.kkbruce.net/2018/06/nginx-basic-for-windows-based.html?m=1#.XxwnEZ4vNPY)
+- [KK Bruce：Windows 上的 Nginx 基礎設定](https://blog.kkbruce.net/2018/06/nginx-basic-for-windows-based.html?m=1#.XxwnEZ4vNPY)

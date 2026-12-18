@@ -1,5 +1,5 @@
 ---
-title: "Vue 教學 25：守衛、延遲載入與導航測試"
+title: "Vue 教學 23：守衛、延遲載入與導航測試"
 date: 2026-03-22T20:25:00+08:00
 categories:
 - "筆記"
@@ -10,14 +10,14 @@ tags:
 toc: true
 draft: false
 description: "完成本機模擬登入守衛，理解前端攔截的限制與 lazy route 的建置行為。"
-lastmod: 2026-10-07T20:50:40+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 完成本機模擬登入守衛，理解前端攔截的限制與 lazy route 的建置行為。
 
 <!--more-->
 
-適用：Vue 3.5 與 Vue Router 4。使用[第 15 章路由骨架]({{< ref "/post/vue/vue-15-路由基本接線.md" >}})；涉及 task 路由時，先加入第 17 章的 `/tasks/:id` 與 Task.vue。
+適用：Vue 3.5 與 Vue Router 4。使用[第 14 章路由骨架]({{< ref "/post/vue/vue-14-認識VueRouter與建立第一個路由專案.md" >}})，本章只使用首頁與關於頁。
 
 ## 模擬授權狀態
 
@@ -68,10 +68,9 @@ import { signedIn } from './auth.js'
 
 測試可用 createMemoryHistory 建立獨立 router，分別 push 首頁與受限頁，檢查 currentRoute；DOM 與返回鍵另在瀏覽器確認。
 
-
 ## 章節導覽
 
-[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-24-程式設計式導航.md" >}}) · [下一章]({{< ref "/post/vue/vue-26-Pinia集中式狀態管理.md" >}})
+[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-22-程式導航與瀏覽器歷史.md" >}}) · [下一章]({{< ref "/post/vue/vue-24-Pinia集中式狀態管理.md" >}})
 
 ## 參考資料
 

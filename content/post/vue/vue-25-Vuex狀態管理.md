@@ -1,5 +1,5 @@
 ---
-title: "Vue 教學 27：Vuex 4 與既有狀態管理維護"
+title: "Vue 教學 25：Vuex 4 與既有狀態管理維護"
 date: 2026-03-22T20:27:00+08:00
 categories:
 - "筆記"
@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "保留 Vuex 的 state、getter、mutation、action 流程，並對照新專案的 Pinia 路線。"
-lastmod: 2026-10-07T20:50:40+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 保留 Vuex 的 state、getter、mutation、action 流程，並對照新專案的 Pinia 路線。
@@ -20,7 +20,7 @@ lastmod: 2026-10-07T20:50:40+08:00
 
 ## 歷史版本定位
 
-Vuex 4 支援 Vue 3，Vuex 3 常見於 Vue 2。此章使用 Vuex 4.1，是維護舊專案的對照；新專案先參考第 26 章 Pinia。不要直接將 Vuex 的 mapState 套到 Pinia store。
+Vuex 4 支援 Vue 3，Vuex 3 常見於 Vue 2。此章使用 Vuex 4.1，是維護舊專案的對照；新專案先參考第 24 章 Pinia。不要直接將 Vuex 的 mapState 套到 Pinia store。
 
 `src/store.js`：
 
@@ -71,10 +71,9 @@ const count = computed(() => store.getters.count)
 
 Pinia 不要求 mutation，action 可直接改 state；Vuex 的 namespaced modules 對應到多個 Pinia store 時要重看依賴與迴圈引用，而不是只換函式名。先列出每個 action 的輸入、狀態變化與副作用，再逐步切換呼叫端並保留測試。
 
-
 ## 章節導覽
 
-[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-26-Pinia集中式狀態管理.md" >}}) · [下一章]({{< ref "/post/vue/vue-28-Vite工具.md" >}})
+[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-24-Pinia集中式狀態管理.md" >}}) · [下一章]({{< ref "/post/vue/vue-26-Vite工具.md" >}})
 
 ## 參考資料
 

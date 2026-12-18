@@ -9,7 +9,7 @@ tags:
  - "版控"
 toc: true
 description: "Git 提示本機修改可能被覆蓋時，如何保住手上的工作？練習暫存修改、處理合併衝突和確認復原結果。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 Git 提示本機修改可能被覆蓋時，如何保住手上的工作？練習暫存修改、處理合併衝突和確認復原結果。
@@ -42,6 +42,11 @@ git status
 fetch 更新遠端追蹤分支，不會自動丟掉工作目錄修改；pull 會接著整合，所以先讀清狀態。找不到遠端分支先 `git fetch --prune origin`、`git branch -r` 檢視，而非隨意刪除本機分支。
 
 已提交但誤刪的歷史可從 reflog 找到候選 commit，再建立新的救援分支檢查；reflog 有儲存期限且不能恢復從未進 Git 的檔案。確認修復以 status、diff、log 及功能測試為準，不只命令退出碼。
+
+## 延伸閱讀
+
+- [選擇檔案還原或回復提交]({{< ref "/post/git/git-note.md" >}})
+- [在 Issue 中留下重現步驟]({{< ref "/post/git/github-gitlab-issue-management.md" >}})
 
 ## 參考資料
 

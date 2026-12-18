@@ -8,7 +8,7 @@ tags:
 toc: true
 draft: false
 description: "容器重建後，資料還在嗎？比較 volume、主機目錄與唯讀掛載，練習寫入、備份和還原。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 容器重建後，資料還在嗎？比較 volume、主機目錄與唯讀掛載，練習寫入、備份和還原。
@@ -49,13 +49,17 @@ docker run --rm --mount type=volume,src=note-restored,dst=/data --mount type=bin
 docker run --rm --mount type=volume,src=note-restored,dst=/data,readonly alpine:3.21 cat /data/note.txt
 ```
 
-還原後同樣應讀到 campfire。這是靜態檔案練習；運作中的資料庫需要停寫、快照或資料庫專用備份，不能假設 tar 一定一致。還原要驗證內容與許可權，不只看壓縮檔存在。
+還原後同樣應讀到 campfire。這是靜態檔案練習；運作中的資料庫需要停寫、快照或資料庫專用備份，不能假設 tar 一定一致。還原要驗證內容與權限，不只看壓縮檔存在。
 
 ## 常見問題
 
-掛載到已有內容的容器目錄會遮住原內容；空 volume 可能由映像目錄預填，`volume-nocopy` 可停用該行為。Bind mount 的 `--mount` 在來源不存在時報錯，`-v` 可能建立目錄，容易掩蓋拼錯路徑。SELinux 主機另需核對標籤，不能直接把整個主機目錄改成開放許可權。
+掛載到已有內容的容器目錄會遮住原內容；空 volume 可能由映像目錄預填，`volume-nocopy` 可停用該行為。Bind mount 的 `--mount` 在來源不存在時報錯，`-v` 可能建立目錄，容易掩蓋拼錯路徑。SELinux 主機另需核對標籤，不能直接把整個主機目錄改成開放權限。
 
 多容器共用 volume 仍需應用程式處理併發；NFS 或第三方 driver 需獨立驗證認證、延遲與故障。練習完成再用 `docker volume rm note-data note-restored`，只刪本文建立的 volume；全域 prune 前先確認沒有其他待保留資料。
+
+## 延伸閱讀
+
+- [用 Compose 串接 Web 與 Redis]({{< ref "/post/docker/docker-compose.md" >}})
 
 ## 參考資料
 
@@ -67,8 +71,8 @@ docker run --rm --mount type=volume,src=note-restored,dst=/data,readonly alpine:
 - [docker學習筆記18：Dockerfile 指令 VOLUME 介紹](https://www.cnblogs.com/51kata/p/5266626.html)
 - [Docker 實戰系列（二）：在 DockerHub 上分享自己的 image](https://larrylu.blog/share-image-on-dockerhub-ccb7d9b26fa8)
 - [官方文件](https://docs.docker.com/storage/volumes/)
-- [原始參考入口 1](https://www.itread01.com/content/1548752791.html)
-- [原始參考入口 2](https://julianchu.net/2016/04/19-docker.html)
-- [原始參考入口 3](http://chenxiaoyu.org/2014/12/26/docker-volume-chown/)
-- [原始參考入口 4](https://blog.51cto.com/dengaosky/1854568)
-- [原始參考入口 5](https://larrylu.blog/using-volumn-to-persist-data-in-container-a3640cc92ce4)
+- [ITREAD 的 Docker 資料卷筆記（舊連結回傳 404）](https://www.itread01.com/content/1548752791.html)
+- [Julian Chu 的 Docker 使用筆記（連線暫時無法確認）](https://julianchu.net/2016/04/19-docker.html)
+- [Chen Xiaoyu：Docker Volume 與 chown（舊連結回傳 404）](http://chenxiaoyu.org/2014/12/26/docker-volume-chown/)
+- [51CTO 的 Docker 筆記（需通過網站驗證）](https://blog.51cto.com/dengaosky/1854568)
+- [Larry Lu：用 Volume 保存容器資料（連線暫時無法確認）](https://larrylu.blog/using-volumn-to-persist-data-in-container-a3640cc92ce4)

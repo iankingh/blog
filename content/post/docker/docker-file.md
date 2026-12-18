@@ -8,7 +8,7 @@ tags:
 toc: true
 draft: false
 description: "把一份 HTML 打包成 Docker 映像，觀察建置目錄、COPY 和快取如何影響容器裡的檔案。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 把一份 HTML 打包成 Docker 映像，觀察建置目錄、COPY 和快取如何影響容器裡的檔案。
@@ -58,6 +58,10 @@ FROM 選基底、WORKDIR 設後續工作目錄、COPY 帶入檔案、RUN 在建�
 `-f` 選 Dockerfile，命令末尾的 `.` 是 context，COPY 不能任意讀取 context 外檔案。MAINTAINER 已是舊寫法，改 LABEL。不是每個指令都會建立有內容的檔案系統層，現行 BuildKit 快取也不能簡化成每步 commit；改檔會使相關 COPY 與後續步驟重建。
 
 不要在 ARG/ENV、COPY 或 RUN 中放秘密，以免留在映像或快取。若需下載依賴，優先先 COPY lockfile 安裝，再 COPY 來源，以改善可重現性與快取。
+
+## 延伸閱讀
+
+- [把持久資料移出容器]({{< ref "/post/docker/docker-volumes.md" >}})
 
 ## 參考資料
 

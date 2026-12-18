@@ -9,18 +9,18 @@ tags:
 toc: true
 draft: false
 description: "Angular 出現 NullInjectorError 時，從錯誤訊息找出缺少的服務，再對照兩種專案架構檢查 HttpClient 的註冊位置。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 Angular 出現 NullInjectorError 時，從錯誤訊息找出缺少的服務，再對照兩種專案架構檢查 HttpClient 的註冊位置。
 
 <!--more-->
 
-適用：原筆記的Angular CLI／NgModule專案；新範例以Angular 20的standalone元件說明。建立專案前按官方版本表選Node與TypeScript，不能把舊專案直接套最新CLI。
+適用：Angular 20 的 standalone 專案。維護舊版 NgModule 專案時，請先依 CLI 主版本核對 Node.js 和 TypeScript 的相容範圍。
 
 ## 讀出缺少的依賴
 
-`NullInjectorError: No provider for X`表示目前injector找不到X的provider，不是單純忘記import檔案。閱讀錯誤中的依賴鏈，找最末端缺少的token；不要把整串所有服務都塞進providers。
+`NullInjectorError: No provider for X`表示目前 injector 找不到 X 的 provider，不是單純忘記 import 檔案。閱讀錯誤中的依賴鏈，找最末端缺少的 token；不要把整串所有服務都塞進 providers。
 
 一般應用服務可使用：
 
@@ -32,11 +32,11 @@ export class GreetingService {
 }
 ```
 
-元件以constructor注入或inject(GreetingService)。放root會共享一份；放component.providers每個元件子樹可有不同例項，改動範圍會改變狀態共享。
+元件以 constructor 注入或 inject(GreetingService)。放 root 會共享一份；放 component.providers 每個元件子樹可有不同實例，改動範圍會改變狀態共享。
 
 ## HttpClient 常見情境
 
-Angular20的app.config.ts：
+Angular20 的 app.config.ts：
 
 ```typescript
 import { ApplicationConfig } from '@angular/core';
@@ -44,7 +44,7 @@ import { provideHttpClient } from '@angular/common/http';
 export const appConfig: ApplicationConfig = { providers: [provideHttpClient()] };
 ```
 
-NgModule舊專案使用對應版本的HttpClientModule。把HttpClient匯入TypeScript不會自動註冊provider。測試需提供測試HTTP provider，不能只因正式入口已設定就假設TestBed也有。
+NgModule 舊專案使用對應版本的 HttpClientModule。把 HttpClient 匯入 TypeScript 不會自動註冊 provider。測試需提供測試 HTTP provider，不能只因正式入口已設定就假設 TestBed 也有。
 
 ## 原 Angular 4 的 CustomPipe 情境
 
@@ -72,7 +72,11 @@ Angular 4 的 NgModule 專案改在合適的元件或 module 設定 `providers: 
 
 ## 確認修正
 
-執行原本出錯操作，確認服務方法回應與沒有注入錯誤，再測元件銷毀重建是否取得預期例項。若注入interface，TypeScript型別執行期不存在，改用InjectionToken並指定useValue／useFactory。迴圈依賴是不同問題，不要以重複provider掩蓋。
+執行原本出錯操作，確認服務方法回應與沒有注入錯誤，再測元件銷毀重建是否取得預期實例。若注入 interface，TypeScript 型別執行期不存在，改用 InjectionToken 並指定 useValue／useFactory。迴圈依賴是不同問題，不要以重複 provider 掩蓋。
+
+## 延伸閱讀
+
+- [把 Angular 部署到 Tomcat]({{< ref "/post/angular/AngularDeployTomcat.md" >}})
 
 ## 參考資料
 

@@ -9,14 +9,14 @@ tags:
  - "Markdown"
 toc: true
 description: "整理 Markdown 的標題、連結、程式碼區塊、表格與換行語法，說明 CommonMark 與 Hugo Goldmark 的使用差異。"
-lastmod: 2026-10-26T21:42:57+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 整理 Markdown 的標題、連結、程式碼區塊、表格與換行語法，說明 CommonMark 與 Hugo Goldmark 的使用差異。
 
 <!--more-->
 
-適用：CommonMark基礎與Hugo Goldmark；不同編輯器的額外語法不保證通用。
+適用：CommonMark 基礎與 Hugo Goldmark；不同編輯器的額外語法不保證通用。
 
 ## 常用語法
 
@@ -46,7 +46,7 @@ console.log('campfire');
 
 ## 表格與換行
 
-表格是Goldmark/GFM等實作常見擴充，不是所有CommonMark工具預設支援：
+表格是 Goldmark/GFM 等實作常見擴充，不是所有 CommonMark 工具預設支援：
 
 ```markdown
 | 工具 | 用途 |
@@ -55,13 +55,17 @@ console.log('campfire');
 | Git | 版本控制 |
 ```
 
-表格單元格內literal管線需轉義，長內容在本站可橫向捲動。一般換行不一定變`<br>`，段落用空行；不要依賴不同編輯器的自動換行偏好。
+表格單元格內 literal 管線需轉義，長內容在本站可橫向捲動。一般換行不一定變`<br>`，段落用空行；不要依賴不同編輯器的自動換行偏好。
 
 ## 目錄與 Hugo 注意事項
 
 `[TOC]` 不是所有 Markdown 渲染器都會建立目錄；本站使用 front matter 的 `toc` 設定與 `Hugo.TableOfContents` 產生文章目錄。
 
-Hugo unsafe=false，不在文章插原始script／iframe來排版。圖片路徑依據static對映與站點base，內部文章用ref；新例子檔案要存在才能發布，不留下不存在的示範圖連結。
+Hugo unsafe=false，不在文章插原始 script／iframe 來排版。圖片路徑依據 static 對映與站點 base，內部文章用 ref；新例子檔案要存在才能發布，不留下不存在的示範圖連結。
+
+## 延伸閱讀
+
+- [在筆記加入流程圖]({{< ref "/post/other/畫流程圖的工具.md" >}})
 
 ## 參考資料
 

@@ -1,5 +1,5 @@
 ---
-title: "Vue 教學 28：Vite 建置、環境變數與資源路徑"
+title: "Vue 教學 26：Vite 建置、環境變數與資源路徑"
 date: 2026-03-22T20:28:00+08:00
 categories:
 - "筆記"
@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "Vite 開發時正常，部署後卻找不到資源？核對建置路徑、開發代理與前端可讀取的環境變數。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 Vite 開發時正常，部署後卻找不到資源？核對建置路徑、開發代理與前端可讀取的環境變數。
@@ -54,10 +54,9 @@ const server = {
 
 `src/assets` 的匯入資源可參與雜湊與打包；public 下檔案保持名稱直接複製。部署到子路徑時設 base，模板中處理 public 路徑可用 `import.meta.env.BASE_URL`。Vite 7 練習環境使用 Node 22.12 以上；舊筆記使用其他 Vite major 時先核對 engine，而非直接升級 Node/外掛全部套件。
 
-
 ## 章節導覽
 
-[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-27-Vuex狀態管理.md" >}}) · [下一章]({{< ref "/post/vue/vue-29-Vue動畫.md" >}})
+[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-25-Vuex狀態管理.md" >}}) · [下一章]({{< ref "/post/vue/vue-27-Vue動畫.md" >}})
 
 ## 參考資料
 

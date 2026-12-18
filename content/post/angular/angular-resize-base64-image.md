@@ -9,18 +9,18 @@ tags:
 toc: true
 draft: false
 description: "在瀏覽器等比例縮小 Base64 圖片，練習計算寬高、處理圖片載入失敗與 Canvas 無法取得繪圖環境的情況。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 在瀏覽器等比例縮小 Base64 圖片，練習計算寬高、處理圖片載入失敗與 Canvas 無法取得繪圖環境的情況。
 
 <!--more-->
 
-適用：Angular原有NgModule專案的設計情境；新程式片段採Angular20 standalone方式，舊版差異另列。先使用與專案相容的Node／TypeScript。
+適用：Angular 20。若專案使用 NgModule，請先確認元件宣告與模組匯入位置。
 
 ## 可重用 service
 
-適用瀏覽器DOM，不可直接在SSR執行。新增image.service.ts：
+適用瀏覽器 DOM，不可直接在 SSR 執行。新增 image.service.ts：
 
 ```typescript
 import { Injectable } from '@angular/core';
@@ -53,13 +53,17 @@ export class ImageService {
 }
 ```
 
-注入service後await resize(dataUrl,100,100)，將結果給img的src並catch錯誤。以200×100圖測試應為100×50，50×50圖保持50×50；此例不放大。JPEG不支援透明，先鋪白底。
+注入 service 後 await resize(dataUrl,100,100)，將結果給 img 的 src 並 catch 錯誤。以 200×100 圖測試應為 100×50，50×50 圖保持 50×50；此例不放大。JPEG 不支援透明，先鋪白底。
 
 ## 限制與確認
 
-這是畫素縮放與重新編碼，不保證檔案更小；大型base64與Canvas會佔記憶體，檔案傳輸可考慮toBlob。遠端圖未允許CORS時canvas可能被汙染而無法匯出，應由合法來源或本機File資料測試，不繞過瀏覽器限制。
+這是畫素縮放與重新編碼，不保證檔案更小；大型 base64 與 Canvas 會佔記憶體，檔案傳輸可考慮 toBlob。遠端圖未允許 CORS 時 canvas 可能被汙染而無法匯出，應由合法來源或本機 File 資料測試，不繞過瀏覽器限制。
 
-手機相片的EXIF方向、色彩與HEIC格式另需測，不能把可載入JPEG的示例稱為所有格式轉換器。驗證輸出MIME、寬高、背景與視覺品質，同時測無效src和尺寸錯誤。
+手機相片的 EXIF 方向、色彩與 HEIC 格式另需測，不能把可載入 JPEG 的示例稱為所有格式轉換器。驗證輸出 MIME、寬高、背景與視覺品質，同時測無效 src 和尺寸錯誤。
+
+## 延伸閱讀
+
+- [處理 HEIC 圖片的轉檔與錯誤]({{< ref "/post/javascript/Heic2any.md" >}})
 
 ## 參考資料
 

@@ -1,5 +1,5 @@
 ---
-title: "Vue 教學 26：Pinia 狀態、getter 與非同步 action"
+title: "Vue 教學 24：Pinia 狀態、getter 與非同步 action"
 date: 2026-03-22T20:26:00+08:00
 categories:
 - "筆記"
@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "以本地任務資料完成 loading、錯誤與 storeToRefs 的操作流程。"
-lastmod: 2026-10-07T20:50:40+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 以本地任務資料完成 loading、錯誤與 storeToRefs 的操作流程。
@@ -71,10 +71,9 @@ const { items, loading, error, completed } = storeToRefs(store)
 
 替換成 fetch 時檢查 response.ok、資料結構與取消機制。Option store 可用 `$reset`，setup store 需自行定義 reset。Pinia 允許直接修改 state，但重要商業操作集中 action 更易追蹤。測試與 SSR 每次建立自己的 Pinia 例項，避免跨案例或跨請求汙染。
 
-
 ## 章節導覽
 
-[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-25-Vue-Router進階.md" >}}) · [下一章]({{< ref "/post/vue/vue-27-Vuex狀態管理.md" >}})
+[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-23-Vue-Router進階.md" >}}) · [下一章]({{< ref "/post/vue/vue-25-Vuex狀態管理.md" >}})
 
 ## 參考資料
 

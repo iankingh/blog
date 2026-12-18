@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "用完整 Node Web 與 Redis 小專案理解 Compose 服務解析、健康檢查及持久化。"
-lastmod: 2026-10-07T20:50:40+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 用完整 Node Web 與 Redis 小專案理解 Compose 服務解析、健康檢查及持久化。
@@ -111,6 +111,10 @@ docker compose down
 | 複本數 | `docker compose up -d --scale web=2` 的概念可用，但本例固定主機 8080，複本會爭用 port，先改代理或不公開每個複本的固定主機 port |
 
 不要把可支援 scale 等同服務已具備 HA；仍要處理入口、session、資料共享與依賴故障。原未提供的 Spring Boot app 已由本文明確的 Node 小服務取代，兩者的語言和框架不同，網路與持久化觀念相同。
+
+## 延伸閱讀
+
+- [比較單機 Compose 與 Swarm 服務部署]({{< ref "/post/docker/docker-swarm.md" >}})
 
 ## 參考資料
 

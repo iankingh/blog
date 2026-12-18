@@ -10,14 +10,14 @@ tags:
 - "JDK"
 toc: true
 description: "讓同一位冒險者透過 Skill 介面切換治療與火球兩種技能，從可執行的 Java 範例理解封裝、繼承與多型。"
-lastmod: 2026-12-18T07:08:10+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 讓同一位冒險者透過 Skill 介面切換治療與火球兩種技能，從可執行的 Java 範例理解封裝、繼承與多型。
 
 <!--more-->
 
-適用：JDK 25 編譯與執行；保留原筆記的基礎語法與教學情境。先安裝 JDK 25，並依第 0 篇確認編譯／執行環境。
+適用：JDK 25。若尚未設定環境，先完成[Java 入門 00 的編譯與執行檢查]({{< ref "/post/java/java_tutorial_0.md" >}})。
 
 ## 三個概念放進同一個範例
 
@@ -63,9 +63,7 @@ name 私有且由建構子初始化是封裝；Heal / Fire 實作共同的 Skill
 
 ## 系列導覽
 
-[00 環境]({{< ref "/post/java/java_tutorial_0.md" >}}) · [01 第一支程式]({{< ref "/post/java/java_tutorial_1.md" >}}) · [02 型別]({{< ref "/post/java/java_tutorial_2.md" >}}) · [03 變數]({{< ref "/post/java/java_tutorial_3.md" >}}) · [04 物件導向]({{< ref "/post/java/java_tutorial_4.md" >}}) · [多型範例]({{< ref "/post/java/polymorphism.md" >}})
-
-[上一章]({{< ref "/post/java/java_tutorial_3.md" >}}) · [延伸：多型]({{< ref "/post/java/polymorphism.md" >}})
+[00 環境]({{< ref "/post/java/java_tutorial_0.md" >}}) · [01 第一支程式]({{< ref "/post/java/java_tutorial_1.md" >}}) · [02 型別]({{< ref "/post/java/java_tutorial_2.md" >}}) · [03 變數]({{< ref "/post/java/java_tutorial_3.md" >}}) · 04 物件導向 · [多型範例]({{< ref "/post/java/polymorphism.md" >}})
 
 ## 參考資料
 

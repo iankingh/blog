@@ -1,5 +1,5 @@
 ---
-title: "Vue 教學 18：history、hash 與部署基底"
+title: "Vue 教學 17：history、hash 與部署基底"
 date: 2026-03-22T20:18:00+08:00
 categories:
 - "筆記"
@@ -10,18 +10,18 @@ tags:
 toc: true
 draft: false
 description: "Vue 路由點得開，重新整理卻出現 404？比較 history 與 hash 模式，核對子目錄基底和伺服器設定。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 Vue 路由點得開，重新整理卻出現 404？比較 history 與 hash 模式，核對子目錄基底和伺服器設定。
 
 <!--more-->
 
-適用：Vue 3.5 與 Vue Router 4。先完成第 00 章環境與[第 15 章的路由骨架]({{< ref "/post/vue/vue-15-路由基本接線.md" >}})，後續範例依指定檔案替換。
+適用：Vue 3.5 與 Vue Router 4。先完成第 00 章環境與[第 14 章的路由骨架]({{< ref "/post/vue/vue-14-認識VueRouter與建立第一個路由專案.md" >}})，後續範例依指定檔案替換。
 
 ## 切換模式
 
-第 15 章使用 createWebHashHistory。要改為乾淨網址，在 router.js 替換 import 與 history：
+第 14 章使用 createWebHashHistory。要改為乾淨網址，在 router.js 替換 import 與 history：
 
 ```javascript
 import { createRouter, createWebHistory } from 'vue-router'
@@ -48,10 +48,9 @@ location /demo/ {
 
 hash 的 `#` 後內容不送給伺服器，通常不需 fallback，適合無 rewrite 控制的靜態空間；history 有較自然的網址但需要主機配合。GitHub Pages 專案頁需額外路由策略，不能只在開發 server 成功就視為部署完成。Memory history 用於 SSR 或測試，不會自行更新瀏覽器網址。
 
-
 ## 章節導覽
 
-[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-17-to的兩種寫法.md" >}}) · [下一章]({{< ref "/post/vue/vue-19-命名與巢狀路由.md" >}})
+[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-16-to的兩種寫法.md" >}}) · [下一章]({{< ref "/post/vue/vue-18-命名與巢狀路由.md" >}})
 
 ## 參考資料
 

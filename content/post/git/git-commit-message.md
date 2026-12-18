@@ -8,7 +8,7 @@ tags:
  - "git"
 toc: true
 description: "用繁體中文範例練習 Conventional Commits，選擇 type 和 scope、拆分不同目的的改動，標示不相容變更。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 用繁體中文範例練習 Conventional Commits，選擇 type 和 scope、拆分不同目的的改動，標示不相容變更。
@@ -48,6 +48,10 @@ BREAKING CHANGE: items 改為 tasks，客戶端需更新欄位名稱。
 ## 提交前檢查
 
 閱讀 `git diff --cached`，確認訊息與 staged 內容相符。一個提交有一個可理解目的；功能和必要測試可同一提交，不相關格式化另外拆。不要為了美觀把本來可獨立回滾的改動混在一起。產生訊息工具只協助草擬，提交者仍需核對實際 diff。
+
+## 延伸閱讀
+
+- [將主分支更新帶入工作分支]({{< ref "/post/git/git-branch-update-master.md" >}})
 
 ## 參考資料
 

@@ -9,14 +9,14 @@ tags:
 toc: true
 draft: false
 description: "Angular 專案裝不起套件時，從 npm 的錯誤訊息核對 Node.js、Angular 與 TypeScript 的相容版本。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 Angular 專案裝不起套件時，從 npm 的錯誤訊息核對 Node.js、Angular 與 TypeScript 的相容版本。
 
 <!--more-->
 
-適用：原筆記的Angular CLI／NgModule專案；新範例以Angular 20的standalone元件說明。建立專案前按官方版本表選Node與TypeScript，不能把舊專案直接套最新CLI。
+適用：Angular 20 的 standalone 專案。維護舊版 NgModule 專案時，請先依 CLI 主版本核對 Node.js 和 TypeScript 的相容範圍。
 
 ## 先保留錯誤與環境
 
@@ -28,19 +28,23 @@ npm ls @angular/core @angular/cli typescript
 npm explain typescript
 ```
 
-在專案目錄執行，讀ERESOLVE中哪個套件要求哪個版本。Angular各核心套件通常需相容major，TypeScript也有版本上限；單純安裝最新TS可能讓compiler失敗。
+在專案目錄執行，讀 ERESOLVE 中哪個套件要求哪個版本。Angular 各核心套件通常需相容 major，TypeScript 也有版本上限；單純安裝最新 TS 可能讓 compiler 失敗。
 
 ## 處理順序
 
-先核對package.json與官方相容表，選可相容的套件版本或按ng update路線升級。lockfile與package.json一致時用npm ci；npm install更新依賴圖，可能改lockfile。不要為了「乾淨」一開始就刪lockfile，否則難以追查差異。
+先核對 package.json 與官方相容表，選可相容的套件版本或按 ng update 路線升級。lockfile 與 package.json 一致時用 npm ci；npm install 更新依賴圖，可能改 lockfile。不要為了「乾淨」一開始就刪 lockfile，否則難以追查差異。
 
-`--legacy-peer-deps`忽略peer contract，`--force`容許多種衝突，不應作長期預設。若暫時為診斷使用，記錄原因並重新建立相容依賴圖後移除。
+`--legacy-peer-deps`忽略 peer contract，`--force`容許多種衝突，不應作長期預設。若暫時為診斷使用，記錄原因並重新建立相容依賴圖後移除。
 
 ## 其他錯誤
 
-EACCES檢查套件目錄許可權，不用sudo全域性install修復一切；ECONNRESET/TLS錯誤查proxy、registry與CA，不關strict-ssl。`npm cache verify`檢查快取，只有證據指向快取損壞才清理。
+EACCES 檢查套件目錄權限，不用 sudo 全域 install 修復一切；ECONNRESET/TLS 錯誤查 proxy、registry 與 CA，不關 strict-ssl。`npm cache verify`檢查快取，只有證據指向快取損壞才清理。
 
-確認修正以npm ci、專案build及測試為準，不只install成功。網路服務／private registry錯誤要留去識別化日誌與HTTP狀態，token不貼公開。
+確認修正以 npm ci、專案 build 及測試為準，不只 install 成功。網路服務／private registry 錯誤要留去識別化日誌與 HTTP 狀態，token 不貼公開。
+
+## 延伸閱讀
+
+- [了解套件鎖檔中的 registry 網址]({{< ref "/post/node/npm-omit-lockfile-registry-resolved.md" >}})
 
 ## 參考資料
 

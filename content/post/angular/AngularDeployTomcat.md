@@ -9,39 +9,43 @@ tags:
 toc: true
 draft: false
 description: "Angular 部署到 Tomcat 後，為什麼按連結正常，重新整理卻出現 404？從建置路徑、路由模式和 API 回應找原因。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 Angular 部署到 Tomcat 後，為什麼按連結正常，重新整理卻出現 404？從建置路徑、路由模式和 API 回應找原因。
 
 <!--more-->
 
-適用：Angular原有NgModule專案的設計情境；新程式片段採Angular20 standalone方式，舊版差異另列。先使用與專案相容的Node／TypeScript。
+適用：Angular 20。若專案使用 NgModule，請先確認元件宣告與模組匯入位置。
 
 ## 建置與放置
 
-原部署情境為Tomcat9、Angular CLI專案，部署路徑假設`/task-app/`：
+原部署情境為 Tomcat9、Angular CLI 專案，部署路徑假設`/task-app/`：
 
 ```bash
 npx ng build --configuration production --base-href /task-app/
 ```
 
-檢視angular.json的outputPath，新builder可能輸出到`dist/專案/browser/`。把**含index.html的目錄內容**放Tomcat的webapps/task-app，不再套一層browser。靜態SPA本身不需要Java Servlet程式才能顯示。
+檢視 angular.json 的 outputPath，新 builder 可能輸出到`dist/專案/browser/`。把**含 index.html 的目錄內容**放 Tomcat 的 webapps/task-app，不再套一層 browser。靜態 SPA 本身不需要 Java Servlet 程式才能顯示。
 
 ## 路由策略
 
-首次開啟 `/task-app/` 應正常；history模式直接開 `/task-app/about` 時Tomcat會尋找該資源，可能404。可選hash策略：在standalone `provideRouter(routes, withHashLocation())`，或舊RouterModule.forRoot(routes,{useHash:true})。這讓網址變為`/task-app/#/about`，不用伺服器fallback。
+首次開啟 `/task-app/` 應正常；history 模式直接開 `/task-app/about` 時 Tomcat 會尋找該資源，可能 404。可選 hash 策略：在 standalone `provideRouter(routes, withHashLocation())`，或舊 RouterModule.forRoot(routes,{useHash:true})。這讓網址變為`/task-app/#/about`，不用伺服器 fallback。
 
-若需history，設定該應用專用rewrite／forward到index.html，並排除JS、CSS、圖片及API。不要在全站把所有404都映到index.html，否則缺資源得到200 HTML、API錯誤被掩蓋。單純error-page可能保留404狀態且不同容器行為，需檢查Network而非只看頁面。
+若需 history，設定該應用專用 rewrite／forward 到 index.html，並排除 JS、CSS、圖片及 API。不要在全站把所有 404 都映到 index.html，否則缺資源得到 200 HTML、API 錯誤被掩蓋。單純 error-page 可能保留 404 狀態且不同容器行為，需檢查 Network 而非只看頁面。
 
 ## 驗收順序
 
-1. 清除舊建置殘留，用新bundle完整替換同一應用，避免index與hash檔版本不一致。
+1. 清除舊建置殘留，用新 bundle 完整替換同一應用，避免 index 與 hash 檔版本不一致。
 2. 首頁、點連結、直接開子路徑、重新整理與返回鍵都測。
-3. Network確認JS/CSS的MIME與200回應，不是登入頁或HTML fallback。
-4. API以實際base URL測，核對CORS、proxy與認證；開發server的proxy不會跟著dist部署。
+3. Network 確認 JS/CSS 的 MIME 與 200 回應，不是登入頁或 HTML fallback。
+4. API 以實際 base URL 測，核對 CORS、proxy 與認證；開發 server 的 proxy 不會跟著 dist 部署。
 
-Tomcat服務安裝、管理帳號與Java版本是容器維運，參考Tomcat系列，不為靜態站修改所有server.xml的Host。production與本機環境檔都是前端公開資訊，不放密碼。
+Tomcat 服務安裝、管理帳號與 Java 版本是容器維運，參考 Tomcat 系列，不為靜態站修改所有 server.xml 的 Host。production 與本機環境檔都是前端公開資訊，不放密碼。
+
+## 延伸閱讀
+
+- [確認 Tomcat 的應用路徑與上傳限制]({{< ref "/post/server/tomcatSetserverxml.md" >}})
 
 ## 參考資料
 

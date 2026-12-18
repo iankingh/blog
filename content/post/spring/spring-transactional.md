@@ -9,26 +9,26 @@ tags:
  - "spring"
 toc: true
 description: "加了 @Transactional，發生例外時資料會回滾嗎？透過代理呼叫與測試，對照 Spring 和 JTA 的交易規則。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 加了 @Transactional，發生例外時資料會回滾嗎？透過代理呼叫與測試，對照 Spring 和 JTA 的交易規則。
 
 <!--more-->
 
-適用：保留原 Spring／Spring Boot 歷史筆記；可重現練習統一採 Spring Boot 3.5.16、JDK 25 與 Maven，使用 jakarta 套件。編譯目標為 Java 25；上線仍需核對依賴及部署環境。
+適用：Spring Boot 3.5.16、JDK 25 與 Maven。
 
 先備：先依[共用 Spring Boot 練習專案]({{< ref "/post/spring-boot/spring-boot-interview.md" >}})建立 pom.xml 與 NoteApplication，再加入本文檔案。
 
 ## 註解與預設
 
-Spring的`org.springframework.transaction.annotation.Transactional`提供propagation、isolation、readOnly、timeout等；JavaEE舊`javax.transaction.Transactional`目前對應`jakarta.transaction.Transactional`，不是JPA本身的註解。選擇依框架與交易管理器，不按出現年份判斷好壞。
+Spring 的`org.springframework.transaction.annotation.Transactional`提供 propagation、isolation、readOnly、timeout 等；JavaEE 舊`javax.transaction.Transactional`目前對應`jakarta.transaction.Transactional`，不是 JPA 本身的註解。選擇依框架與交易管理器，不按出現年份判斷好壞。
 
-Spring常見預設是REQUIRED、RuntimeException／Error回滾，checked exception需rollbackFor等明確設定；Spring6.2可配置全域預設回滾策略，因此仍要查實際設定。readOnly是最佳化提示，不保證資料庫拒絕所有寫入。
+Spring 常見預設是 REQUIRED、RuntimeException／Error 回滾，checked exception 需 rollbackFor 等明確設定；Spring6.2 可配置全域預設回滾策略，因此仍要查實際設定。readOnly 是最佳化提示，不保證資料庫拒絕所有寫入。
 
 ## 代理服務與測試
 
-先完成JPA篇Task／TaskRepository，新增TaskService.java：
+先完成 JPA 篇 Task／TaskRepository，新增 TaskService.java：
 
 ```java
 package notes;
@@ -66,13 +66,17 @@ class TaskServiceTest {
 }
 ```
 
-mvn test -Dtest=TaskServiceTest應通過；測試本身不包@Transactional，以免測試外層交易掩蓋服務是否真有代理。
+mvn test -Dtest=TaskServiceTest 應通過；測試本身不包@Transactional，以免測試外層交易掩蓋服務是否真有代理。
 
 ## 邊界
 
-同一物件內部self-invocation通常繞過代理，new出來的服務也不會被Spring攔截。跨執行緒、HTTP或不同資料來源不會自動共享一個交易；REQUIRES_NEW需額外連線且可能加劇pool耗盡。不要在長交易中做不可靠遠端呼叫，也不吞掉例外讓外層誤以為成功。
+同一物件內部 self-invocation 通常繞過代理，new 出來的服務也不會被 Spring 攔截。跨執行緒、HTTP 或不同資料來源不會自動共享一個交易；REQUIRES_NEW 需額外連線且可能加劇 pool 耗盡。不要在長交易中做不可靠遠端呼叫，也不吞掉例外讓外層誤以為成功。
 
-確認回滾以資料庫結果與交易日誌為準，不只看到exception。非關聯資料庫與reactive交易還需不同管理器和context傳播策略。
+確認回滾以資料庫結果與交易日誌為準，不只看到 exception。非關聯資料庫與 reactive 交易還需不同管理器和 context 傳播策略。
+
+## 延伸閱讀
+
+- [將 API 行為記錄在 OpenAPI 文件]({{< ref "/post/spring-boot/spring-boot-Swagger2.md" >}})
 
 ## 參考資料
 

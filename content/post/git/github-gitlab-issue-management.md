@@ -1,7 +1,7 @@
 ---
 title: "GitHub／GitLab Issue 管理：提報指南、Markdown 錨點與 Issue 範本"
 date: 2026-11-17
-lastmod: 2026-11-17
+lastmod: 2026-12-18T20:39:48+08:00
 description: "用 Markdown 建立提報指南，透過表格連到 Bug 與功能建議範本。示範 GitHub 置頂 Issue、範本選單，以及 GitLab 的說明範本與 README 入口。"
 categories:
   - "筆記"
@@ -157,6 +157,10 @@ GitLab 官方文件有記載看板排序，Issue 清單置頂則有一項公開�
 - 從 GitHub 的 Issues 列表或 GitLab 的專案首頁打開指南。點「先搜尋」和「選擇範本」，確認會跳到各自的段落。
 - 逐一點擊 Bug 回報和功能建議連結。Bug 範本應出現環境、重現步驟與結果欄位，功能建議範本應出現問題及使用情境欄位。看到預填內容就能完成檢查。
 - 若連結只打開空白表單，先確認檔案是否已合併到預設分支，再比對檔名、大小寫和編碼。GitHub 範例使用含 `.md` 的檔名，GitLab 範例使用不含副檔名的範本名稱。
+
+## 延伸閱讀
+
+- [寫出可重現的錯誤報告]({{< ref "/post/other/ask-questions.md" >}})
 
 ## 參考資料
 

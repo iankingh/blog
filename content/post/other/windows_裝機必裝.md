@@ -8,38 +8,42 @@ tags:
  - "windows"
 toc: true
 description: "重灌 Windows 後該裝哪些開發工具？依工作需求選擇軟體，核對下載來源、記錄版本並檢查安裝結果。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 重灌 Windows 後該裝哪些開發工具？依工作需求選擇軟體，核對下載來源、記錄版本並檢查安裝結果。
 
 <!--more-->
 
-適用：受支援Windows開發環境的工具規劃；不代表每個產品都必裝或目前都免費。
+適用：受支援 Windows 開發環境的工具規劃；不代表每個產品都必裝或目前都免費。
 
 ## 按任務選工具
 
 | 任務 | 原清單中的工具 | 安裝後檢查 |
 | --- | --- | --- |
-| 編輯與版控 | VS Code、Git、Fork | git version、editor與credential設定 |
-| API除錯 | Postman | 本地測試API與環境秘密分離 |
-| VM／開發環境 | Vagrant、VMware、VirtualBox | provider、CPU架構與虛擬化相容 |
-| 網路診斷 | Wireshark | 驅動、capture許可權與合法測試介面 |
-| 壓縮與文字 | 7-Zip、Notepad++ | 支援格式與UTF-8檔案 |
+| 編輯與版控 | VS Code、Git、Fork | git version、editor 與 credential 設定 |
+| API 除錯 | Postman | 本地測試 API 與環境秘密分離 |
+| VM／開發環境 | Vagrant、VMware、VirtualBox | provider、CPU 架構與虛擬化相容 |
+| 網路診斷 | Wireshark | 驅動、capture 權限與合法測試介面 |
+| 壓縮與文字 | 7-Zip、Notepad++ | 支援格式與 UTF-8 檔案 |
 | 圖片／規劃 | Flameshot、XMind | 截圖快捷鍵與匯出能力 |
-| 行動與語言 | Android Studio、Go | SDK與PATH按專案設定 |
+| 行動與語言 | Android Studio、Go | SDK 與 PATH 按專案設定 |
 
-Zoom、Notion、輸入法與CrystalDiskInfo屬於協作／習慣或硬體檢查，不和編譯工具混作Java專案依賴。Windows本身的截圖工具可能已經滿足需求，先確認需求再加軟體。
+Zoom、Notion、輸入法與 CrystalDiskInfo 屬於協作／習慣或硬體檢查，不和編譯工具混作 Java 專案依賴。Windows 本身的截圖工具可能已經滿足需求，先確認需求再加軟體。
 
 ## 來源與固定版本
 
-從原廠取得安裝包並核對簽章／校驗。使用winget等管理器先查packageId與來源，例如 `winget search --id Git.Git --exact`，確認後再安裝；可用`winget list`記錄環境。不要複製一串未核對的全域性安裝指令碼。
+從原廠取得安裝包並核對簽章／校驗。使用 winget 等管理器先查 packageId 與來源，例如 `winget search --id Git.Git --exact`，確認後再安裝；可用`winget list`記錄環境。不要複製一串未核對的全域安裝指令碼。
 
-編輯器plugin與app分開維護，避免匯入陌生設定執行任意任務。JDK、Node和SDK按專案版本固定，不能靠裝「最新版所有工具」保證舊專案執行。安裝完記錄版本、完成一個本地build與復原步驟。
+編輯器 plugin 與 app 分開維護，避免匯入陌生設定執行任意任務。JDK、Node 和 SDK 按專案版本固定，不能靠裝「最新版所有工具」保證舊專案執行。安裝完記錄版本、完成一個本地 build 與復原步驟。
 
 ## 更新與取捨
 
-原2021清單有拼字與產品命名變化，已修正Notepad++、Postman、VMware等名稱。價格、授權和OS支援會變，購買／部署前讀原廠當前條款。本篇提供用途清單，不聲稱所有軟體現時可直接無授權商用。
+原 2021 清單有拼字與產品命名變化，已修正 Notepad++、Postman、VMware 等名稱。價格、授權和 OS 支援會變，購買／部署前讀原廠當前條款。本篇提供用途清單，不聲稱所有軟體現時可直接無授權商用。
+
+## 延伸閱讀
+
+- [準備 WSL 2 與 Docker]({{< ref "/post/docker/install-docker-on-windows-WSL.md" >}})
 
 ## 參考資料
 
@@ -47,4 +51,4 @@ Zoom、Notion、輸入法與CrystalDiskInfo屬於協作／習慣或硬體檢查�
 - [VSCode](https://code.visualstudio.com/docs/setup/windows)
 - [Git Windows](https://gitforwindows.org/)
 - [Wireshark](https://www.wireshark.org/docs/)
-- [原始參考入口 1](https://github.com/flameshot-org/flameshot)
+- [Flameshot 螢幕擷取工具原始碼](https://github.com/flameshot-org/flameshot)

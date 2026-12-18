@@ -1,5 +1,5 @@
 ---
-title: "Vue 教學 30：SSR 的伺服器邊界與最小範例"
+title: "Vue 教學 28：SSR 的伺服器邊界與最小範例"
 date: 2026-03-22T20:30:00+08:00
 categories:
 - "筆記"
@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "使用 Node 與 Vue server-renderer 回傳 HTML，釐清 SSR、hydration 與跨請求狀態。"
-lastmod: 2026-10-07T20:50:40+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 使用 Node 與 Vue server-renderer 回傳 HTML，釐清 SSR、hydration 與跨請求狀態。
@@ -59,12 +59,11 @@ server.listen(3000, '127.0.0.1', () => console.log('http://127.0.0.1:3000'))
 
 此例只產生 HTML，沒有客戶端互動與 hydration。完整 SSR 還需 client entry 以 createSSRApp.mount 接管相同 DOM、伺服器與客戶端一致的初始資料、資源清單、路由 isReady 及錯誤碼處理。建議專案採成熟 SSR 框架再依需求擴充，不把上述示範直接當 production server。
 
-伺服器不能直接使用 window、document 或 localStorage；瀏覽器 API 放 mounted。隨機值、時區或不同資料來源容易造成 hydration mismatch。使用 render 函式將 title 當文位元組點可進行轉義；序列化 JSON 到 HTML 則需額外防止 script 注入。
-
+伺服器不能直接使用 window、document 或 localStorage；瀏覽器 API 放 mounted。隨機值、時區或不同資料來源容易造成 hydration mismatch。使用 render 函式將 title 當作文字節點可進行轉義；序列化 JSON 到 HTML 則需額外防止 script 注入。
 
 ## 章節導覽
 
-[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-29-Vue動畫.md" >}}) · [下一章]({{< ref "/post/vue/vue-31-實戰doubanmovie.md" >}})
+[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-27-Vue動畫.md" >}}) · [下一章]({{< ref "/post/vue/vue-29-實戰doubanmovie.md" >}})
 
 ## 參考資料
 

@@ -9,41 +9,41 @@ tags:
 toc: true
 draft: false
 description: "維護 Kafka Eagle／EFAK 時，從 ZooKeeper 或 KRaft 模式確認版本相容性，再檢查 broker 位址、JMX 與認證設定。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 維護 Kafka Eagle／EFAK 時，從 ZooKeeper 或 KRaft 模式確認版本相容性，再檢查 broker 位址、JMX 與認證設定。
 
 <!--more-->
 
-適用：原Kafka Eagle／EFAK的ZooKeeper時代部署筆記；版本與Kafka支援需檢視所選工具release，不套用到全部Kafka版本。
+適用：原 Kafka Eagle／EFAK 的 ZooKeeper 時代部署筆記；版本與 Kafka 支援需檢視所選工具 release，不套用到全部 Kafka 版本。
 
 ## 使用前確認
 
-先列出EFAK release、JDK、Kafka與metadata模式。舊system-config.properties使用ZooKeeper cluster地址與efak.*，較新工具／版本可能改變配置來源；不可直接把完整舊樣本貼進新包並認為啟用。下載官方release、核對示例配置與啟動指令碼，再設KE_HOME為實際工具目錄。
+先列出 EFAK release、JDK、Kafka 與 metadata 模式。舊 system-config.properties 使用 ZooKeeper cluster 地址與 efak.*，較新工具／版本可能改變配置來源；不可直接把完整舊樣本貼進新包並認為啟用。下載官方 release、核對示例配置與啟動指令碼，再設 KE_HOME 為實際工具目錄。
 
 ## Listener 與安全協定
 
-listeners是broker實際監聽，advertised.listeners是client取得metadata後連線的地址；容器內／外網必須都能解析實際公佈的地址。SASL_PLAINTEXT有認證但無傳輸加密，PLAINTEXT既非認證亦非加密；SASL_SSL加入TLS與SASL，不能將SSL概括為自動授權。
+listeners 是 broker 實際監聽，advertised.listeners 是 client 取得 metadata 後連線的地址；容器內／外網必須都能解析實際公佈的地址。SASL_PLAINTEXT 有認證但無傳輸加密，PLAINTEXT 既非認證亦非加密；SASL_SSL 加入 TLS 與 SASL，不能將 SSL 概括為自動授權。
 
-如果bootstrap地址能連但topic操作超時，檢查metadata中的advertised地址，而不是只ping第一臺broker。Kafka命令列client先以相同認證設定測cluster，再加入UI，可區分broker與工具問題。
+如果 bootstrap 地址能連但 topic 操作超時，檢查 metadata 中的 advertised 地址，而不是只 ping 第一臺 broker。Kafka 命令列 client 先以相同認證設定測 cluster，再加入 UI，可區分 broker 與工具問題。
 
 ## 舊配置的分類
 
-- 叢集連線：cluster別名、ZooKeeper或支援的bootstrap入口。
-- 監控：JMX／metrics地址、port與認證；不同於Kafka業務port。
-- 工具storage：自己的DB、帳號與遷移設定，不能使用公開demo弱密碼。
-- Web介面：監聽位置、使用者許可權與管理入口。
+- 叢集連線：cluster 別名、ZooKeeper 或支援的 bootstrap 入口。
+- 監控：JMX／metrics 地址、port 與認證；不同於 Kafka 業務 port。
+- 工具 storage：自己的 DB、帳號與遷移設定，不能使用公開 demo 弱密碼。
+- Web 介面：監聽位置、使用者權限與管理入口。
 
-原硬編碼的內網地址、資料庫與認證樣本不當可直接用的環境，按實際部署提供秘密與最小許可權。JMX若開放遠端，核對認證、TLS與網路範圍，不能為圖表方便關閉所有保護。
+部署時請勿沿用範例中的內網位址、資料庫或認證資訊，按實際部署提供秘密與最小權限。JMX 若開放遠端，核對認證、TLS 與網路範圍，不能為圖表方便關閉所有保護。
 
-## KRaft與替代
+## KRaft 與替代方案
 
-Kafka4移除ZooKeeper模式，新建Kafka不能照舊ZK配置啟動。工具是否支援KRaft、SASL、ACL及metrics，按對應release確認；不支援時評估支援bootstrap/KRaft的監控UI與Prometheus類指標系統。
+Kafka 4.0 移除 ZooKeeper 模式，新建 Kafka 不能照舊 ZK 配置啟動。工具是否支援 KRaft、SASL、ACL 及 metrics，按對應 release 確認；不支援時評估支援 bootstrap/KRaft 的監控 UI 與 Prometheus 類指標系統。
 
 ## 驗收
 
-在測試cluster讀broker／topic與消費者lag，與Kafka原生命令結果比對；停一個測試broker觀察狀態，再恢復。lag只是消費進度差，不等於業務成功。本文未建立Kafka叢集或寫入外部服務，配置概念僅官方核對，不聲稱GUI所有版本可重現。
+在測試 cluster 讀 broker／topic 與消費者 lag，與 Kafka 原生命令結果比對；停一個測試 broker 觀察狀態，再恢復。lag 只是消費進度差，不等於業務成功。本文未建立 Kafka 叢集或寫入外部服務，配置概念僅官方核對，不聲稱 GUI 所有版本可重現。
 
 ## 參考資料
 

@@ -8,14 +8,14 @@ tags:
  - "git"
 toc: true
 description: "想撤回一次 Git 提交，還是只想還原某個檔案？對照 revert、reset 與工作目錄還原的影響。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 想撤回一次 Git 提交，還是只想還原某個檔案？對照 revert、reset 與工作目錄還原的影響。
 
 <!--more-->
 
-適用：Git 2.x 的已存在專案；需要了解第 1 篇的 staged / unstaged 差異。
+適用：Git 2.x 的已存在專案；需先了解[Git 基本流程]({{< ref "/post/git/git-command.md" >}})中的 staged / unstaged 差異。
 
 ## 常用的唯讀檢查
 

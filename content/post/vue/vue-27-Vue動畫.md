@@ -1,5 +1,5 @@
 ---
-title: "Vue 教學 29：Transition 與列表動畫"
+title: "Vue 教學 27：Transition 與列表動畫"
 date: 2026-03-22T20:29:00+08:00
 categories:
 - "筆記"
@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "完成進出場與排序動畫，讓 key、CSS class 與降低動態偏好互相配合。"
-lastmod: 2026-10-07T20:50:40+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 完成進出場與排序動畫，讓 key、CSS class 與降低動態偏好互相配合。
@@ -55,10 +55,9 @@ Vue 3 用 `*-enter-from`，Vue 2 常見的是 `*-enter`。原筆記的 Vuex 待�
 
 降低動態偏好停用動畫；視覺過場不能成為理解內容的唯一方式。動態尺寸、遠端圖片載入與長列表仍需實機檢查，編譯成功不代表動畫時序正確。
 
-
 ## 章節導覽
 
-[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-28-Vite工具.md" >}}) · [下一章]({{< ref "/post/vue/vue-30-SSR服務端渲染.md" >}})
+[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-26-Vite工具.md" >}}) · [下一章]({{< ref "/post/vue/vue-28-SSR服務端渲染.md" >}})
 
 ## 參考資料
 

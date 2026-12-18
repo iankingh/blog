@@ -12,14 +12,14 @@ tags:
 - "JDK"
 toc: true
 description: "建立兩個 Java 物件，觀察哪些資料各自保存、哪些會共用，再比較區域變數、實體欄位和靜態欄位。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 建立兩個 Java 物件，觀察哪些資料各自保存、哪些會共用，再比較區域變數、實體欄位和靜態欄位。
 
 <!--more-->
 
-適用：JDK 25 編譯與執行；保留原筆記的基礎語法與教學情境。先安裝 JDK 25，並依第 0 篇確認編譯／執行環境。
+適用：JDK 25。若尚未設定環境，先完成[Java 入門 00 的編譯與執行檢查]({{< ref "/post/java/java_tutorial_0.md" >}})。
 
 ## 命名與生命週期
 
@@ -64,14 +64,13 @@ first 與 second 的 score 分開，created 記錄建立兩個物件。amount、
 
 ## 系列導覽
 
-[00 環境]({{< ref "/post/java/java_tutorial_0.md" >}}) · [01 第一支程式]({{< ref "/post/java/java_tutorial_1.md" >}}) · [02 型別]({{< ref "/post/java/java_tutorial_2.md" >}}) · [03 變數]({{< ref "/post/java/java_tutorial_3.md" >}}) · [04 物件導向]({{< ref "/post/java/java_tutorial_4.md" >}}) · [多型範例]({{< ref "/post/java/polymorphism.md" >}})
-
-[上一章]({{< ref "/post/java/java_tutorial_2.md" >}}) · [下一章]({{< ref "/post/java/java_tutorial_4.md" >}})
+[00 環境]({{< ref "/post/java/java_tutorial_0.md" >}}) · [01 第一支程式]({{< ref "/post/java/java_tutorial_1.md" >}}) · [02 型別]({{< ref "/post/java/java_tutorial_2.md" >}}) · 03 變數 · [04 物件導向]({{< ref "/post/java/java_tutorial_4.md" >}}) · [多型範例]({{< ref "/post/java/polymorphism.md" >}})
 
 ## 參考資料
 
+- [Java SE 25 語言規格第 16 章：明確賦值](https://docs.oracle.com/javase/specs/jls/se25/html/jls-16.html)
+- [Java SE 21 語言規格第 16 章：明確賦值](https://docs.oracle.com/javase/specs/jls/se21/html/jls-16.html)
 - [Java 25 宣告、識別字與未命名變數](https://docs.oracle.com/javase/specs/jls/se25/html/jls-6.html#jls-6.1)
-
-- [JDK 25 變數初始化規格](https://docs.oracle.com/en/java/javase/25/jls/se25/html/jls-16.html)
+- [JDK 25 變數初始化規格，舊連結轉至文件首頁](https://docs.oracle.com/en/java/javase/25/jls/se25/html/jls-16.html)
 - [變數](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html)
-- [變數初始化規格（Java 21 歷史參考）](https://docs.oracle.com/en/java/javase/21/jls/se21/html/jls-16.html)
+- [變數初始化規格（Java 21 歷史參考），舊連結轉至文件首頁](https://docs.oracle.com/en/java/javase/21/jls/se21/html/jls-16.html)

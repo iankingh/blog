@@ -1,5 +1,5 @@
 ---
-title: "Vue 教學 21：query 與 params 的接收及驗證"
+title: "Vue 教學 20：query 與 params 的接收及驗證"
 date: 2026-03-22T20:21:00+08:00
 categories:
 - "筆記"
@@ -10,14 +10,14 @@ tags:
 toc: true
 draft: false
 description: "用任務編號與頁碼比較路徑引數、查詢引數，避免直接把網址值當成可信數字。"
-lastmod: 2026-10-07T20:50:40+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 用任務編號與頁碼比較路徑引數、查詢引數，避免直接把網址值當成可信數字。
 
 <!--more-->
 
-適用：Vue 3.5 與 Vue Router 4。使用[第 15 章路由骨架]({{< ref "/post/vue/vue-15-路由基本接線.md" >}})；涉及 task 路由時，先加入第 17 章的 `/tasks/:id` 與 Task.vue。
+適用：Vue 3.5 與 Vue Router 4。使用[第 14 章路由骨架]({{< ref "/post/vue/vue-14-認識VueRouter與建立第一個路由專案.md" >}})；先加入[第 16 章]({{< ref "/post/vue/vue-16-to的兩種寫法.md" >}})的 `/tasks/:id` 與 Task.vue。
 
 ## 傳送引數
 
@@ -53,10 +53,9 @@ params 在 routes 中必須有對應的動態片段；路徑缺少必填 id 會�
 
 `router.push({ path: '/tasks', params: { id: '7' } })` 不會自動變成 `/tasks/7`。使用 name 並讓 Router 編碼，避免手動串接帶斜線或空白的識別值。後端還是要檢查使用者能否讀取對應任務。
 
-
 ## 章節導覽
 
-[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-20-路由元件生命週期.md" >}}) · [下一章]({{< ref "/post/vue/vue-22-路由props配置.md" >}})
+[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [上一章]({{< ref "/post/vue/vue-19-路由元件生命週期.md" >}}) · [下一章]({{< ref "/post/vue/vue-21-路由props配置.md" >}})
 
 ## 參考資料
 

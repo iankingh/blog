@@ -8,7 +8,7 @@ tags:
  - "hugo"
 toc: true
 description: "從文章與圖片到子目錄預覽，建立可重現的 Hugo 內容維護與建置流程。"
-lastmod: 2026-11-27T07:35:30+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 從文章與圖片到子目錄預覽，建立可重現的 Hugo 內容維護與建置流程。
@@ -26,7 +26,7 @@ hugo server --bind 127.0.0.1 --port 1315
 hugo --minify --destination /tmp/blog-build-check
 ```
 
-網址依終端顯示，本站含`/blog/`。正式建置不含draft:true；-D僅用於草稿預覽。public是Hugo預設建置輸出，已由Git忽略，可重新產生。正式部署使用暫存產物發布至gh-pages。
+網址依終端顯示，本站含`/blog/`。正式建置不含 draft:true；-D 僅用於草稿預覽。public 是 Hugo 預設建置輸出，已由 Git 忽略，可重新產生。正式部署使用暫存產物發布至 gh-pages。
 
 ## 移除主題前，先比對建置產物
 
@@ -42,27 +42,30 @@ hugo --minify --destination /tmp/blog-build-check
 
 ## 新站與文章
 
-新站可`hugo new site myblog`，再安裝相容主題、配置theme與baseURL。本站新文章用`hugo new content post/topic/new-note.md`，檢查archetype產生的front matter：
+新站可`hugo new site myblog`，再安裝相容主題、配置 theme 與 baseURL。本站新文章用`hugo new content post/topic/new-note.md`，檢查 archetype 產生的 front matter：
 
 ```yaml
 title: "具體的技術主題"
 date: 2026-10-06T12:00:00+08:00
-lastmod: 2026-10-06T12:00:00+08:00
 draft: true
 description: "說明用途與讀者能完成的事。"
 categories: ["筆記"]
 tags: ["Git"]
 ```
 
-date記原發布時間，lastmod僅在實際修訂時更新，不能為了看起來新而改原date。本站任務列表用lastmod排序與顯示，每頁10篇、每列最多2篇。
+首次發布只填 `date`，日後實際修訂才新增或更新 `lastmod`，不能為了看起來新而改原 date。本站任務列表用 lastmod 排序與顯示，每頁 10 篇、每列最多 2 篇。
 
 ## 圖片與內部連結
 
-static/images/demo.png對映為images/demo.png，不在網址加/static。baseURL有/blog時優先用Hugo的ref／資源處理以配合部署；本站Markdown圖片render hook處理根路徑的站點字首。圖片必須有描述性alt，純裝飾由版面明確決定空alt。
+static/images/demo.png 對映為 images/demo.png，不在網址加/static。baseURL 有/blog 時優先用 Hugo 的 ref／資源處理以配合部署；本站 Markdown 圖片 render hook 處理根路徑的站點字首。圖片必須有描述性 alt，純裝飾由版面明確決定空 alt。
 
-程式碼用有語言fence，如bash/java/vue，不把原始script放文章HTML。內部文章使用ref，檔案路徑不變即保持既有URL。建置成功後還需查連結、資源、搜尋索引與手機排版。
+程式碼用有語言 fence，如 bash/java/vue，不把原始 script 放文章 HTML。內部文章使用 ref，檔案路徑不變即保持既有 URL。建置成功後還需查連結、資源、搜尋索引與手機排版。
 
-原`hchoco`是拼字錯誤；Windows安裝可按Hugo官方方式選hugo-extended，package來源與版本另核對，不任意全域性升級造成CI差異。
+Windows 安裝可按 Hugo 官方方式選 hugo-extended，package 來源與版本另核對，不任意全域升級造成 CI 差異。
+
+## 延伸閱讀
+
+- [選擇程式碼高亮方式]({{< ref "/post/hugo/HugoAddPrism.md" >}})
 
 ## 參考資料
 
@@ -75,4 +78,4 @@ static/images/demo.png對映為images/demo.png，不在網址加/static。baseUR
 - [使用Github部署Hugo靜態網站](https://kira5033.github.io/2019/05/%E4%BD%BF%E7%94%A8github%E9%83%A8%E7%BD%B2hugo%E9%9D%9C%E6%85%8B%E7%B6%B2%E7%AB%99/)
 - [hugo搭建靜態部落格 | 生信筆記](https://www.bioinfo-scrounger.com/archives/809/)
 - [使用Hugo搭建部落格系統 - XniLe - Ops 2.0](https://blog.dianduidian.com/post/%E4%BD%BF%E7%94%A8hugo%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2%E7%B3%BB%E7%BB%9F/)
-- [原始參考入口 1](https://hugo-next.eu.org)
+- [Hugo NexT 主題網站（歷史參考）](https://hugo-next.eu.org)

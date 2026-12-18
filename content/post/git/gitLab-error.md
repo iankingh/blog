@@ -9,7 +9,7 @@ tags:
  - "gitLab"
 toc: true
 description: "GitLab 回傳 401、403 或 SSH 連線失敗時，依序檢查權杖、認證快取、憑證與網路狀態。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 GitLab 回傳 401、403 或 SSH 連線失敗時，依序檢查權杖、認證快取、憑證與網路狀態。
@@ -21,8 +21,8 @@ GitLab 回傳 401、403 或 SSH 連線失敗時，依序檢查權杖、認證快
 ## HTTPS 診斷順序
 
 1. 用 `git remote -v` 確認 repository URL，排除舊網域與拼字。
-2. 在瀏覽器確認帳號對專案有存取權，private 專案不一定把不存在與無許可權分開顯示。
-3. 若啟用 2FA 或伺服器禁密碼認證，以有效 token 按該 GitLab 版本檔案提供；clone/fetch 與 push 所需 scope 不同。
+2. 在瀏覽器確認帳號對專案有存取權，private 專案不一定把不存在與無權限分開顯示。
+3. 若啟用 2FA 或伺服器禁密碼認證，以有效 token 按該 GitLab 版本文件提供；clone/fetch 與 push 所需 scope 不同。
 4. 檢查 token 是否過期、撤銷，以及 Windows Credential Manager / Git credential helper 是否仍儲存舊憑證。
 
 ```bash
@@ -34,11 +34,15 @@ git ls-remote origin
 
 ## SSH 與其他問題
 
-GitLab.com 可用 `ssh -T git@gitlab.com` 測認證；自架用實際 hostname 與 port。首次連線核對官方或管理員提供的 host fingerprint，不能直接忽略。SSH 成功不等於對所有專案有寫入許可權。
+GitLab.com 可用 `ssh -T git@gitlab.com` 測認證；自架用實際 hostname 與 port。首次連線核對官方或管理員提供的 host fingerprint，不能直接忽略。SSH 成功不等於對所有專案有寫入權限。
 
-401 多為認證，403 可能為許可權／政策，TLS 錯誤先查時間、CA 與代理，連線逾時查DNS、port及VPN；不要以 `http.sslVerify=false` 躲過憑證驗證。
+401 多為認證，403 可能為權限／政策，TLS 錯誤先查時間、CA 與代理，連線逾時查 DNS、port 及 VPN；不要以 `http.sslVerify=false` 躲過憑證驗證。
 
-確認修復用原 repository 的 ls-remote/fetch；若只是讀許可權測試，不為驗證而建立無意義提交或 push。
+確認修復用原 repository 的 ls-remote/fetch；若只是讀權限測試，不為驗證而建立無意義提交或 push。
+
+## 延伸閱讀
+
+- [檢查遠端網址與追蹤關係]({{< ref "/post/git/git-note.md" >}})
 
 ## 參考資料
 

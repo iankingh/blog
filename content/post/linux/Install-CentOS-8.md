@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "回顧在虛擬機安裝 CentOS Linux 8 的磁碟、網路與帳號設定，了解停止維護後選擇替代發行版的考量。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 回顧在虛擬機安裝 CentOS Linux 8 的磁碟、網路與帳號設定，了解停止維護後選擇替代發行版的考量。
@@ -28,8 +28,8 @@ CentOS Linux 8 的 EOL 日期為 2021-12-31。新環境可評估 CentOS Stream�
 
 1. 由 ISO 開機，選 Install，設定語言與鍵盤。
 2. 在 Installation Summary 選目的磁碟，確認只選 VM 的專用磁碟；初學採自動分割，手動分割先規劃 `/`、boot 與所需 swap。
-3. 選時區、同步時間、設定 hostname 與網絡卡；確認 DHCP 或靜態地址符合所在網段。
-4. 選擇軟體組合，如 Minimal Install。建立具管理許可權的一般帳號，設定強密碼。
+3. 選時區、同步時間、設定 hostname 與網路介面卡；確認 DHCP 或靜態地址符合所在網段。
+4. 選擇軟體組合，如 Minimal Install。建立具管理權限的一般帳號，設定強密碼。
 5. 開始安裝，完成後解除安裝 ISO 並重開，避免又進安裝畫面。
 
 ## 開機確認
@@ -43,9 +43,13 @@ ip route
 systemctl --failed
 ```
 
-應從硬碟進系統，根目錄掛在預期虛擬磁碟、網路地址／default route正確、沒有意外失敗服務。若無網路先看網絡卡狀態與VM NAT/bridge，再檢查DNS，不先換掉所有repo。
+應從硬碟進系統，根目錄掛在預期虛擬磁碟、網路地址／default route 正確、沒有意外失敗服務。若無網路先看網路介面卡狀態與 VM NAT/bridge，再檢查 DNS，不先換掉所有 repo。
 
-Cockpit 若實際需要，依受支援系統的套件檔案安裝並只向管理網段開放；不要因筆記有一個命令就在歷史系統上公開9090。舊系統遷移先備份、另建新VM還原與測試，保留回復路線。
+Cockpit 若實際需要，依受支援系統的套件檔案安裝並只向管理網段開放；不要因筆記有一個命令就在歷史系統上公開 9090。舊系統遷移先備份、另建新 VM 還原與測試，保留回復路線。
+
+## 延伸閱讀
+
+- [檢查舊系統的 Docker 安裝限制]({{< ref "/post/docker/install-docker-on-centos8.md" >}})
 
 ## 參考資料
 
@@ -55,6 +59,6 @@ Cockpit 若實際需要，依受支援系統的套件檔案安裝並只向管理
 - [AlmaLinux 文件](https://wiki.almalinux.org/)
 - [參考 Red Hat swap 建議](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/managing_storage_devices/getting-started-with-swap_managing-storage-devices#recommended-system-swap-space_getting-started-with-swap)
 - [Cockpit](https://cockpit-project.org/)
-- [原始參考入口 1](https://iter01.com/443455.html)
-- [原始參考入口 2](https://linoxide.com/distros/how-to-install-centos/)
-- [原始參考入口 3](https://www.footmark.info/linux/centos/centos8-installation/)
+- [IT 人的 CentOS 安裝筆記](https://iter01.com/443455.html)
+- [LinOxide：How to Install CentOS](https://linoxide.com/distros/how-to-install-centos/)
+- [Footmark：CentOS 8 安裝教學](https://www.footmark.info/linux/centos/centos8-installation/)

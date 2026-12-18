@@ -9,18 +9,18 @@ tags:
 toc: true
 draft: false
 description: "在 Windows 解壓縮 MongoDB 後，設定資料目錄和本機監聽位址，再用 mongosh 確認能連線與讀寫。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 在 Windows 解壓縮 MongoDB 後，設定資料目錄和本機監聽位址，再用 mongosh 確認能連線與讀寫。
 
 <!--more-->
 
-適用：MongoDB Community 8.x的Windows本地練習；使用前查所選版本支援的Windows與CPU，原舊版安裝路徑僅作對照。
+適用：MongoDB Community 8.x 的 Windows 本地練習；使用前查所選版本支援的 Windows 與 CPU，原舊版安裝路徑僅作對照。
 
 ## 下載與配置
 
-從官方下載ZIP，解壓到獨立目錄，另安裝mongosh；mongod是伺服器，mongosh是client，不一定在同一安裝包。建立C:\mongo-note\data與logs，儲存C:\mongo-note\mongod.cfg：
+從官方下載 ZIP，解壓到獨立目錄，另安裝 mongosh；mongod 是伺服器，mongosh 是 client，不一定在同一安裝包。建立 C:\mongo-note\data 與 logs，儲存 C:\mongo-note\mongod.cfg：
 
 ```yaml
 storage:
@@ -34,14 +34,14 @@ net:
   port: 27017
 ```
 
-以實際mongod.exe完整路徑執行：
+以實際 mongod.exe 完整路徑執行：
 
 ```powershell
 & 'C:\mongodb\bin\mongod.exe' --config 'C:\mongo-note\mongod.cfg'
 mongosh 'mongodb://127.0.0.1:27017'
 ```
 
-第一個終端保持伺服器執行，第二個開shell。若路徑不同先改成實際位置；原配置勿混用舊版本過時storage選項。
+第一個終端保持伺服器執行，第二個開 shell。若路徑不同先改成實際位置；原配置勿混用舊版本過時 storage 選項。
 
 ## Shell 練習
 
@@ -52,13 +52,13 @@ db.tasks.insertOne({ title: '整理筆記', done: false })
 db.tasks.find({ done: false })
 ```
 
-ping回ok:1，insert回acknowledged:true，find可見任務。`use note_lab`是mongosh命令，不是一般Node程式；資料庫會在實際寫入後建立。
+ping 回 ok:1，insert 回 acknowledged:true，find 可見任務。`use note_lab`是 mongosh 命令，不是一般 Node 程式；資料庫會在實際寫入後建立。
 
 ## 排錯與範圍
 
-瀏覽器開27017不是有效資料庫操作驗證，改用mongosh。啟動失敗先查log、dbPath存在和許可權、port衝突，不能任意刪除data。新版升級需按官方upgrade path，資料目錄不能直接拿舊binary降版使用。
+瀏覽器開 27017 不是有效資料庫操作驗證，改用 mongosh。啟動失敗先查 log、dbPath 存在和權限、port 衝突，不能任意刪除 data。新版升級需按官方 upgrade path，資料目錄不能直接拿舊 binary 降版使用。
 
-此設定只有loopback、本地無認證練習；正式網路服務必須按官方設身分驗證、許可權與備份，不能只把bindIp改0.0.0.0。Ctrl+C停本地foreground程式，資料目錄保留，不宣稱已建立Windows service。
+此設定只有 loopback、本地無認證練習；正式網路服務必須按官方設身分驗證、權限與備份，不能只把 bindIp 改 0.0.0.0。Ctrl+C 停本地 foreground 程式，資料目錄保留，不宣稱已建立 Windows service。
 
 ## 參考資料
 

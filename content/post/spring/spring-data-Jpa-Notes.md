@@ -10,22 +10,22 @@ tags:
 toc: true
 draft: false
 description: "理解 Repository 介面與分頁，以 H2 範例比較衍生查詢、JPQL 及 native SQL。"
-lastmod: 2026-10-07T23:41:34+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 理解 Repository 介面與分頁，以 H2 範例比較衍生查詢、JPQL 及 native SQL。
 
 <!--more-->
 
-適用：保留原 Spring／Spring Boot 歷史筆記；可重現練習統一採 Spring Boot 3.5.16、JDK 25 與 Maven，使用 jakarta 套件。編譯目標為 Java 25；上線仍需核對依賴及部署環境。
+適用：Spring Boot 3.5.16、JDK 25 與 Maven。程式使用 `jakarta` 套件，舊版 `javax` 寫法另列說明。
 
 先備：先依[共用 Spring Boot 練習專案]({{< ref "/post/spring-boot/spring-boot-interview.md" >}})建立 pom.xml 與 NoteApplication，再加入本文檔案。
 
 ## 三個層次
 
-JPA是持久化規格，Hibernate是實作之一，Spring Data JPA在其上提供Repository抽象。它不會替你決定所有業務交易，也不是「永遠不用SQL」；複雜查詢、索引、N+1與資料庫差異仍要理解。
+JPA 是持久化規格，Hibernate 是實作之一，Spring Data JPA 在其上提供 Repository 抽象。它不會替你決定所有業務交易，也不是「永遠不用 SQL」；複雜查詢、索引、N+1 與資料庫差異仍要理解。
 
-使用共用Boot3.5.16專案（web、data-jpa與H2）。src/main/java/notes/Task.java：
+使用共用 Boot3.5.16 專案（web、data-jpa 與 H2）。src/main/java/notes/Task.java：
 
 ```java
 package notes;
@@ -80,13 +80,13 @@ class TaskRepositoryTest {
 }
 ```
 
-mvn test -Dtest=TaskRepositoryTest應通過；H2只供本機模擬，不證明正式SQL dialect全部一致。
+mvn test -Dtest=TaskRepositoryTest 應通過；H2 只供本機模擬，不證明正式 SQL dialect 全部一致。
 
 ## 查詢與版本差異
 
-方法名屬性需與entity一致，JPQL查entity／屬性，nativeQuery查表／欄位。@Query可描述複雜條件；動態條件可用Specification，批次update/delete需@Modifying與交易，且留意persistence context中的舊資料。
+方法名屬性需與 entity 一致，JPQL 查 entity／屬性，nativeQuery 查表／欄位。@Query 可描述複雜條件；動態條件可用 Specification，批次 update/delete 需@Modifying 與交易，且留意 persistence context 中的舊資料。
 
-Spring Data3起部分sorting repository不再繼承CRUD介面，舊繼承圖不能直接套用；JpaRepository仍提供常用CRUD與分頁能力。分頁從0開始、穩定排序加入唯一鍵；Page通常另做count查詢，若不需總數可評估Slice。Lazy關聯、open-in-view與N+1需用SQL日誌與查詢計劃確認，不靠新增註解盲修。
+Spring Data3 起部分 sorting repository 不再繼承 CRUD 介面，舊繼承圖不能直接套用；JpaRepository 仍提供常用 CRUD 與分頁能力。分頁從 0 開始、穩定排序加入唯一鍵；Page 通常另做 count 查詢，若不需總數可評估 Slice。Lazy 關聯、open-in-view 與 N+1 需用 SQL 日誌與查詢計劃確認，不靠新增註解盲修。
 
 ## Repository 介面與舊版筆記對照
 
@@ -121,6 +121,10 @@ List<Task> findExactNative(@Param("title") String title);
 上例是介面內的增補片段，不是另一個完整 Java 檔案。JPQL 使用 `Task` 與 `title` 物件名稱，native SQL 使用實際表／欄位名稱；資料庫大小寫、分頁和函式仍需在目標 dialect 測試。參數綁定不等於可以把外部輸入拼接成查詢字串。
 
 常用衍生條件有 `And`、`Or`、`Between`、`LessThan`、`IsNull`、`Containing`、`In`，屬性拼字需和 Entity 一致；查詢名字過長時用 @Query 或 Specification，比堆疊難閱讀的方法名更合適。Specification 以 Criteria API 組合 predicate，並不取代授權、穩定排序或查詢成本評估。
+
+## 延伸閱讀
+
+- [為資料存取設定交易邊界]({{< ref "/post/spring/spring-transactional.md" >}})
 
 ## 參考資料
 

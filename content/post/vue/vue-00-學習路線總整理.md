@@ -8,11 +8,11 @@ tags:
 - "Vue 3"
 toc: true
 draft: false
-description: "建立可重現的 Vue 3 練習專案，依基礎、元件、路由、狀態管理與工程化循序完成 31 個主題。"
-lastmod: 2026-10-07T20:50:40+08:00
+description: "建立可重現的 Vue 3 練習專案，依基礎、元件、路由、狀態管理與工程化循序完成 29 個主題。"
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
-建立可重現的 Vue 3 練習專案，依基礎、元件、路由、狀態管理與工程化循序完成 31 個主題。
+建立可重現的 Vue 3 練習專案，依基礎、元件、路由、狀態管理與工程化循序完成 29 個主題。
 
 <!--more-->
 
@@ -20,7 +20,7 @@ lastmod: 2026-10-07T20:50:40+08:00
 
 ## 版本與先備知識
 
-原筆記混合 Vue 3、Vuex 4、Options API 與 Composition API，這次保留各主題，統一練習使用 Vue 3.5。需先了解 JavaScript 陣列、模組、Promise 與 HTML 表單。Vue 2 已結束官方維護，Vuex 章保留作為既有系統維護對照，新專案先學 Pinia。
+本系列使用 Vue 3.5。需先了解 JavaScript 陣列、模組、Promise 與 HTML 表單。Vue 2 已結束官方維護，Vuex 章保留作為既有系統維護對照，新專案先學 Pinia。
 
 共用環境選 Node.js 22.12 以上的 22.x、npm、Vue 3.5、Vite 7、Vue Router 4、Pinia 3。這是明確的練習版本組合，不代表所有套件的最新版本；以 lockfile 固定實際安裝版本。
 
@@ -67,7 +67,7 @@ import App from './App.vue'
 createApp(App).mount('#app')
 ```
 
-先使用第 01 章的 `src/App.vue`，然後執行：
+先複製[第 01 章計數器]({{< ref "/post/vue/vue-01-Vue概述.md" >}})的 `src/App.vue`，再安裝套件並啟動開發伺服器。要執行建置時，請另開終端機或先按 Ctrl+C 停止開發伺服器。
 
 ```bash
 npm install
@@ -79,48 +79,59 @@ npm run build
 
 ## 閱讀順序
 
-01–08 練模板與響應式；09–13 練元件邊界；14–25 練路由；26–27 比較 Pinia / Vuex；28–31 處理建置、動畫、SSR 與電影目錄。
+先完成環境設定，再依下面五個階段練習。每章都能從目錄直接開啟。
 
-- [01-Vue概述]({{< ref "/post/vue/vue-01-Vue概述.md" >}})
-- [02-Vue-js基礎]({{< ref "/post/vue/vue-02-Vue-js基礎.md" >}})
-- [03-列表渲染]({{< ref "/post/vue/vue-03-列表渲染.md" >}})
-- [04-ref與reactive]({{< ref "/post/vue/vue-04-ref與reactive.md" >}})
-- [05-watch監視屬性]({{< ref "/post/vue/vue-05-watch監視屬性.md" >}})
-- [06-生命週期]({{< ref "/post/vue/vue-06-生命週期.md" >}})
-- [07-自定義hooks]({{< ref "/post/vue/vue-07-自定義hooks.md" >}})
-- [08-響應式進階整理]({{< ref "/post/vue/vue-08-響應式進階整理.md" >}})
-- [09-元件化]({{< ref "/post/vue/vue-09-元件化.md" >}})
-- [10-Composition-API]({{< ref "/post/vue/vue-10-Composition-API.md" >}})
-- [11-元件通訊與Pinia]({{< ref "/post/vue/vue-11-元件通訊與Pinia.md" >}})
-- [12-元件通訊進階]({{< ref "/post/vue/vue-12-元件通訊進階.md" >}})
-- [13-Vue3進階實務整理]({{< ref "/post/vue/vue-13-Vue3進階實務整理.md" >}})
-- [14-路由核心概念]({{< ref "/post/vue/vue-14-路由核心概念.md" >}})
-- [15-路由基本接線]({{< ref "/post/vue/vue-15-路由基本接線.md" >}})
-- [16-Vue-Router基礎]({{< ref "/post/vue/vue-16-Vue-Router基礎.md" >}})
-- [17-to的兩種寫法]({{< ref "/post/vue/vue-17-to的兩種寫法.md" >}})
-- [18-history與hash模式]({{< ref "/post/vue/vue-18-history與hash模式.md" >}})
-- [19-命名與巢狀路由]({{< ref "/post/vue/vue-19-命名與巢狀路由.md" >}})
-- [20-路由元件生命週期]({{< ref "/post/vue/vue-20-路由元件生命週期.md" >}})
-- [21-路由傳參query與params]({{< ref "/post/vue/vue-21-路由傳參query與params.md" >}})
-- [22-路由props配置]({{< ref "/post/vue/vue-22-路由props配置.md" >}})
-- [23-replace屬性]({{< ref "/post/vue/vue-23-replace屬性.md" >}})
-- [24-程式設計式導航]({{< ref "/post/vue/vue-24-程式設計式導航.md" >}})
-- [25-Vue-Router進階]({{< ref "/post/vue/vue-25-Vue-Router進階.md" >}})
-- [26-Pinia集中式狀態管理]({{< ref "/post/vue/vue-26-Pinia集中式狀態管理.md" >}})
-- [27-Vuex狀態管理]({{< ref "/post/vue/vue-27-Vuex狀態管理.md" >}})
-- [28-Vite工具]({{< ref "/post/vue/vue-28-Vite工具.md" >}})
-- [29-Vue動畫]({{< ref "/post/vue/vue-29-Vue動畫.md" >}})
-- [30-SSR服務端渲染]({{< ref "/post/vue/vue-30-SSR服務端渲染.md" >}})
-- [31-實戰doubanmovie]({{< ref "/post/vue/vue-31-實戰doubanmovie.md" >}})
+### 基礎與響應式
+
+- [01：宣告式畫面與第一個元件]({{< ref "/post/vue/vue-01-Vue概述.md" >}})
+- [02：模板語法、表單與條件渲染]({{< ref "/post/vue/vue-02-Vue-js基礎.md" >}})
+- [03：列表渲染與穩定的 key]({{< ref "/post/vue/vue-03-列表渲染.md" >}})
+- [04：ref、reactive 與模板引用]({{< ref "/post/vue/vue-04-ref與reactive.md" >}})
+- [05：watch 與副作用清理]({{< ref "/post/vue/vue-05-watch監視屬性.md" >}})
+- [06：生命週期與資源釋放]({{< ref "/post/vue/vue-06-生命週期.md" >}})
+- [07：自訂 composable 與可重用狀態]({{< ref "/post/vue/vue-07-自定義hooks.md" >}})
+- [08：進階響應式、唯讀資料與插槽]({{< ref "/post/vue/vue-08-響應式進階整理.md" >}})
+
+### 元件設計與通訊
+
+- [09：元件拆分、props 與事件]({{< ref "/post/vue/vue-09-元件化.md" >}})
+- [10：Composition API 的組織方式]({{< ref "/post/vue/vue-10-Composition-API.md" >}})
+- [11：元件通訊與 Pinia 的分工]({{< ref "/post/vue/vue-11-元件通訊與Pinia.md" >}})
+- [12：attrs、公開方法與依賴注入]({{< ref "/post/vue/vue-12-元件通訊進階.md" >}})
+- [13：v-model、自訂指令與衍生資料]({{< ref "/post/vue/vue-13-Vue3進階實務整理.md" >}})
+
+### 路由與導航
+
+- [14：認識 Vue Router 與建立第一個路由專案]({{< ref "/post/vue/vue-14-認識VueRouter與建立第一個路由專案.md" >}})
+- [15：匹配、重新導向與找不到頁面]({{< ref "/post/vue/vue-15-Vue-Router基礎.md" >}})
+- [16：to 的字串與物件寫法]({{< ref "/post/vue/vue-16-to的兩種寫法.md" >}})
+- [17：history、hash 與部署基底]({{< ref "/post/vue/vue-17-history與hash模式.md" >}})
+- [18：命名與巢狀路由]({{< ref "/post/vue/vue-18-命名與巢狀路由.md" >}})
+- [19：路由元件重用與資料重新整理]({{< ref "/post/vue/vue-19-路由元件生命週期.md" >}})
+- [20：query 與 params 的接收及驗證]({{< ref "/post/vue/vue-20-路由傳參query與params.md" >}})
+- [21：路由 props 與解耦的頁面]({{< ref "/post/vue/vue-21-路由props配置.md" >}})
+- [22：程式導航、瀏覽器歷史與失敗處理]({{< ref "/post/vue/vue-22-程式導航與瀏覽器歷史.md" >}})
+- [23：守衛、延遲載入與導航測試]({{< ref "/post/vue/vue-23-Vue-Router進階.md" >}})
+
+### 狀態管理
+
+- [24：Pinia 狀態、getter 與非同步 action]({{< ref "/post/vue/vue-24-Pinia集中式狀態管理.md" >}})
+- [25：Vuex 4 與既有狀態管理維護]({{< ref "/post/vue/vue-25-Vuex狀態管理.md" >}})
+
+### 建置、動畫與完整實作
+
+- [26：Vite 建置、環境變數與資源路徑]({{< ref "/post/vue/vue-26-Vite工具.md" >}})
+- [27：Transition 與列表動畫]({{< ref "/post/vue/vue-27-Vue動畫.md" >}})
+- [28：SSR 的伺服器邊界與最小範例]({{< ref "/post/vue/vue-28-SSR服務端渲染.md" >}})
+- [29：電影目錄實作與本地模擬資料]({{< ref "/post/vue/vue-29-實戰doubanmovie.md" >}})
 
 ## 如何判斷學會了
 
 每章先執行範例，再修改一個輸入觀察結果，最後故意移除一個必要設定並說明錯誤原因。`npm run build` 只證明能產生資源，不代表 API、授權或正式站路由正確，部署後仍需測試直接開啟子路徑。
 
-
 ## 章節導覽
 
-[系列目錄]({{< ref "/post/vue/vue-00-學習路線總整理.md" >}}) · [下一章]({{< ref "/post/vue/vue-01-Vue概述.md" >}})
+[下一章]({{< ref "/post/vue/vue-01-Vue概述.md" >}})
 
 ## 參考資料
 

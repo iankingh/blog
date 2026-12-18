@@ -8,24 +8,24 @@ tags:
 toc: true
 draft: false
 description: "API 文件要從程式註解、契約還是手寫文章開始？比較 OpenAPI、Slate 與 apiDoc，試寫一份最小契約。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 API 文件要從程式註解、契約還是手寫文章開始？比較 OpenAPI、Slate 與 apiDoc，試寫一份最小契約。
 
 <!--more-->
 
-適用：HTTP API文件規劃；工具產物不會自動代替後端驗證或契約測試。
+適用：HTTP API 文件規劃；工具產物不會自動代替後端驗證或契約測試。
 
 ## 比較
 
 | 工具 | 輸入來源 | 適合與限制 |
 | --- | --- | --- |
-| OpenAPI／Swagger UI | 結構化API規格 | 可互動、生成工具；規格仍要與實作一致 |
-| Slate | Markdown與範例 | 易寫敘述；不是自動驗證HTTP schema |
+| OpenAPI／Swagger UI | 結構化 API 規格 | 可互動、生成工具；規格仍要與實作一致 |
+| Slate | Markdown 與範例 | 易寫敘述；不是自動驗證 HTTP schema |
 | apiDoc | 程式碼註解 | 靠近實作；需維護註解與生成版本 |
 
-OpenAPI是規格，SwaggerUI是呈現與操作工具，兩者不能只當同一產品名稱。Spring的生成整合見[Swagger筆記]({{< ref "/post/spring-boot/spring-boot-Swagger2.md" >}})。
+OpenAPI 是規格，SwaggerUI 是呈現與操作工具，兩者不能只當同一產品名稱。Spring 的生成整合見[Swagger筆記]({{< ref "/post/spring-boot/spring-boot-Swagger2.md" >}})。
 
 ## 最小契約
 
@@ -53,11 +53,11 @@ paths:
                     title: {type: string}
 ```
 
-在相容的OpenAPIvalidator檢查後用檔案工具呈現，應有GET /tasks與回應欄位。此例故意只涵蓋成功清單，沒有分頁／授權；真正API補上錯誤、認證、限制與範例。
+在相容的 OpenAPIvalidator 檢查後用檔案工具呈現，應有 GET /tasks 與回應欄位。此例故意只涵蓋成功清單，沒有分頁／授權；真正 API 補上錯誤、認證、限制與範例。
 
 ## 維護
 
-選擇spec-first或code-first後定義唯一權威來源，CI檢查生成差異與實際響應schema。工具版本鎖定，別在每次build抓latest生成不同檔案。檔案示例用本地假資料，不含真實token／個資；公開範圍與程式原始碼範圍分開考慮。
+選擇 spec-first 或 code-first 後定義唯一權威來源，CI 檢查生成差異與實際響應 schema。工具版本鎖定，別在每次 build 抓 latest 生成不同檔案。檔案示例用本地假資料，不含真實 token／個資；公開範圍與程式原始碼範圍分開考慮。
 
 ## 參考資料
 

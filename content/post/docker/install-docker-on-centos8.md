@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "標示 CentOS Linux 8 結束維護，區分歷史套件操作與目前受支援系統的安裝確認。"
-lastmod: 2026-10-07T20:50:40+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 標示 CentOS Linux 8 結束維護，區分歷史套件操作與目前受支援系統的安裝確認。
@@ -40,9 +40,13 @@ version 應同時有 Client / Server，hello-world 應輸出 Hello from Docker�
 
 ## 許可權與遷移
 
-docker 群組等同可控制主機的重要許可權，開發帳號加入前先評估，不能以 chmod 666 socket 解決。Rootless mode 是不同部署路線，需要核對限制。舊 CentOS 8 移轉前備份 volume、Compose 檔、設定與映像來源，在新 VM 重建並做還原與連線驗證。
+docker 群組等同可控制主機的重要權限，開發帳號加入前先評估，不能以 chmod 666 socket 解決。Rootless mode 是不同部署路線，需要核對限制。舊 CentOS 8 移轉前備份 volume、Compose 檔、設定與映像來源，在新 VM 重建並做還原與連線驗證。
 
 原先指定 docker-ce 的精確版本可能已不在 repo；應先列出可用版本、選擇相容修補版並保留記錄，而非加 `--allowerasing` 無條件移除其他套件。
+
+## 延伸閱讀
+
+- [用基本指令驗證 Docker 環境]({{< ref "/post/docker/docker-command.md" >}})
 
 ## 參考資料
 

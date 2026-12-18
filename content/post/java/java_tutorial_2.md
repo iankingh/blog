@@ -10,14 +10,14 @@ tags:
 - "JDK"
 toc: true
 description: "用短程式觀察 Java 基本型別的預設值、運算時的型別提升，以及字元和跳脫序列的輸出。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 用短程式觀察 Java 基本型別的預設值、運算時的型別提升，以及字元和跳脫序列的輸出。
 
 <!--more-->
 
-適用：JDK 25 編譯與執行；保留原筆記的基礎語法與教學情境。先安裝 JDK 25，並依第 0 篇確認編譯／執行環境。
+適用：JDK 25。若尚未設定環境，先完成[Java 入門 00 的編譯與執行檢查]({{< ref "/post/java/java_tutorial_0.md" >}})。
 
 ## 八種基本型別
 
@@ -71,13 +71,13 @@ A 與 B 中間是 tab。byte + byte 會數值提升為 int，不能直接賦回 
 
 ## 系列導覽
 
-[00 環境]({{< ref "/post/java/java_tutorial_0.md" >}}) · [01 第一支程式]({{< ref "/post/java/java_tutorial_1.md" >}}) · [02 型別]({{< ref "/post/java/java_tutorial_2.md" >}}) · [03 變數]({{< ref "/post/java/java_tutorial_3.md" >}}) · [04 物件導向]({{< ref "/post/java/java_tutorial_4.md" >}}) · [多型範例]({{< ref "/post/java/polymorphism.md" >}})
-
-[上一章]({{< ref "/post/java/java_tutorial_1.md" >}}) · [下一章]({{< ref "/post/java/java_tutorial_3.md" >}})
+[00 環境]({{< ref "/post/java/java_tutorial_0.md" >}}) · [01 第一支程式]({{< ref "/post/java/java_tutorial_1.md" >}}) · 02 型別 · [03 變數]({{< ref "/post/java/java_tutorial_3.md" >}}) · [04 物件導向]({{< ref "/post/java/java_tutorial_4.md" >}}) · [多型範例]({{< ref "/post/java/polymorphism.md" >}})
 
 ## 參考資料
 
-- [JDK 25 型別規格](https://docs.oracle.com/en/java/javase/25/jls/se25/html/jls-4.html)
+- [Java SE 25 語言規格第 4 章：型別、值與變數](https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html)
+- [Java SE 21 語言規格第 4 章：型別、值與變數](https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html)
+- [JDK 25 型別規格，舊連結轉至文件首頁](https://docs.oracle.com/en/java/javase/25/jls/se25/html/jls-4.html)
 - [Java 8 基本型別](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html)
-- [Java 21 型別規格（歷史參考）](https://docs.oracle.com/en/java/javase/21/jls/se21/html/jls-4.html)
+- [Java 21 型別規格（歷史參考），舊連結轉至文件首頁](https://docs.oracle.com/en/java/javase/21/jls/se21/html/jls-4.html)
 - [Java中8種基本資料型別及其預設值_飛月程式人生-CSDN部落格_float預設值](https://blog.csdn.net/fysuccess/article/details/40656761)

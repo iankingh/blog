@@ -2,7 +2,7 @@
 title: "AI Skills"
 description: "SKILL.md 要放哪裡，工具才讀得到？這篇對照 Codex、Claude Code 和 Copilot 的路徑，也說明哪些技能適合跟著專案走。"
 date: 2026-10-25T00:17:31+08:00
-lastmod: 2026-11-25T21:55:16+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 featuredSummary: "對照 Codex、Claude Code 和 Copilot 的技能目錄。"
 featuredOrder: 2
 categories: ["筆記"]
@@ -122,6 +122,8 @@ description: 當需要根據 Gherkin 規格撰寫或修改 Playwright 測試腳�
 
 ## 官方文件補充
 
+截至 2026 年 12 月，部分原廠文件已搬遷。下方 Cursor 的 Skills 與 Rules 舊連結會轉到 Grok 文件，Devin 的兩個 Cascade 入口也已合併為自訂設定說明。請以正在使用的產品、介面與版本核對路徑。
+
 本區為 2026-10-25 依官方文件新增的補充；前面的原始筆記與範例完整保留。工具支援範圍會隨版本及執行環境改變，以下整理本次文件所列的本機路徑。
 
 ### Skills 的原生目錄
@@ -154,6 +156,10 @@ description: 當需要根據 Gherkin 規格撰寫或修改 Playwright 測試腳�
 ### 共用目錄與軟連結
 
 先確認 `.agents/skills/` 已存在，且 `.claude/skills` 尚未是既有檔案或資料夾，再執行原文的軟連結指令。`../.agents/skills` 會從連結所在的 `.claude/` 解析，指回專案根目錄的共用技能資料夾。若工具已原生辨識 `.agents/skills/`，即可直接使用該路徑；其餘工具仍要依各自文件安排入口。
+
+## 延伸閱讀（補充）
+
+- [從清單挑選可重用的 Skill]({{< ref "/post/ai-skills-list.md" >}})
 
 ## 參考資料
 

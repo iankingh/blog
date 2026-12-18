@@ -8,7 +8,7 @@ tags:
 toc: true
 draft: false
 description: "把主分支更新帶回工作分支前，先看 fetch 抓到哪些提交，再決定如何合併、處理衝突或中止操作。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 把主分支更新帶回工作分支前，先看 fetch 抓到哪些提交，再決定如何合併、處理衝突或中止操作。
@@ -36,6 +36,10 @@ pull --ff-only 在本機與遠端已分岔時拒絕前進，讓你先判斷本�
 merge 衝突時 status 列出檔案。檢查衝突區段兩側的意圖，修改成最終內容，移除標記，執行相關測試，再 `git add 具體檔案`、`git commit` 完成 merge。若需回到操作前，使用 `git merge --abort`，不是 reset --hard。
 
 確認 `git log --oneline --graph --decorate -10`，看主分支提交是否已在工作分支歷史，並檢查實際功能。`git rebase origin/master` 是重排自己的提交而非建立 merge commit；已共享的歷史需團隊協調，不能把兩者當無差異替換。這個同步流程沒有替你推送分支。
+
+## 延伸閱讀
+
+- [解決合併衝突並檢查復原結果]({{< ref "/post/git/git-error.md" >}})
 
 ## 參考資料
 

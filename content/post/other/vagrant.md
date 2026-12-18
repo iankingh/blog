@@ -8,20 +8,20 @@ tags:
 toc: true
 draft: false
 description: "用 Vagrant 建立虛擬機，從挑選 Box 到檢查 SSH 設定與共享檔案，釐清啟動和 provision 的差異。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 用 Vagrant 建立虛擬機，從挑選 Box 到檢查 SSH 設定與共享檔案，釐清啟動和 provision 的差異。
 
 <!--more-->
 
-適用：Vagrant2、已安裝且支援主機架構的provider。原CentOS8／VirtualBox示例是歷史環境。
+適用：Vagrant2、已安裝且支援主機架構的 provider。原 CentOS8／VirtualBox 示例是歷史環境。
 
 ## 選擇 Box
 
-先在官方registry確認publisher、OS、版本與provider。CentOS Linux8已EOL，Apple Silicon也不能預設用x86 VirtualBox box；需選適合架構的provider與box。本篇不虛構一個保證所有平臺可用的box名稱。
+先在官方 registry 確認 publisher、OS、版本與 provider。CentOS Linux8 已 EOL，Apple Silicon 也不能預設用 x86 VirtualBox box；需選適合架構的 provider 與 box。本篇不虛構一個保證所有平臺可用的 box 名稱。
 
-Vagrantfile最小骨架（把box換成已核對的實際名稱與版本）：
+Vagrantfile 最小骨架（把 box 換成已核對的實際名稱與版本）：
 
 ```ruby
 Vagrant.configure("2") do |config|
@@ -32,7 +32,7 @@ Vagrant.configure("2") do |config|
 end
 ```
 
-兩個明確佔位不是待補章節，執行前按平臺選定值。原public_network會接主機網路，練習先用NAT與loopback轉發。
+兩個明確佔位不是待補章節，執行前按平臺選定值。原 public_network 會接主機網路，練習先用 NAT 與 loopback 轉發。
 
 ## 操作順序
 
@@ -45,13 +45,17 @@ vagrant halt
 vagrant up
 ```
 
-validate只查Vagrantfile，不下載／啟動；up建立或啟動VM，halt關機但保留磁碟。provision重新執行供應指令碼，不等於「啟動已存在的VM」。ssh-config輸出Host、Port與IdentityFile，不是在建立SSL私鑰。
+validate 只查 Vagrantfile，不下載／啟動；up 建立或啟動 VM，halt 關機但保留磁碟。provision 重新執行供應指令碼，不等於「啟動已存在的 VM」。ssh-config 輸出 Host、Port 與 IdentityFile，不是在建立 SSL 私鑰。
 
 ## 檔案與清理
 
-預設專案目錄可能在guest的/vagrant共享，視provider與設定確認。原vagrant-scp是第三方plugin，安裝前核對維護與相容性，也可用ssh-config配合標準scp／sftp；SSH host key與許可權仍須處理。
+預設專案目錄可能在 guest 的/vagrant 共享，視 provider 與設定確認。原 vagrant-scp 是第三方 plugin，安裝前核對維護與相容性，也可用 ssh-config 配合標準 scp／sftp；SSH host key 與權限仍須處理。
 
-destroy刪VM與guest內資料，先複製重要檔案回主機，確認這是自己練習VM。重新up是否能由Vagrantfile/provision恢復可用環境才是可重現性的證據，只有VM開機不算應用驗收。
+destroy 刪 VM 與 guest 內資料，先複製重要檔案回主機，確認這是自己練習 VM。重新 up 是否能由 Vagrantfile/provision 恢復可用環境才是可重現性的證據，只有 VM 開機不算應用驗收。
+
+## 延伸閱讀
+
+- [從 VS Code 連入虛擬機]({{< ref "/post/visual-studio-code/VSCodeUseRemote.md" >}})
 
 ## 參考資料
 

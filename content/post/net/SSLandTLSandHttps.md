@@ -9,43 +9,43 @@ tags:
  - "TLS"
 toc: true
 description: "瀏覽器的鎖頭能證明什麼？沿著 TLS 握手與憑證驗證流程，排查 HTTPS 連線錯誤。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 瀏覽器的鎖頭能證明什麼？沿著 TLS 握手與憑證驗證流程，排查 HTTPS 連線錯誤。
 
 <!--more-->
 
-適用：IPv4／IPv6與一般開發網路診斷。平臺專用命令按本文標示的OS使用，不混用Linux與Windows引數。
+適用：IPv4／IPv6 與一般開發網路診斷。平臺專用命令按本文標示的 OS 使用，不混用 Linux 與 Windows 引數。
 
 ## 三個名稱
 
-SSL是舊協定名稱，SSL2/3已不適合作現代連線；TLS是後續安全傳輸協定，常見TLS1.2/1.3。HTTPS是在安全傳輸上的HTTP，HTTP/1.1或HTTP/2通常用TCP+TLS，HTTP/3使用QUIC，不能把所有HTTPS簡化為同一個TCP握手。
+SSL 是舊協定名稱，SSL2/3 已不適合作現代連線；TLS 是後續安全傳輸協定，常見 TLS1.2/1.3。HTTPS 是在安全傳輸上的 HTTP，HTTP/1.1 或 HTTP/2 通常用 TCP+TLS，HTTP/3 使用 QUIC，不能把所有 HTTPS 簡化為同一個 TCP 握手。
 
-憑證證明特定身份／網域與公鑰之間的關聯，不證明網站內容誠實或不存在漏洞。瀏覽器安全標記表示連線相關狀態，釣魚站也可能有有效HTTPS。
+憑證證明特定身分／網域與公鑰之間的關聯，不證明網站內容誠實或不存在漏洞。瀏覽器安全標記表示連線相關狀態，釣魚站也可能有有效 HTTPS。
 
 ## 握手與信任
 
-client/server協商協議與演算法，完成必要身份驗證與金鑰協商，再以對稱保護應用資料。TLS1.3不使用舊RSA靜態金鑰交換，不能描述成所有資料都直接用證書公鑰加密。數位簽章與加密的目的不同。
+client/server 協商協議與演算法，完成必要身分驗證與金鑰協商，再以對稱保護應用資料。TLS1.3 不使用舊 RSA 靜態金鑰交換，不能描述成所有資料都直接用證書公鑰加密。數位簽章與加密的目的不同。
 
-驗證包括hostname/SAN、有效時間、信任鏈與相關用途／撤銷策略。自簽憑證可在受控環境建立明確信任，但沒有公開CA預設信任；不能以關閉驗證代替配置可信根。
+驗證包括 hostname/SAN、有效時間、信任鏈與相關用途／撤銷策略。自簽憑證可在受控環境建立明確信任，但沒有公開 CA 預設信任；不能以關閉驗證代替配置可信根。
 
 ## 本機排錯流程
 
-用已知且獲授權的站點替換example.com：
+用已知且獲授權的站點替換 example.com：
 
 ```bash
 curl -Iv https://example.com/
 openssl s_client -connect example.com:443 -servername example.com -verify_hostname example.com -verify_return_error
 ```
 
-curl應能成功完成驗證並取得HTTP headers；openssl檢查協商版本、chain與驗證結果。OpenSSL信任store可能與OS／瀏覽器不同，錯誤要先確認CA來源。不要用curl -k做正式「通過」証據。
+curl 應能成功完成驗證並取得 HTTP headers；openssl 檢查協商版本、chain 與驗證結果。OpenSSL 信任 store 可能與 OS／瀏覽器不同，錯誤要先確認 CA 來源。不要用 curl -k 做正式「通過」証據。
 
-先查主機時間、DNS、SNI、證書鏈與代理，再看TLS版本／cipher與應用HTTP錯誤。鏈缺中繼certificate、hostname不符和HTTP403是不同層問題，增加記憶體或換瀏覽器通常不是針對原因。
+先查主機時間、DNS、SNI、證書鏈與代理，再看 TLS 版本／cipher 與應用 HTTP 錯誤。鏈缺中繼 certificate、hostname 不符和 HTTP403 是不同層問題，增加記憶體或換瀏覽器通常不是針對原因。
 
 ## 邊界與延伸
 
-TLS保護傳輸，不保護被盜端點、伺服器內部明文日誌或錯誤的業務授權。憑證續期需部署到真正終止TLS的proxy／server並確認reload生效。HSTS、Cookie Secure、CSP與mixed content是相關Web機制，仍需分別設定和測試。
+TLS 保護傳輸，不保護被盜端點、伺服器內部明文日誌或錯誤的業務授權。憑證續期需部署到真正終止 TLS 的 proxy／server 並確認 reload 生效。HSTS、Cookie Secure、CSP 與 mixed content 是相關 Web 機制，仍需分別設定和測試。
 
 ## 簽章、憑證鏈與自簽情境
 
@@ -56,6 +56,10 @@ TLS保護傳輸，不保護被盜端點、伺服器內部明文日誌或錯誤�
 HTTPS 的信任邊界包含 CA、用戶端信任庫、私鑰保護與終端設備；遇到合法憑證仍不能推定網站內容可信。HSTS 可要求瀏覽器後續使用 HTTPS，但不替代 TLS 配置，也不自行修好應用授權或遭入侵的 endpoint。
 
 原 TCP 三向交握是傳輸連線步驟，TLS 握手在其上協商加密（HTTP/3 則使用 QUIC，不能直接套 TCP 流程）。HTTP 的 request／response 語意與下層安全協商分開看，排錯才知道應查 DNS、路由、TLS 還是 HTTP 狀態。
+
+## 延伸閱讀
+
+- [區分簽章、加密和雜湊]({{< ref "/post/other/名詞.md" >}})
 
 ## 參考資料
 
@@ -99,8 +103,8 @@ HTTPS 的信任邊界包含 CA、用戶端信任庫、私鑰保護與終端設�
 - [網站下載](https://www.openssl.org/source/)
 - [s_client 的 man page](https://www.openssl.org/docs/man1.0.2/man1/openssl-s_client.html)
 - [https://medium.com/starbugs/security-ssl-https-%E8%83%8C%E5%BE%8C%E7%9A%84%E5%8A%9F%E8%87%A3-df714e4df77b](https://medium.com/starbugs/security-ssl-https-背後的功臣-df714e4df77b)
-- [原始參考入口 1](https://ithelp.ithome.com.tw/articles/10193095)
-- [原始參考入口 2](https://support.unethost.com/index.php?rp=/knowledgebase/82/SSLSSL-certificate.html)
-- [原始參考入口 3](https://tw.alphacamp.co/blog/http-https-difference)
-- [原始參考入口 4](https://ithelp.ithome.com.tw/articles/10219106)
-- [原始參考入口 5](https://www.netadmin.com.tw/netadmin/zh-tw/technology/6F6D669EB83E4DC9BEA42F1C94636D46)
+- [HTTPS、SSL 與 TLS 的流程、憑證及數位簽章](https://ithelp.ithome.com.tw/articles/10193095)
+- [SSL 憑證的原理](https://support.unethost.com/index.php?rp=/knowledgebase/82/SSLSSL-certificate.html)
+- [ALPHA Camp：HTTP 與 HTTPS 的差異](https://tw.alphacamp.co/blog/http-https-difference)
+- [簡介 SSL、TLS 協定](https://ithelp.ithome.com.tw/articles/10219106)
+- [網管人：憑證與加密通訊（舊連結回傳 404）](https://www.netadmin.com.tw/netadmin/zh-tw/technology/6F6D669EB83E4DC9BEA42F1C94636D46)

@@ -9,14 +9,14 @@ tags:
 - "JDK"
 toc: true
 description: "Java 程式在哪一步失敗？從編譯、類別載入到執行例外，逐步排查版本差異和 Eclipse 的編譯錯誤。"
-lastmod: 2026-12-17T21:56:20+08:00
+lastmod: 2026-12-18T20:39:48+08:00
 ---
 
 Java 程式在哪一步失敗？從編譯、類別載入到執行例外，逐步排查版本差異和 Eclipse 的編譯錯誤。
 
 <!--more-->
 
-適用：JDK 25 編譯與執行；保留原筆記的基礎語法與教學情境。先安裝 JDK 25，並依第 0 篇確認編譯／執行環境。
+適用：JDK 25。若尚未設定環境，先完成[Java 入門 00 的編譯與執行檢查]({{< ref "/post/java/java_tutorial_0.md" >}})。
 
 ## 先辨識失敗階段
 
@@ -54,10 +54,10 @@ public class ExceptionDemo {
 
 確認修正時使用相同輸入重跑，再加正常值與邊界值；不要只因 Clean 後暫時沒有紅字便認定修復。
 
+## 延伸閱讀
 
-## 系列導覽
-
-[00 環境]({{< ref "/post/java/java_tutorial_0.md" >}}) · [01 第一支程式]({{< ref "/post/java/java_tutorial_1.md" >}}) · [02 型別]({{< ref "/post/java/java_tutorial_2.md" >}}) · [03 變數]({{< ref "/post/java/java_tutorial_3.md" >}}) · [04 物件導向]({{< ref "/post/java/java_tutorial_4.md" >}}) · [多型範例]({{< ref "/post/java/polymorphism.md" >}})
+- [定位 Java heap space 錯誤]({{< ref "/post/java/Java-heap-space.md" >}})
+- [診斷 HikariCP 連線逾時]({{< ref "/post/java/HikariPool-1-error.md" >}})
 
 ## 參考資料
 
