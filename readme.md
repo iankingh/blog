@@ -2,6 +2,8 @@
 
 這是 `https://iankingh.github.io/blog/` 的 Hugo 原始碼，內容以繁體中文技術筆記為主。本站的 RPG 冒險面板由 Hugo Extended 直接建置。
 
+[文件索引](docs/README.md) 收錄設計評估、任務紀錄、文章查核、範例驗證與授權資料。
+
 ## 本機預覽
 
 預覽與建置需要 Hugo Extended 0.167.0 以上。完整驗證另需 Git、Python 3 與 Node.js 26.13.0 LTS。Hugo 部署版本見 [部署工作流程](.github/workflows/deploy.yml)，Node.js 版本見 [.nvmrc](.nvmrc)。

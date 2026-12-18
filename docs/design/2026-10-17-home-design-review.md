@@ -1,14 +1,28 @@
-# 首頁設計 skills 首輪評估
+---
+target: 部落格首頁
+total_score: 27
+max_score: 40
+na_heuristics:
+p0_count: 0
+p1_count: 1
+target_identity: "file:layouts/home.html"
+target_fingerprint: "sha256:c74cbbacefa8c64006826584df42c7893f2c9f3dfa147d400b153d58201170c4"
+target_path: layouts/home.html
+timestamp: 2026-10-17T13-41-30Z
+slug: layouts-home-html
+---
 
-Method: dual-agent（A: `/root/design_assessment`；B: `/root/design_detector`）
+# 首頁設計首輪評估
+
+兩組獨立評估分別檢視設計與掃描原始碼。
 
 評估對象：`layouts/home.html`，來源 `885d2ce5`，分支 `codex/harness-engineering`。
 2026-10-17 完成安裝、指引閱讀、獨立設計評估、來源掃描與實際瀏覽器檢視。
-以下為修改前的歷史評估。使用者試看 A 工程野帳後明確表示「我比較喜歡原本的排版，我只是不要 AI 味」，因此 A 結構重整已撤回。最終只保留原 RPG 構圖的文案與操作細節修整；本文件的版型建議未全部採用，不能當成待辦清單。實作與最終驗證見 `docs/harness/2026-10-17-home-design-skills.md`。
+以下為修改前的歷史評估。使用者試看 A 工程野帳後明確表示「我比較喜歡原本的排版，我只是不要 AI 味」，因此 A 結構重整已撤回。最終只保留原 RPG 構圖的文案與操作細節修整；本文件的版型建議未全部採用，不能當成待辦清單。實作與最終驗證見[首頁修整紀錄](../harness/2026-10-17-home-design-skills.md)。
 
 ## 安裝與實際使用
 
-全部使用內建 skill-installer 的 `install-skill-from-github.py`，安裝到 `/Users/ian/.codex/skills/`，未覆蓋既有 skill。
+全部使用內建 skill-installer 的 `install-skill-from-github.py`，未覆蓋既有 skill。
 
 | Skill | 官方來源與安裝路徑 | 本輪用途 |
 | --- | --- | --- |
@@ -117,20 +131,20 @@ Java 入門    Spring 排錯    前端實作
 
 ## 機械檢查與證據界線
 
-- Impeccable CLI 對 `layouts/home.html` 執行一次，JSON：`/tmp/blog-design-before-detector.json`。
+- Impeccable CLI 對 `layouts/home.html` 執行一次，JSON：`blog-design-before-detector.json`。
 - 1 個 `flat-type-hierarchy` warning，位置為 aggregate line 0，不是可定位程式行。
 - 掃描稱 body/h1/h2/h3 均 16px；瀏覽器實際為 body 16、h1 30.72、h2 23、h3 17px，相鄰比值超過 1.25。判定為獨立 Hugo 模板掃描未讀到外部 CSS 的誤判。
 - detector 原始結束碼未獨立保存；外層輸出 JSON 的命令 0 不能當成 detector clean。
 - CUA evaluate 為唯讀，未注入 overlay、未啟動 live-server。沒有宣稱存在可見的檢測覆層。
 - A/B 先隔離評估，A 完成後 B 才回傳 findings。各自臨時 tab 已關閉。
 - 實看桌面 1280×720、1440×1000 及手機 390×844。已操作手機選單、Hikari 命中、空搜尋、Esc 關閉與焦點返回。
-- 持久截圖位於 `/Users/ian/.codex/visualizations/2026/10/17/01a14a0a-ad65-7563-8a61-12521e3c05c9/blog-design/before-desktop.jpg` 與同目錄 `before-mobile.jpg`，均為修改前畫面。
+- 修改前的桌面與手機截圖分別為 `before-desktop.jpg` 和 `before-mobile.jpg`。
 - 未測實體手機、VoiceOver 完整流程、200% 縮放與雙主題對比；不宣稱完整無障礙通過。
 - 網站統一驗證結果以交付回覆及 task 紀錄列出的 report 為準；本輪不重跑文章全部技術範例。
 
-## 待確認的實作決策
+## 首輪評估後的決策
 
 1. 採 A 工程野帳，或 B 冒險路線圖？
 2. 首頁作者等級與 EXP 保留精簡版，或移至關於頁？
 
-這兩項直接影響首頁層級；依 Impeccable critique 在 3 個以上優先問題時必須詢問方向的規則，實作暫停於此決策。
+首輪評估提出五個優先問題，當時依 Impeccable 的規則先暫停實作，確認上述兩項方向。試看後撤回 A 方案，也未採用 B 方案。首頁保留原角色側欄、等級與 EXP。
