@@ -1,8 +1,6 @@
 ---
 title: "Angular 與 IE11：歷史相容維護及遷移"
 date: 2021-03-10T13:21:43+08:00
-aliases:
- - "/post/angular/angualronie11/"
 categories:
  - "筆記"
 tags:

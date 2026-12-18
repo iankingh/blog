@@ -1,8 +1,6 @@
 ---
 title: "VS Code Remote SSH：連線、遠端資料夾與 Vagrant"
 date: 2021-02-08T11:11:01+08:00
-aliases:
- - "/post/visual-studio-code/vscodeuaeremote/"
 draft: false
 categories:
  - "筆記"

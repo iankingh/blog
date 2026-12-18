@@ -44,7 +44,7 @@ SSH 生態中的檔案交換可採 SFTP，企業既有 FTP 流程可依需求支
 
 ## 延伸閱讀
 
-- [認識 FTPS 使用的 TLS]({{< ref "/post/net/SSLandTLSandHttps.md" >}})
+- [認識 FTPS 使用的 TLS]({{< ref "/post/network/SSLandTLSandHttps.md" >}})
 
 ## 參考資料
 

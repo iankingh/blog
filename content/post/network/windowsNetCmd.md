@@ -46,8 +46,8 @@ ipconfig /release、/renew 等會影響連線，不當每次排錯的第一步�
 
 ## 延伸閱讀
 
-- [檢查本機名稱解析]({{< ref "/post/net/hosts.md" >}})
-- [檢查 TLS 握手]({{< ref "/post/net/SSLandTLSandHttps.md" >}})
+- [檢查本機名稱解析]({{< ref "/post/network/hosts.md" >}})
+- [檢查 TLS 握手]({{< ref "/post/network/SSLandTLSandHttps.md" >}})
 
 ## 參考資料
 

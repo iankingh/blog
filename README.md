@@ -19,7 +19,7 @@
 
 ## 本機預覽
 
-預覽與建置需要 Hugo Extended 0.167.0 以上。完整驗證另需 Git、Python 3 與 Node.js 26.13.0 LTS。Hugo 部署版本見 [部署工作流程](.github/workflows/deploy.yml)，Node.js 版本見 [.nvmrc](.nvmrc)。
+撰寫文章、預覽與建置網站只需要 Hugo Extended 0.167.0 以上，無須安裝 Node.js 或執行 `npm ci`。Hugo 部署版本見[部署工作流程](.github/workflows/deploy.yml)。
 
 ```bash
 git clone https://github.com/iankingh/blog.git
@@ -34,6 +34,10 @@ hugo server -D
 執行 `hugo new content/post/java/my-note.md`，依主題調整目錄與檔名。完成正文、來源與[逐篇檢核清單](docs/note-review.json)後，依[文章指南](docs/development/content-guide.md)確認發布狀態。
 
 ## 驗證網站
+
+本機執行完整驗證需要 Git、Python 3、Hugo Extended 與 [Node.js 26.13.0 LTS](.nvmrc)。整站檢查直接使用站內已提交的資源，無須先安裝 npm 套件。GitHub Actions 會自行準備 Node.js。只有[重建 Pele](docs/development/diagrams.md)或[驗證前端教學](docs/verification/README.md)等工作需要安裝對應的套件。
+
+本機清理可先執行 `python3 scripts/tools/clean-local.py` 預覽，操作範圍見[清理說明](docs/development/deployment.md#清理本機產物)。
 
 共用開發入口見 [AGENTS.md](AGENTS.md)，多步驟任務與失敗恢復見
 [Harness 操作指南](docs/harness/README.md) 及 [任務範本](docs/harness/task-template.md)。

@@ -16,6 +16,17 @@ python3 .github/scripts/verify-blog.py
 PR 與部署的 build job 使用相同入口。Java／Spring／Vue／Angular 教學範例與瀏覽器外觀
 仍需依變更另做適用驗證，詳見 [隔離範例驗證](../verification/README.md)。
 
+## 清理本機產物
+
+從儲存庫根目錄使用 Python 3 與 Git 即可。先停止正在輸出檔案的建置，確認預覽列出的產物都能重建，再執行第二行。
+
+```bash
+python3 scripts/tools/clean-local.py
+python3 scripts/tools/clean-local.py --apply
+```
+
+指令只清理 Git 已忽略的 Hugo 輸出（`public/`、`.local-public/`、`resources/_gen/`）、Ruff 與 mypy 快取、`__pycache__` 和 `.DS_Store`。保留追蹤檔、套件安裝目錄與 Git 資料。手動放進輸出目錄的未追蹤檔案也可能被移除，請先移出需要保留的檔案。
+
 ## 個別檢查
 
 PR 的網站驗證會執行 Node.js 互動檢查、Python 單元測試與 Hugo 建置。JDK 25 教學範例另由下方隔離指令執行。PR 的獨立 Python 品質工作以 Ruff 檢查 CI、腳本與單元測試目錄，並對 `verify-blog.py` 的步驟、子程序結果與報告執行 mypy 嚴格型別檢查。從儲存庫根目錄可重跑相同檢查。

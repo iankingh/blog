@@ -10,7 +10,7 @@ import { renderToString } from '@vue/server-renderer';
 import { JSDOM } from 'jsdom';
 import YAML from 'yaml';
 const root=process.env.BLOG_NOTES_ROOT;
-const dir=path.dirname(new URL(import.meta.url).pathname);
+const dir=import.meta.dirname;
 const results=fs.existsSync(process.env.BLOG_RESULTS || '/tmp/blog-example-results.json') ? JSON.parse(fs.readFileSync(process.env.BLOG_RESULTS || '/tmp/blog-example-results.json','utf8')) : {};
 const get=(relative)=>fs.readFileSync(path.join(root,'content/post',relative),'utf8');
 const blocks=s=>[...s.matchAll(/^```(\w+)\s*\n([\s\S]*?)^```\s*$/gm)].map(m=>({lang:m[1],code:m[2]}));

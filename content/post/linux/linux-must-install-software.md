@@ -46,7 +46,7 @@ sudo firewall-cmd --list-all
 
 ## 延伸閱讀
 
-- [釐清網路位址與子網]({{< ref "/post/net/IP.md" >}})
+- [釐清網路位址與子網]({{< ref "/post/network/IP.md" >}})
 
 ## 參考資料
 

@@ -37,7 +37,7 @@ java -Xms256m -Xmx512m -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=./diagno
 
 先建立 diagnostics、確認有足夠磁碟，dump 可能含個資與秘密，應限制權限。`-Xlog` 是 Java 9 以上寫法；Java 8 使用該版 GC 日誌引數。提高 Xmx 需為執行緒堆疊、metaspace、direct buffer 與 OS 留餘裕。
 
-Tomcat shell 啟動在 `CATALINA_BASE/bin/setenv.sh` 設 CATALINA_OPTS；Windows 服務由服務管理器設定，不一定讀取 setenv.bat，見[環境設定]({{< ref "/post/server/tomcatSetEnvironment.md" >}})。JAVA_OPTS 並非所有 Java 程式都會自動辨識。
+Tomcat shell 啟動在 `CATALINA_BASE/bin/setenv.sh` 設 CATALINA_OPTS；Windows 服務由服務管理器設定，不一定讀取 setenv.bat，見[環境設定]({{< ref "/post/server/tomcat/tomcatSetEnvironment.md" >}})。JAVA_OPTS 並非所有 Java 程式都會自動辨識。
 
 ## 圖片與串流
 

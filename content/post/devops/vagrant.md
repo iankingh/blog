@@ -55,7 +55,7 @@ destroy 刪 VM 與 guest 內資料，先複製重要檔案回主機，確認這�
 
 ## 延伸閱讀
 
-- [從 VS Code 連入虛擬機]({{< ref "/post/visual-studio-code/VSCodeUseRemote.md" >}})
+- [從 VS Code 連入虛擬機]({{< ref "/post/developer-tools/vscode/VSCodeUseRemote.md" >}})
 
 ## 參考資料
 

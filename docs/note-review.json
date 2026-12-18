@@ -1010,7 +1010,7 @@
     }
   },
   {
-    "path": "content/post/build-tools/gradle-error.md",
+    "path": "content/post/developer-tools/build-tools/gradle-error.md",
     "title": "Gradle 編碼排錯：JavaCompile 與 Javadoc",
     "originalDraft": false,
     "originalDate": "2021-07-01T10:08:21+08:00",
@@ -3929,7 +3929,7 @@
     }
   },
   {
-    "path": "content/post/net/IP.md",
+    "path": "content/post/network/IP.md",
     "title": "IP 與子網：IPv4、IPv6、私有位址和 CIDR",
     "originalDraft": false,
     "originalDate": "2020-10-06T22:18:37+08:00",
@@ -3999,7 +3999,7 @@
     }
   },
   {
-    "path": "content/post/net/SSLandTLSandHttps.md",
+    "path": "content/post/network/SSLandTLSandHttps.md",
     "title": "SSL、TLS 與 HTTPS：憑證、握手和驗證限制",
     "originalDraft": false,
     "originalDate": "2020-12-23T11:38:01+08:00",
@@ -4109,7 +4109,7 @@
     }
   },
   {
-    "path": "content/post/net/chromeTools.md",
+    "path": "content/post/developer-tools/chromeTools.md",
     "title": "Chrome DevTools Overrides：本地模擬回應與保留修改",
     "originalDraft": false,
     "originalDate": "2021-04-11T19:11:37+08:00",
@@ -4170,7 +4170,7 @@
     }
   },
   {
-    "path": "content/post/net/hosts.md",
+    "path": "content/post/network/hosts.md",
     "title": "hosts 設定：本地名稱對映與 DNS 診斷",
     "originalDraft": false,
     "originalDate": "2021-04-06T09:40:12+08:00",
@@ -4231,7 +4231,7 @@
     }
   },
   {
-    "path": "content/post/net/windows-route.md",
+    "path": "content/post/network/windows-route.md",
     "title": "Windows 路由：字首、介面與暫時規則",
     "originalDraft": false,
     "originalDate": "2021-02-01T18:04:51+08:00",
@@ -4297,7 +4297,7 @@
     }
   },
   {
-    "path": "content/post/net/windowsNetCmd.md",
+    "path": "content/post/network/windowsNetCmd.md",
     "title": "Windows 網路排錯：IP、DNS、TCP 與程式",
     "originalDraft": false,
     "originalDate": "2021-01-10T18:04:51+08:00",
@@ -4367,7 +4367,7 @@
     }
   },
   {
-    "path": "content/post/nginx/NginxForwindows.md",
+    "path": "content/post/server/nginx/NginxForwindows.md",
     "title": "Windows Nginx：靜態站、反向代理與設定檢查",
     "originalDraft": true,
     "originalDate": "2020-09-30T07:03:04+08:00",
@@ -5775,7 +5775,7 @@
     }
   },
   {
-    "path": "content/post/server/tomcatSetEnvironment.md",
+    "path": "content/post/server/tomcat/tomcatSetEnvironment.md",
     "title": "Tomcat 設定：JNDI、環境變數與 JVM 引數",
     "originalDraft": false,
     "originalDate": "2021-04-05T16:33:28+08:00",
@@ -5841,7 +5841,7 @@
     }
   },
   {
-    "path": "content/post/server/tomcatSetserverxml.md",
+    "path": "content/post/server/tomcat/tomcatSetserverxml.md",
     "title": "Tomcat server.xml：上傳限制與應用部署",
     "originalDraft": false,
     "originalDate": "2021-04-06T09:29:21+08:00",
@@ -5907,7 +5907,7 @@
     }
   },
   {
-    "path": "content/post/server/tomcatSettingUser.md",
+    "path": "content/post/server/tomcat/tomcatSettingUser.md",
     "title": "Tomcat Manager：角色、使用者與存取範圍",
     "originalDraft": false,
     "originalDate": "2021-03-03T13:33:50+08:00",
@@ -6759,7 +6759,7 @@
     }
   },
   {
-    "path": "content/post/visual-studio-code/VSCodeUseRemote.md",
+    "path": "content/post/developer-tools/vscode/VSCodeUseRemote.md",
     "title": "VS Code Remote SSH：連線、遠端資料夾與 Vagrant",
     "originalDraft": false,
     "originalDate": "2021-02-08T11:11:01+08:00",

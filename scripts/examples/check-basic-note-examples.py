@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory(prefix='blog-java-review-') as tmp:
   results[str(p.relative_to(root))]=f'JDK 25 原生編譯與執行（java {versions["java"]}／javac {versions["javac"]}；{class_count} 個 class 均為版本 69），標準輸出與本文完全一致'
   print('PASS',p.name)
 # Standalone Python subnet example and Git archive export.
-p=root/'content/post/net/IP.md';code=next(c for l,c in blocks(p.read_text()) if l=='python')
+p=root/'content/post/network/IP.md';code=next(c for l,c in blocks(p.read_text()) if l=='python')
 expected=next(c for l,c in blocks(p.read_text()) if l=='text');output=subprocess.check_output([sys.executable,'-c',code],text=True);assert output.rstrip()==expected.rstrip()
 results[str(p.relative_to(root))]='Python ipaddress實際執行，四行輸出一致'
 with tempfile.TemporaryDirectory(prefix='git-export-review-') as tmp:

@@ -46,7 +46,7 @@ maxPostSize 限制 Tomcat 將請求體解析成引數的某些情況，不是所
 
 ## 延伸閱讀
 
-- [限制 Tomcat Manager 的存取權]({{< ref "/post/server/tomcatSettingUser.md" >}})
+- [限制 Tomcat Manager 的存取權]({{< ref "/post/server/tomcat/tomcatSettingUser.md" >}})
 
 ## 參考資料
 

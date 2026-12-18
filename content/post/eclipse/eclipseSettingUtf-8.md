@@ -34,7 +34,7 @@ Maven pom.xml 在 properties 內設定：
 </properties>
 ```
 
-Gradle 見[編碼排錯]({{< ref "/post/build-tools/gradle-error.md" >}})，只改 IDE 不能保證 CI 用同樣編碼。可加入.editorconfig：
+Gradle 見[編碼排錯]({{< ref "/post/developer-tools/build-tools/gradle-error.md" >}})，只改 IDE 不能保證 CI 用同樣編碼。可加入.editorconfig：
 
 ```ini
 root = true

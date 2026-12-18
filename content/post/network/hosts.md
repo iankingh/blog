@@ -43,7 +43,7 @@ Windows 使用`ping note.test`看解析地址，Python 可用`socket.getaddrinfo
 
 ## 延伸閱讀
 
-- [依序排查 DNS 和連線問題]({{< ref "/post/net/windowsNetCmd.md" >}})
+- [依序排查 DNS 和連線問題]({{< ref "/post/network/windowsNetCmd.md" >}})
 
 ## 參考資料
 

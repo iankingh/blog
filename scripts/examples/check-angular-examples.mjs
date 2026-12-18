@@ -1,6 +1,6 @@
-import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';
+import fs from 'node:fs';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';
 import '@angular/compiler';
-const root=process.env.BLOG_NOTES_ROOT;const runtime=path.dirname(new URL(import.meta.url).pathname);const dir=runtime+'/angular';fs.mkdirSync(dir,{recursive:true});
+const root=process.env.BLOG_NOTES_ROOT;const runtime=import.meta.dirname;const dir=runtime+'/angular';fs.mkdirSync(dir,{recursive:true});
 const fixtures=[];const results=fs.existsSync(process.env.BLOG_RESULTS || '/tmp/blog-example-results.json') ? JSON.parse(fs.readFileSync(process.env.BLOG_RESULTS || '/tmp/blog-example-results.json','utf8')) : {};
 for(const name of fs.readdirSync(root+'/content/post/angular')){
  const text=fs.readFileSync(root+'/content/post/angular/'+name,'utf8');let i=0;

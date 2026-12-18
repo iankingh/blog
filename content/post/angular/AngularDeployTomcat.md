@@ -45,7 +45,7 @@ Tomcat 服務安裝、管理帳號與 Java 版本是容器維運，參考 Tomcat
 
 ## 延伸閱讀
 
-- [確認 Tomcat 的應用路徑與上傳限制]({{< ref "/post/server/tomcatSetserverxml.md" >}})
+- [確認 Tomcat 的應用路徑與上傳限制]({{< ref "/post/server/tomcat/tomcatSetserverxml.md" >}})
 
 ## 參考資料
 

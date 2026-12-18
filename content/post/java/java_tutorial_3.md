@@ -1,8 +1,6 @@
 ---
 title: "Java 入門 03：變數、初始化與作用域"
 date: 2020-06-15T06:20:37+08:00
-aliases:
- - "/post/java/java_tutorial_3./"
 draft: false
 categories:
   - "筆記"

@@ -11,7 +11,9 @@
 
 ## 目錄與標籤
 
-文章放在 `content/post/<主題>/`。AI 工具放在 `ai/`，Spring Boot 與 Spring Cloud 分別放在 `spring/boot/`、`spring/cloud/`，SQL、Redis、MongoDB 放在 `database/` 下的對應目錄。網站連結用 Hugo 的 `ref` 或 `relref`，搬移時同步核對技能入口、文章查核清單及教學驗證工具。
+文章放在 `content/post/<主題>/`。AI 工具放在 `ai/`，Spring Boot 與 Spring Cloud 分別放在 `spring/boot/`、`spring/cloud/`，SQL、Redis、MongoDB 放在 `database/` 下的對應目錄。網路教學放在 `network/`，Tomcat 與 Nginx 分別放在 `server/tomcat/`、`server/nginx/`。開發工具放在 `developer-tools/`，其中 VS Code 與建置工具分別放在 `vscode/` 和 `build-tools/`。
+
+網站連結用 Hugo 的 `ref` 或 `relref`，搬移時同步核對技能入口、文章查核清單及教學驗證工具。
 
 沿用既有標籤的大小寫，例如 `GitHub`、`GitLab`、`JavaScript`、`Spring Boot`。網站檢查會拒絕同一標籤的大小寫變體。單純分類或修正連結路徑保留原有日期。
 

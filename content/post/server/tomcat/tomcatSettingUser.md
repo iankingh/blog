@@ -1,8 +1,6 @@
 ---
 title: "Tomcat Manager：角色、使用者與存取範圍"
 date: 2021-03-03T13:33:50+08:00
-aliases:
- - "/post/server/tomcatsetinguser/"
 draft: false
 categories:
  - "筆記"
@@ -47,7 +45,7 @@ manager-gui 提供 GUI 管理；manager-script 提供程式介面，因 CSRF 防
 
 ## 延伸閱讀
 
-- [區分應用程式與伺服器設定]({{< ref "/post/server/tomcatSetEnvironment.md" >}})
+- [區分應用程式與伺服器設定]({{< ref "/post/server/tomcat/tomcatSetEnvironment.md" >}})
 
 ## 參考資料
 

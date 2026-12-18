@@ -61,7 +61,7 @@ Windows 路徑使用正斜線，官方該平臺版本不是 Windows service，�
 
 ## 延伸閱讀
 
-- [核對 HTTPS 與憑證設定]({{< ref "/post/net/SSLandTLSandHttps.md" >}})
+- [核對 HTTPS 與憑證設定]({{< ref "/post/network/SSLandTLSandHttps.md" >}})
 
 ## 參考資料
 

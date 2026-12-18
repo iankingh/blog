@@ -18,17 +18,19 @@ python3 -m unittest discover -s tests/unit -p 'test_jdk25.py'
 2026-10-23 升級驗證工具依賴至 Angular 22、TypeScript 6、Vite 8、Pinia 4 與 Vue Router 5；
 文章保留各自介紹的版本，這組工具驗證的是範例在目前工具鏈上的相容性，不能當作原版本的驗證證據。
 
-複製測試檔與鎖檔到獨立資料夾，再安裝固定依賴。先將 `BLOG_NOTES_ROOT` 設為實際儲存庫絕對路徑：
+使用獨立鎖檔安裝教學工具，然後從儲存庫根目錄執行測試。測試程式會在新的暫存目錄建立範例專案，終端會列出目錄和結果檔位置。
 
 ```bash
-mkdir -p /tmp/blog-web-lab
-cp scripts/examples/*.mjs scripts/examples/package*.json /tmp/blog-web-lab/
-export BLOG_NOTES_ROOT="$PWD"
-export BLOG_RESULTS=/tmp/blog-web-results.json
-npm ci --prefix /tmp/blog-web-lab
-node /tmp/blog-web-lab/check-web-examples.mjs
-node /tmp/blog-web-lab/check-angular-examples.mjs
-node /tmp/blog-web-lab/check-additional-examples.mjs
+npm ci --prefix scripts/examples
+npm test --prefix scripts/examples
+```
+
+也可以只執行一組檢查。每次會建立獨立的結果檔。
+
+```bash
+npm run test:web --prefix scripts/examples         # Vue、路由、SSR 和 JavaScript 表格
+npm run test:angular --prefix scripts/examples     # Angular 的嚴格編譯與元件行為
+npm run test:additional --prefix scripts/examples  # 金額計算、裝置判斷和 HEIC 模擬流程
 ```
 
 Vue 驗證 38 個 SFC、30 個 Vite 建置、直接匯入 store／composable、memory history 與 SSR 字串；第 14 章同時提供路由概念與可執行的骨架。第 18 章比對具名導航與直接開啟網址的巢狀路由，第 21 章核對任務與固定預覽頁的 props。第 22 章的兩個 App.vue 分別建置，第 28 章直接測試 SSR。Angular 使用 `ngc` 的 strict／strictTemplates 編譯，同一篇表單內的兩個元件分別編譯，逐一測試範本驅動與回應式表單，另測試 pipe 等方法；輔助 Home／About 元件是 fixture。

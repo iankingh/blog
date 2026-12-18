@@ -50,7 +50,7 @@ route -p add 可保留規則，但 DHCP、VPN 或 interface 改變後可能失�
 
 ## 延伸閱讀
 
-- [比對路由與實際連線狀況]({{< ref "/post/net/windowsNetCmd.md" >}})
+- [比對路由與實際連線狀況]({{< ref "/post/network/windowsNetCmd.md" >}})
 
 ## 參考資料
 

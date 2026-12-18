@@ -59,7 +59,7 @@ False
 
 ## 延伸閱讀
 
-- [閱讀 Windows 路由表]({{< ref "/post/net/windows-route.md" >}})
+- [閱讀 Windows 路由表]({{< ref "/post/network/windows-route.md" >}})
 
 ## 參考資料
 
