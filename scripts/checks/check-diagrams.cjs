@@ -61,8 +61,8 @@ function initialize(items, library) {
 
 test('the self-hosted bundle matches the exact npm lock and retained MIT license', () => {
   const metadata = JSON.parse(read('static/lib/pele/version.json'));
-  const version = JSON.parse(read('package.json')).dependencies.pele;
-  const locked = JSON.parse(read('package-lock.json')).packages['node_modules/pele'];
+  const version = JSON.parse(read('scripts/package.json')).dependencies.pele;
+  const locked = JSON.parse(read('scripts/package-lock.json')).packages['node_modules/pele'];
   assert.equal(metadata.version, version);
   assert.equal(locked.version, version);
   assert.match(locked.resolved, /^https:\/\/registry\.npmjs\.org\/pele\//);

@@ -23,6 +23,7 @@
 - `assets/css/` 存放 RPG 樣式原始檔。共用頁首 `layouts/_partials/rpg/head.html` 將六份共用樣式（含 `assets/css/rpg-ux.css`）合併、壓縮，並在輸出檔名加入內容雜湊。首頁與其分頁另由 `layouts/home.html` 載入獨立壓縮、帶內容雜湊的 `assets/css/rpg-home-polish.css`。
 
 - `static/images/site/` 放網站共用圖、頭像與分享圖，`icons/` 放圖示，`posts/` 按主題保存文章插圖。
+- `scripts/package.json` 與 `scripts/package-lock.json` 固定 [Pele 圖表工具](diagrams.md)的版本。
 - `scripts/checks/` 存放網站檢查，`scripts/examples/` 存放隔離教學驗證，`scripts/tools/` 維護分享圖與 Pele。單元測試放在 `tests/unit/`，額外測試資料放在 `tests/fixtures/`。
 - `.github/scripts/` 保留整站驗證與發布入口。正式建置與本機預覽都經過 Hugo 的 static 掛載規則，排除 Finder 暫存檔。
 

@@ -6,8 +6,8 @@
   },
   "packageManager": "npm@11.20.0",
   "scripts": {
-    "vendor:pele": "node scripts/tools/vendor-pele.cjs",
-    "test:diagrams": "node scripts/checks/check-diagrams.cjs"
+    "vendor:pele": "node tools/vendor-pele.cjs",
+    "test:diagrams": "node checks/check-diagrams.cjs"
   },
   "dependencies": {
     "pele": "1.13.0"

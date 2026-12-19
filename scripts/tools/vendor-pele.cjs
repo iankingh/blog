@@ -3,12 +3,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
-const root = path.resolve(__dirname, '../..');
-const installed = path.join(root, 'node_modules/pele');
-const pkg = JSON.parse(fs.readFileSync(path.join(installed, 'package.json'), 'utf8'));
-const expected = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).dependencies.pele;
-if (pkg.version !== expected) throw new Error('Run npm ci to install the locked Pele version');
-const output = path.join(root, 'static/lib/pele');
+const scripts = path.resolve(__dirname, '..');
+const installed = path.join(scripts, 'node_modules/pele');
+const manifest = path.join(installed, 'package.json');
+const installHint = 'Run npm ci --prefix scripts --ignore-scripts from the repository root';
+if (!fs.existsSync(manifest)) throw new Error(installHint);
+const pkg = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+const expected = JSON.parse(fs.readFileSync(path.join(scripts, 'package.json'), 'utf8')).dependencies.pele;
+if (pkg.version !== expected) throw new Error(installHint);
+const output = path.join(scripts, '../static/lib/pele');
 fs.mkdirSync(output, { recursive: true });
 for (const [source, destination] of [['dist/pele.global.js', 'pele.global.js'], ['LICENSE', 'LICENSE']]) {
   fs.copyFileSync(path.join(installed, source), path.join(output, destination));
