@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "用 Compodoc 產生 Angular 文件，指定 tsconfig 和掃描範圍，檢查元件與註解是否出現在輸出中。"
-lastmod: 2026-12-18T23:49:52+08:00
+lastmod: 2026-12-22T20:05:28+08:00
 ---
 
 用 Compodoc 產生 Angular 文件，指定 tsconfig 和掃描範圍，檢查元件與註解是否出現在輸出中。
@@ -52,7 +52,7 @@ export class HelloService {
 
 ## 延伸閱讀
 
-- [釐清文件中的模組與目錄邊界]({{< ref "/post/angular/AngularFileStructure.md" >}})
+- [釐清文件中的模組與目錄邊界]({{< ref "/post/angular/AngularBsN02.md" >}}#features)
 
 ## 參考資料
 
@@ -60,5 +60,5 @@ export class HelloService {
 - [Compodoc installation](https://compodoc.app/guides/installation.html)
 - [Angular 工具篇之檔案管理 | 前端修仙之路](https://semlinker.com/ng-compodoc-intro/)
 - [Angular #10 Angular Documentation](https://tpu.thinkpower.com.tw/tpu/articleDetails/864)
-- [Javascript檔案註解規則使用方式@use JSDoc - ucamc](https://www.ucamc.com/e-learning/javascript/250-javascript-use-jsdoc)
+- [Javascript檔案註解規則使用方式@use JSDoc - ucamc（舊連結回傳 404）](https://www.ucamc.com/e-learning/javascript/250-javascript-use-jsdoc)
 - [你寫的檔案別人看得懂嗎？：compodoc | Jonny Huang 的學習筆記 (jonny-huang.github.io)](https://jonny-huang.github.io/angular/training/23_compodoc/)

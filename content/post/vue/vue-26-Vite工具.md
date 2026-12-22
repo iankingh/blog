@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "Vite 開發時正常，部署後卻找不到資源？核對建置路徑、開發代理與前端可讀取的環境變數。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-21T23:36:32+08:00
 ---
 
 Vite 開發時正常，部署後卻找不到資源？核對建置路徑、開發代理與前端可讀取的環境變數。
@@ -42,15 +42,25 @@ const mode = import.meta.env.MODE
 
 ## Proxy 與資源
 
-若本機後端在 8080，vite.config.js 的 defineConfig 內可加入：
+若本機後端在 8080，將 `vite.config.js` 換成以下內容，保留 Vue 外掛。
 
 ```javascript
-const server = {
-  proxy: { '/api': { target: 'http://127.0.0.1:8080', changeOrigin: true } }
-}
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+
+export default defineConfig({
+  plugins: [vue()],
+  server: {
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:8080', changeOrigin: true }
+    }
+  }
+})
 ```
 
-再把 server 加入設定物件；只在開發服務生效，正式站臺需反向代理或 API 的 CORS 設定。此片段不是會自動啟動後端的設定。
+上一段的元件只會顯示 `/mock`，並未發出請求。要測試代理，先把 `.env.development` 改為 `VITE_API_BASE=/api`，重新啟動 Vite，再從開發站台開啟 `/api/health`。若後端提供這個端點，應在後端日誌看到原路徑 `/api/health`。直接請求 `/mock/health` 不會套用這條規則。
+
+代理只在開發服務生效。正式站台需另設反向代理或 API 的 CORS 設定。
 
 `src/assets` 的匯入資源可參與雜湊與打包；public 下檔案保持名稱直接複製。部署到子路徑時設 base，模板中處理 public 路徑可用 `import.meta.env.BASE_URL`。Vite 7 練習環境使用 Node 22.12 以上；舊筆記使用其他 Vite major 時先核對 engine，而非直接升級 Node/外掛全部套件。
 

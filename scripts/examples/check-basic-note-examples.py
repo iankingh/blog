@@ -34,15 +34,27 @@ with tempfile.TemporaryDirectory(prefix='git-export-review-') as tmp:
  d=Path(tmp)
  def git(*args):return subprocess.check_output(['git',*args],cwd=d,text=True).strip()
  git('init');git('config','user.name','Note Test');git('config','user.email','test@example.invalid')
- (d/'old file.txt').write_text('old');(d/'delete.txt').write_text('gone');git('add','.');git('commit','-m','base');base=git('rev-parse','HEAD')
- (d/'old file.txt').write_text('new');(d/'delete.txt').unlink();(d/'new file.txt').write_text('added');git('add','.');git('commit','-m','target');target=git('rev-parse','HEAD')
+ (d/'report1.txt').write_text('unchanged');(d/'old file.txt').write_text('old');(d/'delete.txt').write_text('gone');git('add','.');git('commit','-m','base');base=git('rev-parse','HEAD')
+ (d/'report[1].txt').write_text('literal');(d/'old file.txt').write_text('new');(d/'delete.txt').unlink();(d/'new file.txt').write_text('added');git('add','.');git('commit','-m','target');target=git('rev-parse','HEAD')
  p=root/'content/post/git/GIT-export-diff-file.md';code=next(c for l,c in blocks(p.read_text()) if l=='python');script=d/'export.py';script.write_text(code)
  for name,b,t in [('changed',base,target),('empty',target,target)]:
   subprocess.run([sys.executable,str(script),b,t,str(d/name)],cwd=d,check=True,capture_output=True)
  import zipfile
- with zipfile.ZipFile(d/'changed/changed.zip') as z:assert set(z.namelist())=={'old file.txt','new file.txt'};assert z.read('old file.txt')==b'new'
+ with zipfile.ZipFile(d/'changed/changed.zip') as z:assert set(z.namelist())=={'old file.txt','new file.txt','report[1].txt'};assert z.read('old file.txt')==b'new'
  assert json.loads((d/'changed/deleted.json').read_text())==['delete.txt']
  with zipfile.ZipFile(d/'empty/changed.zip') as z:assert z.namelist()==[]
- results[str(p.relative_to(root))]='隔離Git repo測空白檔名、修改/新增/刪除與無差異ZIP，內容與目標提交一致'
+ # Existing results must survive a second export, including a deletion-only one.
+ (d/'report1.txt').unlink()
+ git('add', '-u')
+ git('commit', '-m', 'only delete')
+ for name in ('changed', 'deleted'):
+  attempt = subprocess.run([sys.executable, str(script), target, 'HEAD', str(d/name)],
+                           cwd=d, capture_output=True)
+  assert (attempt.returncode == 0) == (name == 'deleted'), attempt.stderr
+ assert json.loads((d/'changed/deleted.json').read_text()) == ['delete.txt']
+ assert json.loads((d/'deleted/deleted.json').read_text()) == ['report1.txt']
+ with zipfile.ZipFile(d/'deleted/changed.zip') as z:
+  assert not z.namelist()
+ results[str(p.relative_to(root))]='隔離 Git 儲存庫測空白與方括號檔名、修改、新增、刪除、僅刪除、同版與拒絕覆寫。'
 print('PASS IP and Git export')
 if len(sys.argv)>1: Path(sys.argv[1]).write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')

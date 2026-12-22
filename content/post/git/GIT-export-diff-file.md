@@ -9,14 +9,14 @@ tags:
 toc: true
 draft: false
 description: "如何只匯出兩次 Git 提交間變動的檔案？用腳本處理含空白的路徑，另列已刪除的檔案。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:04:48+08:00
 ---
 
 如何只匯出兩次 Git 提交間變動的檔案？用腳本處理含空白的路徑，另列已刪除的檔案。
 
 <!--more-->
 
-適用：Git 2.x 與 Python 3；匯出的是已提交目標版本，不包含未提交的工作目錄。
+適用於 Git 2.30 以上與 Python 3.8 以上。在儲存庫根目錄執行，指定一個尚未建立的輸出目錄。匯出的內容取自目標提交，不包含工作目錄裡還沒提交的變更。
 
 ## 完整匯出指令碼
 
@@ -34,21 +34,21 @@ def git(*args):
 if len(sys.argv) != 4:
     raise SystemExit('usage: python3 export_diff.py BASE TARGET OUTPUT_DIR')
 base, target, output = sys.argv[1:]
-base = git('rev-parse', '--verify', base + '^{commit}').decode().strip()
-target = git('rev-parse', '--verify', target + '^{commit}').decode().strip()
+base = git('rev-parse', '--verify', '--end-of-options', base + '^{commit}').decode().strip()
+target = git('rev-parse', '--verify', '--end-of-options', target + '^{commit}').decode().strip()
 destination = Path(output)
-destination.mkdir(parents=True, exist_ok=True)
+destination.mkdir(parents=True, exist_ok=False)
 changed = git('diff', '--name-only', '-z', '--diff-filter=ACMRT', '--no-renames', base, target)
 paths = [value.decode('utf-8') for value in changed.split(b'\0') if value]
 deleted = git('diff', '--name-only', '-z', '--diff-filter=D', '--no-renames', base, target)
 (destination / 'deleted.json').write_text(json.dumps([p.decode('utf-8') for p in deleted.split(b'\0') if p], ensure_ascii=False, indent=2), encoding='utf-8')
 archive = destination / 'changed.zip'
 if paths:
-    subprocess.run(['git', 'archive', '--format=zip', '-o', str(archive.resolve()), target, '--', *paths], check=True)
+    subprocess.run(['git', '--literal-pathspecs', 'archive', '--format=zip', '-o', str(archive.resolve()), target, '--', *paths], check=True)
 else:
     import zipfile
     with zipfile.ZipFile(archive, 'w'): pass
-print(f'exported {len(paths)} paths from {target}')
+print(f'selected {len(paths)} paths from {target}')
 ```
 
 ```bash
@@ -58,6 +58,10 @@ python3 export_diff.py HEAD~1 HEAD ./export-result
 ## 確認與限制
 
 changed.zip 包含 TARGET 的新增／修改檔，deleted.json 列出部署時需另外處理的刪除路徑；rename 以刪除＋新增記錄。以含空白檔名、只有刪除、無差異三種情境核對，解壓後再比對目標提交。
+
+假設同時有 `report[1].txt` 和 `report1.txt`，只有前者改過。路徑前的 `--` 用來結束選項，`--literal-pathspecs` 則讓 Git 逐字處理方括號。打開 ZIP，應該只看到 `report[1].txt`。如果輸出目錄已存在，請改用新的目錄，避免覆蓋上一次的結果。
+
+`git archive` 會套用目標提交的匯出屬性。若某個路徑標記為 `export-ignore`，它可能不在壓縮檔裡。最後一行顯示的是交給 Git 的路徑數，請以 ZIP 清單核對實際內容。
 
 此指令碼選用 UTF-8 路徑，非 UTF-8 repository 需另設編碼策略；大量路徑可能超過 OS argv 上限，應改批次或先匯出完整版本再取檔。Git submodule 的內容不由父 repository 的 archive 打包。差異檔也不是完整可部署成品，仍需建置與依賴確認。
 

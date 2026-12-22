@@ -10,7 +10,7 @@ tags:
 toc: true
 draft: false
 description: "選了 Maven profile，Spring Boot 為什麼還在用另一組設定？比對建置與啟動命令，確認各自生效的環境。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:00:13+08:00
 ---
 
 選了 Maven profile，Spring Boot 為什麼還在用另一組設定？比對建置與啟動命令，確認各自生效的環境。
@@ -21,7 +21,7 @@ lastmod: 2026-12-18T20:39:48+08:00
 
 先備：先依[共用 Spring Boot 練習專案]({{< ref "/post/spring/boot/spring-boot-interview.md" >}})建立 pom.xml 與 NoteApplication，再加入本文檔案。
 
-## 兩種Profile
+## 哪個階段選擇設定？
 
 Maven profile 在建置時選依賴、plugin 或 property，Spring profile 在應用 context 建立時選設定與 bean。同名 dev 也不會自動連動；要連動必須明確寫 filter 或 plugin 引數，並注意是否把環境內容烘進 jar。
 
@@ -61,7 +61,14 @@ mvn package
 java -jar target/spring-note-lab-1.0.0.jar --spring.profiles.active=dev
 ```
 
-日誌應包含 notes.banner=development。不指定 dev 則 default。JVM 系統引數寫在-jar 之前，如`java -Dspring.profiles.active=dev -jar ...`；寫在 jar 後是應用引數，不是 JVM 引數。
+以同一個 JAR 分別啟動兩次，兩次之間先按 Ctrl+C 停止服務。假設沒有其他環境變數或外部設定覆寫：
+
+| 啟動方式 | 預期日誌 |
+| --- | --- |
+| 省略 `--spring.profiles.active=dev` | `notes.banner=default` |
+| 加上 `--spring.profiles.active=dev` | `notes.banner=development` |
+
+若要用 JVM 系統屬性，請把 `-Dspring.profiles.active=dev` 放在 `-jar` 前。不要在 `application-dev.properties` 內設定 `spring.profiles.active=dev`，因為 Spring 必須先知道啟用哪些環境，才會讀取對應檔案。
 
 Maven 可在 pom profiles 定義 id 後用`mvn -Pdev help:active-profiles`確認；僅加-Pdev 不會啟用 Spring dev。部署可使用 OS SPRING_PROFILES_ACTIVE 或命令引數，但屬性優先順序需按 Boot 文件核對，同一 key 不要散落多個來源。
 

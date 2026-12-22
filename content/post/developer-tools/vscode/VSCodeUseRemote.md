@@ -9,7 +9,7 @@ tags:
  - "Visual Studio Code"
 toc: true
 description: "用 VS Code Remote SSH 開啟遠端專案，確認擴充套件在哪裡執行，並從 Vagrant 取得連線設定。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:07:04+08:00
 ---
 
 用 VS Code Remote SSH 開啟遠端專案，確認擴充套件在哪裡執行，並從 Vagrant 取得連線設定。
@@ -20,7 +20,7 @@ lastmod: 2026-12-18T20:39:48+08:00
 
 ## SSH 設定
 
-建立合法可測的 Linux 主機與一般帳號，在~/.ssh/config 加入（替換 example 地址及 key 為自己擁有的值）：
+建立合法可測的 Linux 主機與一般帳號，在 `~/.ssh/config` 加入以下範例。請換成實際的主機、帳號、連接埠和金鑰路徑。
 
 ```sshconfig
 Host note-lab
@@ -31,7 +31,7 @@ Host note-lab
     IdentitiesOnly yes
 ```
 
-192.0.2.10 是文件專用地址，不是實際可連線 VM。先`ssh note-lab`核對 host fingerprint 與認證，看到遠端 shell 後再進 VSCode。私鑰限制權限、不上傳 repo；passphrase 與 ssh-agent 可依團隊策略配置。
+192.0.2.10 是文件專用地址，不是實際可連線 VM。先用 `ssh -G note-lab` 印出套用設定後的 `hostname`、`user`、`port` 與 `identityfile`，這一步不會登入主機。確認設定後執行 `ssh note-lab`，核對主機指紋。看到遠端 shell 後再進入 VS Code。私鑰限制權限、不上傳 repo；passphrase 與 ssh-agent 可依團隊策略配置。
 
 ## VS Code 接線
 
@@ -43,7 +43,7 @@ Host note-lab
 
 在 Vagrant 專案執行`vagrant ssh-config`取得實際 HostName、Port 與 IdentityFile，再複製成 SSH 別名；它不會建立 SSL 私鑰。VM 重建可能改變 key／port，要重新核對配置。
 
-不能連線先看 Remote-SSH 輸出與普通 ssh-v 日誌（去掉秘密），區分網路、認證與 server 安裝階段。舊 CentOS 系統可能不滿足當前 server 的 glibc／庫要求，依官方支援矩陣升級或採用適合的環境，不盲目裝相容補丁。
+若連線失敗，對照 Remote-SSH 輸出與 `ssh -v note-lab` 的日誌，找出失敗的是網路連線、身分驗證還是 VS Code Server 安裝。分享日誌前先移除帳號、內部主機名稱和金鑰路徑。舊 CentOS 系統可能不滿足當前 server 的 glibc／庫要求，依官方支援矩陣升級或採用適合的環境，不盲目裝相容補丁。
 
 埠 forward 用於本地檢視遠端服務時限制 loopback，未要求分享就不公開。結束 close remote connection，別把本機目錄／remote 目錄混作同一工作樹。
 

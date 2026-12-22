@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "用完整 Node Web 與 Redis 小專案理解 Compose 服務解析、健康檢查及持久化。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:03:31+08:00
 ---
 
 用完整 Node Web 與 Redis 小專案理解 Compose 服務解析、健康檢查及持久化。
@@ -35,6 +35,11 @@ const cache = createClient({ url: 'redis://redis:6379' })
 cache.on('error', error => console.error(error.message))
 await cache.connect()
 createServer(async (request, response) => {
+  if (request.method !== 'GET' || request.url !== '/') {
+    response.writeHead(404)
+    response.end('Not found\n')
+    return
+  }
   try {
     const count = await cache.incr('note:hits')
     response.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' })
@@ -43,7 +48,7 @@ createServer(async (request, response) => {
     response.writeHead(503)
     response.end('Cache unavailable\n')
   }
-}).listen(8080, '0.0.0.0')
+}).listen(8080, '0.0.0.0', () => console.log('Web ready'))
 ```
 
 Dockerfile：
@@ -86,15 +91,19 @@ volumes:
 docker compose config
 docker compose up -d --build
 docker compose ps
+docker compose logs web  # 確認出現 Web ready，再執行以下三行
 curl http://127.0.0.1:8080/
+curl -i http://127.0.0.1:8080/favicon.ico
 curl http://127.0.0.1:8080/
 docker compose logs --tail 30 web
 docker compose down
 ```
 
-全新的 volume 下兩次 curl 分別應為瀏覽 1 次、瀏覽 2 次。重新 up 後計數延續；瀏覽器可能多請求 favicon，使數字不只加一，精確測試使用 curl。down 保留 named volume，`down -v` 會刪掉本專案資料，僅在確定不需練習紀錄時使用。
+等到日誌顯示服務可用，或確認 Web 容器已經開始監聽，再依序送出請求。新磁碟區的第一次首頁請求應回「瀏覽 1 次」。中間的 `/favicon.ico` 應回 404，第二次首頁請求則回「瀏覽 2 次」。若還沒送出第一個請求就連線失敗，先執行 `docker compose logs web`，確認 Web 服務已連上 Redis。
 
-容器內 redis 是服務名稱，不是 localhost；主機不公開 Redis port。healthcheck 可處理初次啟動順序，不能取代執行中故障的重試、連線恢復與正式監控。本篇以本地小服務取代原筆記未提供的 Spring Boot 專案，正式應用仍可依同樣網路原則配置。
+`docker compose down` 會保留具名磁碟區。回到同一個目錄執行 `docker compose up -d`，等到服務就緒後再查一次首頁。若沒有其他請求，預期看到「瀏覽 3 次」。完成後再執行 `docker compose down`。加上 `-v` 會刪除本專案的練習資料，確認不再需要時才使用。
+
+容器內 redis 是服務名稱，不是 localhost；主機不公開 Redis port。healthcheck 可處理初次啟動順序，不能取代執行中故障的重試、連線恢復與正式監控。
 
 ## 原 Compose 指令與 v2 對照
 
@@ -110,7 +119,7 @@ docker compose down
 | 強制停止 | `docker compose kill` 不提供正常停止的寬限流程，通常先用 stop |
 | 複本數 | `docker compose up -d --scale web=2` 的概念可用，但本例固定主機 8080，複本會爭用 port，先改代理或不公開每個複本的固定主機 port |
 
-不要把可支援 scale 等同服務已具備 HA；仍要處理入口、session、資料共享與依賴故障。原未提供的 Spring Boot app 已由本文明確的 Node 小服務取代，兩者的語言和框架不同，網路與持久化觀念相同。
+不要把可支援 scale 等同服務已具備 HA；仍要處理入口、session、資料共享與依賴故障。
 
 ## 延伸閱讀
 

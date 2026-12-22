@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "SQL Server 可以登入卻不能查表？分清 Login 和 User，再用測試帳號驗證 SELECT 權限的範圍。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:01:56+08:00
 ---
 
 SQL Server 可以登入卻不能查表？分清 Login 和 User，再用測試帳號驗證 SELECT 權限的範圍。
@@ -36,11 +36,16 @@ CREATE ROLE NoteReadRole;
 GRANT SELECT ON OBJECT::dbo.NoteTasks TO NoteReadRole;
 ALTER ROLE NoteReadRole ADD MEMBER NoteReader;
 EXECUTE AS USER = 'NoteReader';
+SELECT USER_NAME() AS CurrentUserName,
+       HAS_PERMS_BY_NAME('dbo.NoteTasks', 'OBJECT', 'SELECT') AS CanRead,
+       HAS_PERMS_BY_NAME('dbo.NoteTasks', 'OBJECT', 'UPDATE') AS CanUpdate;
 SELECT Id, Title FROM dbo.NoteTasks;
 REVERT;
 ```
 
-SELECT 應回 1／測試任務。另在 EXECUTE AS 之後測試 UPDATE 應被拒絕，再 REVERT；錯誤測試要確保還原身分，不讓後續 DDL 在低權限 context 執行。
+在全新的練習資料庫，第一個結果應是 `NoteReader`、1、0，第二個結果應是 1 和「測試任務」。如果 `CanUpdate` 也是 1，請檢查其他角色和資料庫層級的授權。若得到 `NULL`，請核對物件名稱和參數，不能把它當成拒絕存取。
+
+若查詢中途出錯，先確認已執行 `REVERT`，用 `SELECT USER_NAME();` 核對身分後再清理。
 
 ## 清理與許可權邊界
 
@@ -61,6 +66,7 @@ DROP TABLE dbo.NoteTasks;
 
 ## 參考資料
 
+- [Microsoft：查詢有效權限](https://learn.microsoft.com/en-us/sql/t-sql/functions/has-perms-by-name-transact-sql)
 - [CREATE USER](https://learn.microsoft.com/en-us/sql/t-sql/statements/create-user-transact-sql)
 - [CREATE LOGIN](https://learn.microsoft.com/en-us/sql/t-sql/statements/create-login-transact-sql)
 - [GRANT](https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-object-permissions-transact-sql)

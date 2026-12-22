@@ -8,7 +8,7 @@ tags:
 toc: true
 draft: false
 description: "把一份 HTML 打包成 Docker 映像，觀察建置目錄、COPY 和快取如何影響容器裡的檔案。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:05:28+08:00
 ---
 
 把一份 HTML 打包成 Docker 映像，觀察建置目錄、COPY 和快取如何影響容器裡的檔案。
@@ -68,4 +68,4 @@ FROM 選基底、WORKDIR 設後續工作目錄、COPY 帶入檔案、RUN 在建�
 - [Dockerfile 語法](https://docs.docker.com/reference/dockerfile/)
 - [建置快取](https://docs.docker.com/build/cache/)
 - [建置 context](https://docs.docker.com/build/concepts/context/)
-- [Dockerfile **使用介紹 -** **純潔的微笑部落格**](http://www.ityouknow.com/docker/2018/03/12/docker-use-dockerfile.html)
+- [Dockerfile **使用介紹 -** **純潔的微笑部落格**（舊連結回傳 404）](http://www.ityouknow.com/docker/2018/03/12/docker-use-dockerfile.html)

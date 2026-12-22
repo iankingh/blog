@@ -10,7 +10,7 @@ tags:
 toc: true
 draft: false
 description: "Vue 路由點得開，重新整理卻出現 404？比較 history 與 hash 模式，核對子目錄基底和伺服器設定。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-21T23:36:32+08:00
 ---
 
 Vue 路由點得開，重新整理卻出現 404？比較 history 與 hash 模式，核對子目錄基底和伺服器設定。
@@ -36,13 +36,18 @@ const history = createWebHistory(import.meta.env.BASE_URL)
 建置後把 dist 放在 `/srv/www/demo/`，Nginx 在對應的 server 區塊設定：
 
 ```nginx
+location ^~ /demo/assets/ {
+    root /srv/www;
+    try_files $uri =404;
+}
+
 location /demo/ {
     root /srv/www;
     try_files $uri $uri/ /demo/index.html;
 }
 ```
 
-修改前用 `nginx -t` 檢查，通過才 reload。以直接開啟 `/demo/about`、重新整理及請求 JS/CSS 檢查，應顯示關於頁且資源回應正確。API 需獨立 location，避免把 API 錯誤回成 index.html。
+存檔後先用 `nginx -t` 檢查，通過才重新載入設定。以直接開啟 `/demo/about`、重新整理及請求 JS/CSS 檢查，應顯示關於頁且資源回應正確。再請求不存在的 `/demo/assets/missing.js`，預期收到 404。若收到 200 和 HTML，瀏覽器會把入口頁當成腳本載入。這裡假設使用 Vite 預設的 `assets/` 目錄，API 也需獨立設定 `location`。
 
 ## 選擇比較
 

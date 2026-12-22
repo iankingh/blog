@@ -10,7 +10,7 @@ tags:
  - "Spring Cloud"
 toc: true
 description: "用本機後端確認 Spring Cloud Gateway 收到的路徑如何改寫，再透過 Actuator 檢查路由與端點的存取範圍。"
-lastmod: 2026-12-18T23:49:52+08:00
+lastmod: 2026-12-22T20:05:28+08:00
 ---
 
 用本機後端確認 Spring Cloud Gateway 收到的路徑如何改寫，再透過 Actuator 檢查路由與端點的存取範圍。
@@ -49,13 +49,21 @@ management:
 
 ## 本地確認
 
-在另一目錄建立 hello.txt 內容 campfire，使用`python3 -m http.server 8085 --bind 127.0.0.1`提供模擬後端。啟動 Gateway 後 curl `/notes/hello.txt`應回 campfire，StripPrefix 去掉 notes 一段；請求`/hello.txt`不應匹配此 route。
+在空的練習目錄建立 `hello.txt`，內容為 `campfire`。執行 `python3 -m http.server 8085 --bind 127.0.0.1` 啟動模擬後端，再啟動 Gateway。另開終端機依序檢查。
+
+| 指令 | 預期結果 |
+| --- | --- |
+| `curl -i http://127.0.0.1:8085/hello.txt` | 直接請求後端，回傳 200 和 campfire。 |
+| `curl -i http://127.0.0.1:8084/notes/hello.txt` | Gateway 移除第一段 notes，後端日誌顯示 `GET /hello.txt`。 |
+| `curl -i http://127.0.0.1:8084/hello.txt` | 不符合這條路由。若沒有其他路由或攔截器，應回 404。 |
+
+若第一個請求已經失敗，先確認檔名和啟動伺服器的目錄。若只有第二個失敗，再比較 Gateway 與後端的請求路徑。
 
 測後端停止時的錯誤、錯誤 path 與超時，再看 gateway 日誌；不是所有 5xx 都來自後端。Reactor 鏈內不要做 blocking IO，需按模型選擇適當整合方式。
 
 ## Actuator
 
-原筆記公開 gateway 並提供寫 route／refresh 示例；現行版本的 enabled／access 策略不同。若確需診斷，優先版本支援的 read-only access、限定管理監聽與授權，再讀 routes。不要把建立／刪除 route 介面當公開除錯功能，不能只靠 CORS 保護。
+上面的設定只開放 `health`。即使 `/actuator/health` 回傳 UP，也不能據此判斷路由正確或讀取 `/actuator/gateway/routes`。若確需診斷，優先版本支援的 read-only access、限定管理監聽與授權，再讀 routes。不要把建立／刪除 route 介面當公開除錯功能，不能只靠 CORS 保護。
 
 確認 predicate、filter 順序和傳往後端的 path，客戶端看到 200 不代表認證、請求限制和錯誤處理完整。本篇依文件核對設定，未在完整的 Gateway 叢集上實測。
 
@@ -80,4 +88,4 @@ management:
 - [GatewayFilter factories](https://cloud.spring.io/spring-cloud-gateway/multi/multi__actuator_api.html)
 - [Spring Cloud Gateway](https://docs.spring.io/spring-cloud-gateway/docs/current/reference/html/)
 - [SpringCloud gateway （史上最全） - 瘋狂創客圈 - 部落格園](https://www.cnblogs.com/crazymakercircle/p/11704077.html)
-- [Spring Cloud Gateway 開發指南（五） Actuator API | OnePiece](https://cdrcool.github.io/2020/02/27/Spring%20Cloud%20Gateway%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97(%E4%BA%94)
+- [Spring Cloud Gateway 開發指南（五） Actuator API | OnePiece（舊連結回傳 404）](https://cdrcool.github.io/2020/02/27/Spring%20Cloud%20Gateway%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97(%E4%BA%94)

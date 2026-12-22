@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "Angular 專案裝不起套件時，從 npm 的錯誤訊息核對 Node.js、Angular 與 TypeScript 的相容版本。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T19:58:26+08:00
 ---
 
 Angular 專案裝不起套件時，從 npm 的錯誤訊息核對 Node.js、Angular 與 TypeScript 的相容版本。
@@ -23,12 +23,15 @@ Angular 專案裝不起套件時，從 npm 的錯誤訊息核對 Node.js、Angul
 ```bash
 node --version
 npm --version
-npx ng version
+# 已安裝專案相依套件時，再查本機 CLI 和實際依賴樹
+npx --no-install ng version
 npm ls @angular/core @angular/cli typescript
 npm explain typescript
 ```
 
-在專案目錄執行，讀 ERESOLVE 中哪個套件要求哪個版本。Angular 各核心套件通常需相容 major，TypeScript 也有版本上限；單純安裝最新 TS 可能讓 compiler 失敗。
+若第一次安裝就失敗，先從 `package.json` 和鎖檔查版本。`npm ls` 看到的可能只是尚未裝完的依賴樹。
+
+例如，`ERESOLVE` 指向 TypeScript 5.9 時，還需要知道 Angular 的次版本。依[官方相容表](https://angular.dev/reference/versions)，Angular 20.0、20.1 要求 TypeScript 5.8 以上且低於 5.9，20.2、20.3 則放寬到低於 6.0。同一個 5.9 在前一組會衝突，在後一組則符合這項條件。
 
 ## 處理順序
 

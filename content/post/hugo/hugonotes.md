@@ -8,25 +8,31 @@ tags:
  - "hugo"
 toc: true
 description: "從文章與圖片到子目錄預覽，建立可重現的 Hugo 內容維護與建置流程。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:04:48+08:00
 ---
 
 從文章與圖片到子目錄預覽，建立可重現的 Hugo 內容維護與建置流程。
 
 <!--more-->
 
-適用：Hugo Extended 與本站 RPG 版面。原文的 TOML／舊設定保留為歷史對照，實際以 config.yaml 及部署固定版本為準。
+適用於本站的 Hugo Extended 與 RPG 版面。設定檔是 `config.yaml`，工具版本以部署工作流程為準。
 
 ## 使用本站
 
 取得本站原始碼後，用 `hugo version` 核對 README 與 workflow 指定的 Extended 版本。從儲存庫根目錄執行預覽或建置：
 
 ```bash
-hugo server --bind 127.0.0.1 --port 1315
-hugo --minify --destination /tmp/blog-build-check
+hugo server --bind 127.0.0.1 --port 1315 --renderToMemory
 ```
 
-網址依終端顯示，本站含`/blog/`。正式建置不含 draft:true；-D 僅用於草稿預覽。public 是 Hugo 預設建置輸出，已由 Git 忽略，可重新產生。正式部署使用暫存產物發布至 gh-pages。
+開啟終端機顯示的 `http://127.0.0.1:1315/blog/`。預覽會持續佔用終端機，請按 Ctrl+C 停止，或另開終端機。要驗證文章刪除或合併後的結果，可在 macOS 或 Linux 使用新的空目錄建置，避免上次輸出的 HTML 仍留在原地。
+
+```bash
+output=$(mktemp -d) && hugo --minify --destination "$output"
+printf '建置目錄：%s\n' "$output"
+```
+
+正式建置預設排除 `draft: true`。想看草稿，可在 `hugo server` 後加上 `-D`。未指定輸出目錄時，Hugo 預設將靜態網站寫入 `public/`。
 
 ## 移除主題前，先比對建置產物
 

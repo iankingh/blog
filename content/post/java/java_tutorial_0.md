@@ -10,7 +10,7 @@ tags:
 - "JDK"
 toc: true
 description: "以 JDK 25 整理 Windows 安裝、版本確認與 PATH 排錯，完成第一個編譯練習。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:00:13+08:00
 ---
 
 以 JDK 25 整理 Windows 安裝、版本確認與 PATH 排錯，完成第一個編譯練習。
@@ -33,7 +33,9 @@ where.exe javac
 $env:JAVA_HOME
 ```
 
-java 與 javac 主版本均應為 25；本次實測兩者均為 25.0.4.1。where.exe 若列出多個位置，檢查最前面是否來自舊安裝或 IDE；JAVA_HOME 不會自動改變 Path 的優先順序。
+`java` 與 `javac` 的主版本都應是 25，修補版號可不同於教材。若 `where.exe` 列出多個位置，先看排在最前面的路徑。
+
+例如 `JAVA_HOME` 指向 JDK 25，但 `java -version` 仍顯示 17，先用 PowerShell 執行 `& "$env:JAVA_HOME\bin\java.exe" -version`。若這次顯示 25，就檢查 Path 中排在 `%JAVA_HOME%\bin` 之前的項目。
 
 macOS 使用 `/usr/libexec/java_home -V` 檢視已安裝 JDK；Linux 用 `command -v java` 與供應商的安裝流程確認。不同版本並存時，IDE、Maven／Gradle 與終端的 JDK 都要一致，不能只看一次 java -version。
 

@@ -8,7 +8,7 @@ tags:
 toc: true
 draft: false
 description: "服務中斷後要多久恢復，能容許遺失多少資料？用 RTO、RPO 檢視備援方案、資料一致性和單點故障。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:01:56+08:00
 ---
 
 服務中斷後要多久恢復，能容許遺失多少資料？用 RTO、RPO 檢視備援方案、資料一致性和單點故障。
@@ -19,7 +19,7 @@ lastmod: 2026-12-18T20:39:48+08:00
 
 ## 先定義目標
 
-可用性是服務在約定時間與條件下正常工作的比例；RTO 是容許恢復時間、RPO 是容許資料回退量。備份可幫助恢復但不是即時 HA，負載平衡也不保證資料層沒有單點。
+可用性是服務在約定時間與條件下正常工作的比例；RTO 是服務中斷後容許的最長恢復時間，RPO 則用時間表示最多能容忍多長一段資料遺失。備份可幫助恢復但不是即時 HA，負載平衡也不保證資料層沒有單點。
 
 | 模式 | 工作分配 | 主要代價 |
 | --- | --- | --- |
@@ -28,6 +28,17 @@ lastmod: 2026-12-18T20:39:48+08:00
 | 多區域／分散式 | 分散故障域 | 網路分割槽、延遲與操作複雜度 |
 
 Active-Active 不等於絕不中斷。兩個 SQL Server instance 互為備援，不等於同一資料庫可任意雙寫；MSDTC 是分散式交易協調，不是將一個查詢自動分給兩臺算的機制。
+
+## 服務恢復了，資料也達標嗎？
+
+假設訂單服務的 RTO 是 30 分鐘，RPO 是 5 分鐘。服務在 10:00 中斷，10:18 恢復下單，但還原後最後一筆可確認的訂單只到 09:52。
+
+| 檢查 | 實際結果 | 判斷 |
+| --- | --- | --- |
+| 何時能再次下單？ | 中斷 18 分鐘 | 在 30 分鐘內，符合 RTO |
+| 能還原到哪個時間點？ | 比中斷時間早 8 分鐘 | 超過 5 分鐘，不符合 RPO |
+
+接下來應核對這 8 分鐘內的訂單與付款紀錄，找出需要補登或對帳的項目。單看首頁恢復連線，無法判斷是否需要補單。
 
 ## 資料層與故障域
 
@@ -47,6 +58,7 @@ VM HA 通常恢復／重啟 VM，不直接保證應用交易不中斷。跨同�
 
 ## 參考資料
 
+- [AWS：訂定復原目標](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_objective_defined_recovery.html)
 - [Google SRE Availability](https://sre.google/sre-book/availability-table/)
 - [SQL Server HA](https://learn.microsoft.com/en-us/sql/sql-server/failover-clusters/high-availability-solutions-sql-server)
 - [AWS reliability](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html)

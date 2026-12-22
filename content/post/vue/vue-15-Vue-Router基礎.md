@@ -9,11 +9,11 @@ tags:
 - "Vue Router"
 toc: true
 draft: false
-description: "在共用骨架加入任務頁、重新導向與 404，檢查路由匹配的完整行為。"
-lastmod: 2026-12-18T20:39:48+08:00
+description: "用 /start 轉回首頁，讓未知網址顯示 404 元件，並分辨重新導向與別名。"
+lastmod: 2026-12-21T23:36:32+08:00
 ---
 
-在共用骨架加入任務頁、重新導向與 404，檢查路由匹配的完整行為。
+用 /start 轉回首頁，讓未知網址顯示 404 元件，並分辨重新導向與別名。
 
 <!--more-->
 
@@ -24,7 +24,7 @@ lastmod: 2026-12-18T20:39:48+08:00
 建立 `src/views/NotFound.vue`：
 
 ```vue
-<template><h1>找不到這個任務</h1><RouterLink to="/">回首頁</RouterLink></template>
+<template><h1>找不到這個頁面</h1><RouterLink to="/">回首頁</RouterLink></template>
 ```
 
 在第 14 章 router.js 匯入 NotFound，將 routes 改為：
@@ -38,11 +38,13 @@ const routes = [
 ]
 ```
 
-將 createRouter 裡的 `routes: [...]` 改為 `routes`。開啟 `#/start` 應轉到首頁；開 `#/missing` 應顯示找不到任務。catch-all 是 Router 4 寫法，不能使用 Router 3 的單獨 `*` 路徑。
+將 createRouter 裡的 `routes: [...]` 改為 `routes`。開啟 `#/start` 應轉到首頁；開 `#/missing` 應顯示「找不到這個頁面」。catch-all 是 Router 4 寫法，不能使用 Router 3 的單獨 `*` 路徑。
 
 ## active class 與導向
 
-RouterLink 會為符合紀錄的連結加入 active class，巢狀頁面可能使父連結也 active；只要完全相符用 exact-active-class。redirect 改變目的地，alias 則讓不同網址對應同一紀錄且保留使用者輸入的網址。
+`RouterLink` 會比對路由紀錄和 `params`。子頁啟用時，符合條件的父連結也會取得 `router-link-active`。`router-link-exact-active` 則只加在精確匹配的連結上。兩者都不比較 `query`，所以從 `#/about` 切到 `#/about?tab=team`，關於頁的連結仍會亮起。
+
+把首頁紀錄加上 `alias: '/welcome'`，再比較兩個網址。開啟 `#/start` 會重新導向 `#/`，開啟 `#/welcome` 也顯示首頁，但網址會保留 `#/welcome`。
 
 SPA 顯示 404 元件不代表伺服器回應 HTTP 404，SEO 或 SSR 需要後端配合。這份入門骨架使用 hash，只展示前端狀態；部署回應碼另行驗證。
 

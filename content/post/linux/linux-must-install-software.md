@@ -8,7 +8,7 @@ tags:
  - "Linux"
 toc: true
 description: "Linux 服務啟動了卻連不上？用 systemctl、ss 和 firewalld 依序檢查服務、監聽埠與防火牆區域。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:03:31+08:00
 ---
 
 Linux 服務啟動了卻連不上？用 systemctl、ss 和 firewalld 依序檢查服務、監聽埠與防火牆區域。
@@ -33,10 +33,12 @@ ss -lnt 看監聽 TCP，ss -lun 看 UDP。顯示程式名稱可用 `sudo ss -lnt
 sudo firewall-cmd --state
 sudo firewall-cmd --get-default-zone
 sudo firewall-cmd --get-active-zones
-sudo firewall-cmd --list-all
+# 以下假設上一行顯示目標介面屬於 public，請換成實際區域
+sudo firewall-cmd --zone=public --list-all
+sudo firewall-cmd --permanent --zone=public --list-all
 ```
 
---state 的預期為 running，不是 public；public 是可能的 zone 名稱。實際網路介面卡所屬 zone 與 default zone 不必相同，要先查 active zones。
+`--state` 顯示 `running` 表示服務正在執行。若預設區域是 `public`，但對外網卡在 `work`，就要把最後兩行改成 `--zone=work`。比對兩次輸出中的 `services` 和 `ports`，前者列出目前生效的規則，帶有 `--permanent` 的查詢則列出永久設定。
 
 ## 調整的確認方式
 

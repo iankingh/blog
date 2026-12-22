@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "用本地 JSON 建立電影目錄，練習搜尋、篩選與列表呈現，並處理載入中和讀取失敗的畫面。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-21T23:36:32+08:00
 ---
 
 用本地 JSON 建立電影目錄，練習搜尋、篩選與列表呈現，並處理載入中和讀取失敗的畫面。
@@ -48,9 +48,15 @@ async function load() {
   try {
     const response = await fetch(`${import.meta.env.BASE_URL}movies.json`)
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    if (!response.headers.get('content-type')?.includes('application/json')) {
+      throw new Error('預期收到 JSON，請檢查 movies.json 的路徑')
+    }
     const data = await response.json()
-    if (!Array.isArray(data) || !data.every(x => Number.isInteger(x.id) && typeof x.title === 'string' && Number.isInteger(x.year) && typeof x.genre === 'string')) {
+    if (!Array.isArray(data) || !data.every(x => x != null && Number.isInteger(x.id) && typeof x.title === 'string' && Number.isInteger(x.year) && typeof x.genre === 'string')) {
       throw new Error('電影資料格式不正確')
+    }
+    if (new Set(data.map(x => x.id)).size !== data.length) {
+      throw new Error('電影編號重複')
     }
     movies.value = data
   } catch (cause) { error.value = cause.message }
@@ -73,7 +79,15 @@ onMounted(load)
 
 ## 操作與確認
 
-啟動後三部電影；輸入營火剩兩部，輸入不存在片名顯示空結果。暫時改名 movies.json 並重新整理，應出現 HTTP 錯誤，改回後按重試可恢復。改 JSON 為物件應顯示格式錯誤。
+啟動後三部電影；輸入營火剩兩部，輸入不存在片名顯示空結果。若載入失敗，打開 Network 面板查看 `movies.json` 的狀態碼和回應內容。修好檔案後按「重試」，應恢復三部電影。
+
+| 測試方式 | 預期畫面 |
+| --- | --- |
+| 暫時移走檔案，伺服器回傳 404 | HTTP 404 |
+| 伺服器把不存在的路徑導回 HTML 入口頁 | 提示檢查 movies.json 路徑 |
+| 檔案內容改為 `{}` 或 `[null]` | 電影資料格式不正確 |
+| 把第二部電影的編號也改成 1 | 電影編號重複 |
+| 回傳空陣列 `[]` | 沒有符合的電影 |
 
 此練習是 CSR、本地載入與前端搜尋，沒有 SSR、後端分頁或登入。要增加詳情頁先依第 16／21 章傳入 id；要跨頁共享改用第 24 章 store。資料量大時應改 API 搜尋與分頁，不把所有資料永久下載到前端。
 

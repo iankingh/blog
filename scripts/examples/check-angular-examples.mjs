@@ -22,6 +22,14 @@ const {AppComponent:Template}=await import('./angular/dist/Angular-forms-0.js');
 const {PipeDemoComponent,CustomPipe}=await import('./angular/dist/Angular-NullInjectorError-2.js');assert.equal(new PipeDemoComponent(new CustomPipe()).normalized(),'Ian');
 const {ImageService}=await import('./angular/dist/angular-resize-base64-image-0.js');await assert.rejects(new ImageService().resize('',0,1),/尺寸必須為正數/);
 const {example}=await import('./angular/dist/AngularUseJavaScript-0.js');assert.equal(example,'你好 Ian');
+// A nonempty string can still consist entirely of whitespace.
+a.form.setValue({name:'   ', email:'ian@example.test'});
+assert.ok(a.form.controls.name.hasError('pattern'));
+a.form.controls.name.setValue('王 小明');
+assert.ok(a.form.valid);
+for (const size of [0.5, NaN, Infinity]) {
+  await assert.rejects(new ImageService().resize('',size,1),/整數像素/);
+}
 for (const [name, check] of Object.entries({
   'Angular-forms.md': '兩個元件分別測試空白姓名、信箱格式、送出與重設',
   'Angular-NullInjectorError.md': '執行 pipe 方法',

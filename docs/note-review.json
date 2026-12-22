@@ -4,10 +4,10 @@
     "title": "AI 工具與學習資源清單",
     "originalDraft": false,
     "originalDate": "2024-07-02T20:47:15+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-21",
     "context": "適用：2024 工具清單在 2026 擴充為工具與學習資源入口；新增資源依 2026-10-31 公開首頁確認定位，不宣稱已實測產品功能、Skills 或個別教學。",
     "issues": [],
-    "changes": "依用途整理原工具入口與限制，將清單和未來 skills／agents專案的責任分開。 依使用者要求移除 Phind 失效工具列與兩入口、Monica /home、棄用 Poe /ChatGPT 及重複 Felo 搜尋入口；保留四個官方參考入口及原始發布日期。 2026-10-31：依使用者要求改名為 AI 工具與學習資源清單，新增 Skills 與工作流資源、AI 新聞與學習資源兩節，分別收錄 Tenten 技能年鑑與 AI 郵報；同步摘要、開頭及分工說明，保留原日期、路徑與四個既有工具。 2026-10-31 後續：加入 Skills 清單及已確認的 iankingh/agent-skills 專案入口，替換未來 repository 的占位說明，保留 Tenten、AI 郵報與四個工具。 2026-12-18：串聯相關練習。",
+    "changes": "依用途整理原工具入口與限制，將清單和未來 skills／agents專案的責任分開。 依使用者要求移除 Phind 失效工具列與兩入口、Monica /home、棄用 Poe /ChatGPT 及重複 Felo 搜尋入口；保留四個官方參考入口及原始發布日期。 2026-10-31：依使用者要求改名為 AI 工具與學習資源清單，新增 Skills 與工作流資源、AI 新聞與學習資源兩節，分別收錄 Tenten 技能年鑑與 AI 郵報；同步摘要、開頭及分工說明，保留原日期、路徑與四個既有工具。 2026-10-31 後續：加入 Skills 清單及已確認的 iankingh/agent-skills 專案入口，替換未來 repository 的占位說明，保留 Tenten、AI 郵報與四個工具。 2026-12-18：串聯相關練習。 2026-12-21：以子路徑 404 案例說明如何比較工具回答，補上實際可查的路由依據。",
     "sources": [
       "https://monica.im/",
       "https://poe.com/",
@@ -17,7 +17,7 @@
       "https://www.aiposthub.com/",
       "https://github.com/iankingh/agent-skills"
     ],
-    "verification": "2026-10-25 以網頁工具開啟確認 Phind 兩入口回報 404、Poe /ChatGPT 顯示 DEPRECATED，以及保留的官方入口可讀或導向登入；未登入或驗證帳號功能。文章、網站與瀏覽器結果見 docs/harness/2026-10-25-ai-skills-and-tools.md。 2026-10-31：讀取 Tenten 技能年鑑與 AI 郵報公開首頁，確認技能／教學／工作流策展與 AI 新聞／指南定位。來源與生成內容案例、網站基準結果見 docs/harness/2026-10-31-ai-learning-resources.md；本輪未重驗舊工具的帳號功能或個別教學。 本輪技能入口、站內連結與來源保留驗收見 docs/harness/2026-10-31-ai-skills-collection.md；不宣稱已安裝或試用外部技能。 2026-12-18：入口查核，未登入。",
+    "verification": "2026-10-25 以網頁工具開啟確認 Phind 兩入口回報 404、Poe /ChatGPT 顯示 DEPRECATED，以及保留的官方入口可讀或導向登入；未登入或驗證帳號功能。文章、網站與瀏覽器結果見 docs/harness/2026-10-25-ai-skills-and-tools.md。 2026-10-31：讀取 Tenten 技能年鑑與 AI 郵報公開首頁，確認技能／教學／工作流策展與 AI 新聞／指南定位。來源與生成內容案例、網站基準結果見 docs/harness/2026-10-31-ai-learning-resources.md；本輪未重驗舊工具的帳號功能或個別教學。 本輪技能入口、站內連結與來源保留驗收見 docs/harness/2026-10-31-ai-skills-collection.md；不宣稱已安裝或試用外部技能。 2026-12-18：入口查核，未登入。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -90,7 +90,7 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-21T23:34:59+08:00",
     "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
     "contentUpdatedAt": "2026-10-31T00:28:15+08:00",
     "audit": {
@@ -255,12 +255,12 @@
     "title": "Angular 表單實戰：Template-driven 與 Reactive Forms",
     "originalDraft": true,
     "originalDate": "2021-06-24T14:00:58+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Angular 20 的 standalone 專案。若手邊是 NgModule 專案，文末列出匯入方式的差異。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "整理兩種表單的適用情境，補上型別化 FormGroup 與完整範例。 2026-12-18：合併兩種表單，改連有建立步驟的專案結構篇、具名參考來源。",
+    "changes": "整理兩種表單的適用情境，補上型別化 FormGroup 與完整範例。 2026-12-18：合併兩種表單，改連有建立步驟的專案結構篇、具名參考來源。 2026-12-22：回應式表單拒絕純空白姓名，欄位失焦後呈現對應錯誤。",
     "sources": [
       "https://angular.dev/guide/forms/reactive-forms",
       "https://angular.dev/guide/forms/typed-forms",
@@ -268,7 +268,7 @@
       "https://angular.dev/guide/forms/template-driven-forms",
       "https://angular.dev/guide/forms/form-validation"
     ],
-    "verification": "Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器；執行表單驗證／提交、pipe 方法、圖片無效尺寸或 JS 匯入對應分支（沒有驗證 Canvas 畫素輸出） 2026-12-18：Angular 20.3.36、22.2.3 編譯及兩套表單模型通過。Chromium 操作 20.3.36 兩個元件，含空白與信箱錯誤。",
+    "verification": "Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器；執行表單驗證／提交、pipe 方法、圖片無效尺寸或 JS 匯入對應分支（沒有驗證 Canvas 畫素輸出） 2026-12-18：Angular 20.3.36、22.2.3 編譯及兩套表單模型通過。Chromium 操作 20.3.36 兩個元件，含空白與信箱錯誤。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -309,7 +309,7 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T19:58:26+08:00",
     "presentationChanges": "合併兩種表單，改連有建立步驟的專案結構篇、具名參考來源。本次查核另見逐篇報告。",
     "mergedFrom": [
       {
@@ -335,19 +335,19 @@
     "title": "Angular npm 安裝錯誤：peer dependency 診斷",
     "originalDraft": false,
     "originalDate": "2021-07-04T18:05:34+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：原筆記的Angular CLI／NgModule專案；新範例以Angular 20的standalone元件說明。建立專案前按官方版本表選Node與TypeScript，不能把舊專案直接套最新CLI。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補上 Node、Angular、TypeScript 相容檢查，避免以 force 跳過真正的版本衝突。 2026-12-18：串聯相關練習。",
+    "changes": "補上 Node、Angular、TypeScript 相容檢查，避免以 force 跳過真正的版本衝突。 2026-12-18：串聯相關練習。 2026-12-22：區分未安裝與已安裝狀態，列出 Angular 20 各次版本支援的 TypeScript 範圍。",
     "sources": [
       "https://angular.dev/reference/versions",
       "https://angular.dev/update-guide",
       "https://docs.npmjs.com/cli/v11/commands/npm-ci",
       "https://docs.npmjs.com/cli/v11/commands/npm-explain"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -394,7 +394,7 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T19:58:26+08:00",
     "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
     "audit": {
       "focus": "peerDependencies 與版本查詢",
@@ -408,18 +408,20 @@
     "title": "Angular CLI 專案結構：舊 NgModule 與新版差異",
     "originalDraft": false,
     "originalDate": "2020-07-05T19:02:31+08:00",
-    "lastmod": "2026-12-18",
-    "context": "適用：原筆記的Angular CLI／NgModule專案；新範例以Angular 20的standalone元件說明。建立專案前按官方版本表選Node與TypeScript，不能把舊專案直接套最新CLI。",
+    "lastmod": "2026-12-22",
+    "context": "適用：原筆記的Angular CLI／NgModule專案；新範例以Angular 20的standalone元件說明。建立專案前按官方版本表選Node與TypeScript，不能把舊專案直接套最新CLI。 以任務清單示範功能邊界和延遲載入。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "保留 Angular 初學專案架構，補上設定檔責任、生成版本差異與啟動檢查。 2026-12-18：銜接 CLI 操作。 第二輪：補上專案啟動與建置順序、分階段閱讀及排錯入口。",
+    "changes": "保留 Angular 初學專案架構，補上設定檔責任、生成版本差異與啟動檢查。 2026-12-18：銜接 CLI 操作。 第二輪：補上專案啟動與建置順序、分階段閱讀及排錯入口。 2026-12-22：合併功能目錄設計，從 CLI 啟動入口帶到任務清單的服務邊界與延遲載入。",
     "sources": [
       "https://angular.dev/reference/configs/workspace-config",
       "https://angular.dev/reference/versions",
-      "https://angular.dev/installation"
+      "https://angular.dev/installation",
+      "https://angular.dev/style-guide",
+      "https://angular.dev/guide/routing/define-routes"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。 第二輪：Bash 語法檢查與瀏覽器導覽，未建立完整 Angular CLI 專案或操作遠端 Git。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。 第二輪：Bash 語法檢查與瀏覽器導覽，未建立完整 Angular CLI 專案或操作遠端 Git。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -447,6 +449,18 @@
         "status": 200,
         "finalUrl": "https://angular.dev/installation",
         "checkedAt": "2026-10-06"
+      },
+      {
+        "url": "https://angular.dev/style-guide",
+        "status": 200,
+        "finalUrl": "https://angular.dev/style-guide",
+        "checkedAt": "2026-10-06"
+      },
+      {
+        "url": "https://angular.dev/guide/routing/define-routes",
+        "status": 200,
+        "finalUrl": "https://angular.dev/guide/routing/define-routes",
+        "checkedAt": "2026-10-06"
       }
     ],
     "versionScope": "適用：原筆記的Angular CLI／NgModule專案；新範例以Angular 20的standalone元件說明。建立專案前按官方版本表選Node與TypeScript，不能把舊專案直接套最新CLI。",
@@ -462,34 +476,50 @@
     "originalReferences": [
       "https://blog.miniasp.com/post/2019/02/03/Angular-CLI-73-Use-ES2015-nomodule-load-polyfills",
       "https://editorconfig.org/",
-      "https://karma-runner.github.io/latest/index.html"
+      "https://karma-runner.github.io/latest/index.html",
+      "https://angular.io/guide/module-types",
+      "https://angular.io/guide/router-tutorial-toh",
+      "https://blog.johnwu.cc/article/angular-4-file-structure.html",
+      "https://medium.com/@sky22357168/angular-8-file-structure-6cda90142ba4"
     ],
-    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationUpdatedAt": "2026-12-22T19:58:26+08:00",
     "presentationChanges": "補上專案啟動與建置順序、分階段閱讀及排錯入口。",
     "audit": {
       "focus": "CLI 建專案與啟動入口",
       "action": "補上專案啟動與建置順序、分階段閱讀及排錯入口。",
       "sourceIds": "S022 S023 S025",
       "evidence": "docs/harness/2026-12-18-article-quality.md"
-    }
+    },
+    "mergedFrom": [
+      {
+        "path": "content/post/angular/AngularBsN02.md",
+        "title": "Angular CLI 專案結構：舊 NgModule 與新版差異",
+        "originalDate": "2020-07-05T19:02:31+08:00"
+      },
+      {
+        "path": "content/post/angular/AngularFileStructure.md",
+        "title": "Angular 目錄設計：依功能分組與共用邊界",
+        "originalDate": "2020-08-03T09:18:12+08:00"
+      }
+    ]
   },
   {
     "path": "content/post/angular/AngularCLInotes.md",
     "title": "Angular CLI：開發、產生程式碼與建置",
     "originalDraft": false,
     "originalDate": "2020-08-03T11:42:02+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：原筆記的Angular CLI／NgModule專案；新範例以Angular 20的standalone元件說明。建立專案前按官方版本表選Node與TypeScript，不能把舊專案直接套最新CLI。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "整理 serve、generate、build、test 與 update，補上本機 CLI 和 outputPath 確認。 2026-12-18：補上目錄設計與 Tomcat 部署入口。 第二輪：銜接共用練習專案，區分開發服務、預覽與實際寫檔。",
+    "changes": "整理 serve、generate、build、test 與 update，補上本機 CLI 和 outputPath 確認。 2026-12-18：補上目錄設計與 Tomcat 部署入口。 第二輪：銜接共用練習專案，區分開發服務、預覽與實際寫檔。 2026-12-22：將功能目錄導覽改到合併後的專案結構篇。",
     "sources": [
       "https://angular.dev/tools/cli",
       "https://angular.dev/cli/build",
       "https://angular.dev/cli/generate"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。 第二輪：Bash 語法檢查與瀏覽器導覽，未建立完整 Angular CLI 專案或操作遠端 Git。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。 第二輪：Bash 語法檢查與瀏覽器導覽，未建立完整 Angular CLI 專案或操作遠端 Git。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -533,7 +563,7 @@
       "https://angular.io/cli/generate",
       "https://gist.github.com/doggy8088/15e434b43992cf25a78700438743774a"
     ],
-    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationUpdatedAt": "2026-12-22T19:58:26+08:00",
     "presentationChanges": "銜接共用練習專案，區分開發服務、預覽與實際寫檔。",
     "audit": {
       "focus": "CLI 指令、建置輸出與部署",
@@ -688,86 +718,22 @@
     }
   },
   {
-    "path": "content/post/angular/AngularFileStructure.md",
-    "title": "Angular 目錄設計：依功能分組與共用邊界",
-    "originalDraft": false,
-    "originalDate": "2020-08-03T09:18:12+08:00",
-    "lastmod": "2026-12-18",
-    "context": "適用：Angular原有NgModule專案的設計情境；新程式片段採Angular20 standalone方式，舊版差異另列。先使用與專案相容的Node／TypeScript。",
-    "issues": [
-      "缺少摘要"
-    ],
-    "changes": "保留小型與多模組專案的比較，將目錄範例整理為可依需求擴充的功能架構。 2026-12-18：串聯相關練習。",
-    "sources": [
-      "https://angular.dev/style-guide",
-      "https://angular.dev/guide/routing/define-routes"
-    ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。",
-    "status": "complete",
-    "published": true,
-    "originalIssues": {
-      "missingDescription": true,
-      "shortBody": false,
-      "emptyCode": false,
-      "templateOrConflict": false
-    },
-    "verificationType": "documentation",
-    "sourceChecks": [
-      {
-        "url": "https://angular.dev/style-guide",
-        "status": 200,
-        "finalUrl": "https://angular.dev/style-guide",
-        "checkedAt": "2026-10-06"
-      },
-      {
-        "url": "https://angular.dev/guide/routing/define-routes",
-        "status": 200,
-        "finalUrl": "https://angular.dev/guide/routing/define-routes",
-        "checkedAt": "2026-10-06"
-      }
-    ],
-    "versionScope": "適用：Angular原有NgModule專案的設計情境；新程式片段採Angular20 standalone方式，舊版差異另列。先使用與專案相容的Node／TypeScript。",
-    "reviewedAt": "2026-12-18",
-    "checks": {
-      "summary": true,
-      "contextAndVersion": true,
-      "sourcesPreserved": true,
-      "codeFences": true,
-      "internalRefs": true,
-      "validationScopeRecorded": true
-    },
-    "originalReferences": [
-      "https://angular.io/guide/module-types",
-      "https://angular.io/guide/router-tutorial-toh",
-      "https://blog.johnwu.cc/article/angular-4-file-structure.html",
-      "https://medium.com/@sky22357168/angular-8-file-structure-6cda90142ba4"
-    ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
-    "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
-    "audit": {
-      "focus": "依功能分組與共用邊界",
-      "action": "串聯相關練習",
-      "sourceIds": "S020 S027",
-      "evidence": "docs/verification/reports/2026-12-18-articles.md"
-    }
-  },
-  {
     "path": "content/post/angular/AngularOnIE11.md",
     "title": "Angular 與 IE11：歷史相容維護及遷移",
     "originalDraft": false,
     "originalDate": "2021-03-10T13:21:43+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Angular12及更早版本的IE11歷史維護情境；本次沒有IE11實機，僅檔案查核。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "標示 IE11 支援終止的版本界線，移除過時 beta shim 的直接套用建議。 2026-12-18：串聯相關練習。 第二輪：依上下文校訂繁體中文技術用語。",
+    "changes": "標示 IE11 支援終止的版本界線，移除過時 beta shim 的直接套用建議。 2026-12-18：串聯相關練習。 第二輪：依上下文校訂繁體中文技術用語。 2026-12-22：釐清 IE11 維護與現代瀏覽器遷移情境，移除編輯紀錄。",
     "sources": [
       "https://angular.dev/reference/versions#browser-support",
       "https://github.com/angular/angular/blob/13.0.0/CHANGELOG.md",
       "https://learn.microsoft.com/en-us/lifecycle/faq/internet-explorer-microsoft-edge"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：僅歷史相容資料，未測 IE11。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：僅歷史相容資料，未測 IE11。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -811,7 +777,7 @@
       "https://github.com/angular/angular-cli/issues/9508",
       "https://npmcdn.com/angular2@2.0.0-beta.21/es6/dev/src/testing/shims_for_IE.js"
     ],
-    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationUpdatedAt": "2026-12-22T19:58:26+08:00",
     "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "舊版 IE11 支援範圍",
@@ -825,17 +791,17 @@
     "title": "Compodoc：產生 Angular 技術文件與檢查輸出",
     "originalDraft": false,
     "originalDate": "2020-07-20T16:17:45+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Angular原有NgModule專案的設計情境；新程式片段採Angular20 standalone方式，舊版差異另列。先使用與專案相容的Node／TypeScript。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "修正 CLI 選項與註解範例，補上輸入 tsconfig、版本固定及檔案範圍。 2026-12-18：串聯相關練習。 第二輪：依上下文校訂繁體中文技術用語。",
+    "changes": "修正 CLI 選項與註解範例，補上輸入 tsconfig、版本固定及檔案範圍。 2026-12-18：串聯相關練習。 第二輪：依上下文校訂繁體中文技術用語。 2026-12-22：將功能目錄導覽改到合併後的專案結構篇。標明舊來源回傳 HTTP 404。",
     "sources": [
       "https://compodoc.app/guides/options.html",
       "https://compodoc.app/guides/installation.html"
     ],
-    "verification": "Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器 2026-12-18：Angular 20.3.36、22.2.3 嚴格編譯通過。未測完整 CLI 專案。",
+    "verification": "Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器 2026-12-18：Angular 20.3.36、22.2.3 嚴格編譯通過。未測完整 CLI 專案。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -875,7 +841,7 @@
       "https://tpu.thinkpower.com.tw/tpu/articleDetails/864",
       "https://www.ucamc.com/e-learning/javascript/250-javascript-use-jsdoc"
     ],
-    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:05:28+08:00",
     "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "Compodoc 輸入與產物",
@@ -889,17 +855,17 @@
     "title": "Angular 引入 JavaScript：ES module 與全域 script",
     "originalDraft": false,
     "originalDate": "2021-01-22T13:38:06+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Angular原有NgModule專案的設計情境；新程式片段採Angular20 standalone方式，舊版差異另列。先使用與專案相容的Node／TypeScript。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "清除原合併衝突與重複段落，區分 allowJs、型別宣告與 angular.json scripts。 2026-12-18：串聯相關練習。 第二輪：依上下文校訂繁體中文技術用語。",
+    "changes": "清除原合併衝突與重複段落，區分 allowJs、型別宣告與 angular.json scripts。 2026-12-18：串聯相關練習。 第二輪：依上下文校訂繁體中文技術用語。 2026-12-22：用重複載入診斷取代合併歷程。",
     "sources": [
       "https://angular.dev/reference/configs/workspace-config#styles-and-scripts-configuration",
       "https://www.typescriptlang.org/tsconfig/allowJs.html"
     ],
-    "verification": "Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器；執行表單驗證／提交、pipe 方法、圖片無效尺寸或 JS 匯入對應分支（沒有驗證 Canvas 畫素輸出） 2026-12-18：Angular 20.3.36、22.2.3 嚴格編譯通過。確認 JavaScript 模組匯入結果",
+    "verification": "Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器；執行表單驗證／提交、pipe 方法、圖片無效尺寸或 JS 匯入對應分支（沒有驗證 Canvas 畫素輸出） 2026-12-18：Angular 20.3.36、22.2.3 嚴格編譯通過。確認 JavaScript 模組匯入結果 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -938,7 +904,7 @@
       "https://stackoverflow.com/questions/49526681/how-to-call-javascript-functions-from-typescript-in-angular-5",
       "https://www.cxyzjd.com/article/qq_43205711/84139445"
     ],
-    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationUpdatedAt": "2026-12-22T19:58:26+08:00",
     "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "模組與全域腳本",
@@ -952,17 +918,17 @@
     "title": "Angular 圖片縮放：Canvas 與型別化 Service",
     "originalDraft": true,
     "originalDate": "2021-03-12T09:28:08+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Angular原有NgModule專案的設計情境；新程式片段採Angular20 standalone方式，舊版差異另列。先使用與專案相容的Node／TypeScript。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補上比例計算、載入錯誤與空 context 處理，區分縮放和格式轉換。 2026-12-18：串聯相關練習。",
+    "changes": "補上比例計算、載入錯誤與空 context 處理，區分縮放和格式轉換。 2026-12-18：串聯相關練習。 2026-12-22：限制縮圖最大尺寸為整數像素，處理圖片無有效尺寸與 Canvas 匯出失敗。",
     "sources": [
       "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toDataURL",
       "https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/CORS_enabled_image"
     ],
-    "verification": "Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器；執行表單驗證／提交、pipe 方法、圖片無效尺寸或 JS 匯入對應分支（沒有驗證 Canvas 畫素輸出） 2026-12-18：Angular 20.3.36、22.2.3 嚴格編譯通過。拒絕無效尺寸，未驗證 Canvas 像素",
+    "verification": "Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器；執行表單驗證／提交、pipe 方法、圖片無效尺寸或 JS 匯入對應分支（沒有驗證 Canvas 畫素輸出） 2026-12-18：Angular 20.3.36、22.2.3 嚴格編譯通過。拒絕無效尺寸，未驗證 Canvas 像素 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -1000,7 +966,7 @@
       "https://blog.csdn.net/yw00yw/article/details/90450000",
       "https://stackoverflow.com/questions/56967991/how-to-resize-base64-image-in-angular"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T19:58:26+08:00",
     "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
     "audit": {
       "focus": "Canvas 尺寸與跨來源圖片",
@@ -1137,18 +1103,18 @@
     "title": "Docker Compose：Web 與 Redis 的完整練習",
     "originalDraft": false,
     "originalDate": "2020-09-28T21:53:46+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Docker Engine 與 Compose v2 的 Linux 容器練習。先確認 Docker daemon 已啟動，以獨立測試專案操作，避免和既有服務同名。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補齊原筆記空白 Dockerfile，以 Node Web 和 Redis 示範服務名稱解析、健康檢查與持久化。 2026-12-18：串聯相關練習。",
+    "changes": "補齊原筆記空白 Dockerfile，以 Node Web 和 Redis 示範服務名稱解析、健康檢查與持久化。 2026-12-18：串聯相關練習。 2026-12-22：排除瀏覽器圖示與非首頁請求，補上容器重建後驗證計數的步驟。",
     "sources": [
       "https://docs.docker.com/reference/compose-file/",
       "https://docs.docker.com/compose/how-tos/startup-order/",
       "https://docs.docker.com/compose/how-tos/networking/"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與指令檢視。未安裝 Docker，未啟動容器、Swarm 或虛擬機。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與指令檢視。未安裝 Docker，未啟動容器、Swarm 或虛擬機。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -1194,7 +1160,7 @@
       "https://medium.com/bb-tutorials-and-thoughts/angular-local-development-with-docker-compose-13719b998e42",
       "https://mp.weixin.qq.com/s/DCqjeXtGoHnM7Wfm5Sme6w?"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:03:31+08:00",
     "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
     "audit": {
       "focus": "Compose 網路與服務就緒條件",
@@ -1208,18 +1174,18 @@
     "title": "Dockerfile：建立靜態網頁映像",
     "originalDraft": false,
     "originalDate": "2020-09-20T19:45:16+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Docker Engine 與 Compose v2 的 Linux 容器練習。先確認 Docker daemon 已啟動，以獨立測試專案操作，避免和既有服務同名。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "從完整 Dockerfile 與 HTML 建置映像，補上 context、快取、COPY 及執行結果。 2026-12-18：串聯相關練習。",
+    "changes": "從完整 Dockerfile 與 HTML 建置映像，補上 context、快取、COPY 及執行結果。 2026-12-18：串聯相關練習。 2026-12-22：保留官方 Dockerfile 參考入口。標明舊來源回傳 HTTP 404。",
     "sources": [
       "https://docs.docker.com/reference/dockerfile/",
       "https://docs.docker.com/build/cache/",
       "https://docs.docker.com/build/concepts/context/"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與指令檢視。未安裝 Docker，未啟動容器、Swarm 或虛擬機。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與指令檢視。未安裝 Docker，未啟動容器、Swarm 或虛擬機。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -1262,7 +1228,7 @@
     "originalReferences": [
       "http://www.ityouknow.com/docker/2018/03/12/docker-use-dockerfile.html"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:05:28+08:00",
     "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
     "audit": {
       "focus": "建置上下文與快取",
@@ -1276,18 +1242,18 @@
     "title": "Docker Swarm：服務部署、更新與回滾",
     "originalDraft": true,
     "originalDate": "2022-05-22T21:57:48+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Docker Engine 與 Compose v2 的 Linux 容器練習。先確認 Docker daemon 已啟動，以獨立測試專案操作，避免和既有服務同名。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補上 manager 初始化與單節點練習，整理 service、replica、task 與環境變數更新。 2026-12-18：串聯相關練習。 第二輪：依上下文校訂繁體中文技術用語。",
+    "changes": "補上 manager 初始化與單節點練習，整理 service、replica、task 與環境變數更新。 2026-12-18：串聯相關練習。 第二輪：依上下文校訂繁體中文技術用語。 2026-12-22：標出 Swarm 發布連接埠的可達範圍及隔離練習前提。",
     "sources": [
       "https://docs.docker.com/engine/swarm/swarm-tutorial/create-swarm/",
       "https://docs.docker.com/reference/cli/docker/service/update/",
       "https://docs.docker.com/engine/swarm/secrets/"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與指令檢視。未安裝 Docker，未啟動容器、Swarm 或虛擬機。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與指令檢視。未安裝 Docker，未啟動容器、Swarm 或虛擬機。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -1328,7 +1294,7 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:03:31+08:00",
     "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "Swarm 更新、回滾與秘密管理",
@@ -1342,18 +1308,18 @@
     "title": "Docker Volume：持久化、掛載與備份",
     "originalDraft": true,
     "originalDate": "2020-09-20T20:29:24+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Docker Engine 與 Compose v2 的 Linux 容器練習。先確認 Docker daemon 已啟動，以獨立測試專案操作，避免和既有服務同名。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "重整 volume、bind mount 與唯讀掛載範例，補上實際寫入確認、備份還原與多主機限制。 2026-12-18：串聯相關練習、具名參考來源。",
+    "changes": "重整 volume、bind mount 與唯讀掛載範例，補上實際寫入確認、備份還原與多主機限制。 2026-12-18：串聯相關練習、具名參考來源。 2026-12-22：區分教材出處與現行磁碟區文件。標明舊來源回傳 HTTP 404。",
     "sources": [
       "https://docs.docker.com/engine/storage/volumes/",
       "https://docs.docker.com/engine/storage/bind-mounts/",
       "https://docs.docker.com/engine/storage/"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與指令檢視。未安裝 Docker，未啟動容器、Swarm 或虛擬機。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與指令檢視。未安裝 Docker，未啟動容器、Swarm 或虛擬機。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -1400,7 +1366,7 @@
       "https://larrylu.blog/share-image-on-dockerhub-ccb7d9b26fa8",
       "https://www.cnblogs.com/51kata/p/5266626.html"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:05:28+08:00",
     "presentationChanges": "串聯相關練習、具名參考來源。本次查核另見逐篇報告。",
     "audit": {
       "focus": "掛載類型與還原條件",
@@ -1736,17 +1702,17 @@
     "title": "Git 匯出版本差異：固定目標提交並保留空白路徑",
     "originalDraft": false,
     "originalDate": "2022-02-23T18:13:27+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Git 2.x 與 Python 3；匯出的是已提交目標版本，不包含未提交的工作目錄。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補齊從兩個版本匯出改動檔案的可靠指令碼，排除刪除檔並記錄刪除清單。 2026-12-18：串聯相關練習。",
+    "changes": "補齊從兩個版本匯出改動檔案的可靠指令碼，排除刪除檔並記錄刪除清單。 2026-12-18：串聯相關練習。 2026-12-22：將差異路徑以字面檔名交給 Git，避免方括號誤選同名檔，並阻止覆寫舊輸出。",
     "sources": [
       "https://git-scm.com/docs/git-archive",
       "https://git-scm.com/docs/git-diff"
     ],
-    "verification": "隔離Git repo測空白檔名、修改/新增/刪除與無差異ZIP，內容與目標提交一致 2026-12-18：隔離Git repo測空白檔名、修改/新增/刪除與無差異ZIP，內容與目標提交一致",
+    "verification": "隔離Git repo測空白檔名、修改/新增/刪除與無差異ZIP，內容與目標提交一致 2026-12-18：隔離Git repo測空白檔名、修改/新增/刪除與無差異ZIP，內容與目標提交一致 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -1785,7 +1751,7 @@
       "https://hank7891.github.io/2021/08/11/GIT%E6%9F%A5%E7%9C%8B:%E5%8C%AF%E5%87%BA%E5%B7%AE%E7%95%B0%E6%AA%94%E6%A1%88/",
       "https://medium.com/jiingler/git-%E5%8C%AF%E5%87%BA%E5%B7%AE%E7%95%B0%E6%B8%85%E5%96%AE%E5%92%8C%E6%AA%94%E6%A1%88-42b6ab9c7594"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:04:48+08:00",
     "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
     "audit": {
       "focus": "目標提交、差異與空白路徑",
@@ -1995,18 +1961,18 @@
     "title": "Git 排錯：本機修改阻擋切換與合併衝突",
     "originalDraft": false,
     "originalDate": "2020-10-06T21:45:42+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Git 2.x；操作前能取得本機修改的備份或可辨識的提交。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "以儲存修改為起點，補上 stash、衝突診斷與復原確認，移除無條件 hard reset 的建議。 2026-12-18：串聯相關練習。",
+    "changes": "以儲存修改為起點，補上 stash、衝突診斷與復原確認，移除無條件 hard reset 的建議。 2026-12-18：串聯相關練習。 2026-12-22：避免沒有新 stash 時誤套舊內容，提醒先核對分支、訊息與清單。標明舊來源回傳 HTTP 404。",
     "sources": [
       "https://git-scm.com/docs/git-stash",
       "https://git-scm.com/docs/git-reflog",
       "https://git-scm.com/docs/git-merge"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：stash 包含未追蹤檔的復原通過，未演練 rebase。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：stash 包含未追蹤檔的復原通過，未演練 rebase。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -2050,7 +2016,7 @@
       "https://gitbook.tw/chapters/faq/stash.html",
       "https://www.itread01.com/content/1545046022.html"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:05:28+08:00",
     "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
     "audit": {
       "focus": "stash 還原、衝突處理與中止",
@@ -2064,19 +2030,19 @@
     "title": "Git 日常筆記：遠端、忽略規則與回復提交",
     "originalDraft": false,
     "originalDate": "2021-07-13T22:07:36+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Git 2.x 的已存在專案；需要了解第 1 篇的 staged / unstaged 差異。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "重整易混淆指令，區分 revert、reset 與工作目錄還原。 2026-12-18：將未具名的第 1 篇換成明確連結。",
+    "changes": "重整易混淆指令，區分 revert、reset 與工作目錄還原。 2026-12-18：將未具名的第 1 篇換成明確連結。 2026-12-22：補足取消暫存與捨棄工作目錄修改的差別，標示還原前的檢查順序。",
     "sources": [
       "https://git-scm.com/docs/git-restore",
       "https://git-scm.com/docs/git-reset",
       "https://git-scm.com/docs/git-revert",
       "https://git-scm.com/docs/gitignore"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：本機唯讀命令通過，未重寫歷史。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：本機唯讀命令通過，未重寫歷史。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -2123,7 +2089,7 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:04:48+08:00",
     "presentationChanges": "將未具名的第 1 篇換成明確連結。本次查核另見逐篇報告。",
     "audit": {
       "focus": "遠端、忽略與回復操作",
@@ -2205,18 +2171,18 @@
     "title": "Hugo 程式碼高亮：Prism 與內建 Chroma",
     "originalDraft": false,
     "originalDate": "2020-04-22T22:29:36+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Hugo Extended 與本站自製的 RPG 版面。舊版使用 NexT 主題，目前由本站的版面範本和 `config.yaml` 管理設定。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "說明原 Prism 整合方式與現行 Hugo 高亮選擇，避免雙重包裝同一段程式碼。 2026-12-18：辨識 RPG 版面與舊 NexT 的差異。",
+    "changes": "說明原 Prism 整合方式與現行 Hugo 高亮選擇，避免雙重包裝同一段程式碼。 2026-12-18：辨識 RPG 版面與舊 NexT 的差異。 2026-12-22：摘要明列 Chroma 與 Prism 的選擇。標明舊來源回傳 HTTP 410。",
     "sources": [
       "https://gohugo.io/content-management/syntax-highlighting/",
       "https://prismjs.com/",
       "https://gohugo.io/functions/resources/fingerprint/"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：已比對本站設定、樣板及 Hugo 0.167.0 建置。未載入 Prism。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：已比對本站設定、樣板及 Hugo 0.167.0 建置。未載入 Prism。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -2260,7 +2226,7 @@
       "https://segmentfault.com/a/1190000009122617",
       "https://sujingjhong.com/posts/how-to-add-prismjs-into-hugo/"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:05:28+08:00",
     "presentationChanges": "辨識 RPG 版面與舊 NexT 的差異。本次查核另見逐篇報告。",
     "audit": {
       "focus": "本站 Chroma 與選用 Prism",
@@ -2412,12 +2378,12 @@
     "title": "Hugo 基礎：建立文章、圖片與本地建置",
     "originalDraft": false,
     "originalDate": "2020-04-21T22:29:36+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Hugo Extended 與本站 RPG 版面。原文的 TOML／舊設定保留為歷史對照，實際以 config.yaml 及部署固定版本為準。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "修正安裝及 static 路徑，補上草稿、發布／更新日期與子目錄預覽流程。 2026-12-18：移除首次發布範例中的 lastmod、具名參考來源。",
+    "changes": "修正安裝及 static 路徑，補上草稿、發布／更新日期與子目錄預覽流程。 2026-12-18：移除首次發布範例中的 lastmod、具名參考來源。 2026-12-22：分開預覽與建置指令，使用空目錄避免過期頁面殘留。",
     "sources": [
       "https://gohugo.io/installation/",
       "https://gohugo.io/commands/hugo_new_content/",
@@ -2425,7 +2391,7 @@
       "https://gohugo.io/content-management/front-matter/",
       "https://github.com/iankingh/blog/tree/main/docs/harness"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式。主題遷移案例與比對數據見 docs/harness/2026-11-26-standalone-hugo.md，紀錄命名見 docs/harness/README.md。 2026-12-18：已比對本站設定、樣板及 Hugo 0.167.0 建置。另驗證初次發布欄位。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式。主題遷移案例與比對數據見 docs/harness/2026-11-26-standalone-hugo.md，紀錄命名見 docs/harness/README.md。 2026-12-18：已比對本站設定、樣板及 Hugo 0.167.0 建置。另驗證初次發布欄位。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -2477,7 +2443,7 @@
       "https://tholman.com/github-corners/#",
       "https://www.bioinfo-scrounger.com/archives/809/"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:04:48+08:00",
     "presentationChanges": "移除首次發布範例中的 lastmod、具名參考來源。本次查核另見逐篇報告。",
     "audit": {
       "focus": "新文章欄位、搜尋索引與資源",
@@ -2551,19 +2517,19 @@
     "title": "Java heap space：記憶體不足的診斷與確認",
     "originalDraft": false,
     "originalDate": "2021-03-02T14:35:25+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：JDK 25 的 JVM 記憶體診斷；以下引數為既有應用的設定示意，本文未提供可執行 app.jar，也未重現實際記憶體不足事故。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "區分堆空間不足、GC 壓力與資源未關閉，補上 heap dump 診斷及 Tomcat 設定位置。 補上 JDK 25 適用環境與新版替代路線，保留未實測限制。 2026-12-18：整理 Java 先備條件與系列導覽。",
+    "changes": "區分堆空間不足、GC 壓力與資源未關閉，補上 heap dump 診斷及 Tomcat 設定位置。 補上 JDK 25 適用環境與新版替代路線，保留未實測限制。 2026-12-18：整理 Java 先備條件與系列導覽。 2026-12-22：避免 Shell 展開 GC 萬用字元，加入不必觸發記憶體不足的參數檢查。標明舊來源回傳 HTTP 404。",
     "sources": [
       "https://docs.oracle.com/en/java/javase/25/troubleshoot/troubleshooting-memory-leaks.html",
       "https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html",
       "https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html",
       "https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html"
     ],
-    "verification": "JDK 25 的 JVM 記憶體診斷、啟動引數與官方文件查核；未提供可執行 app.jar，未重現實際 heap 故障，也未測試 Tomcat 平台設定 2026-12-18：文件查核，未製造記憶體耗盡。",
+    "verification": "JDK 25 的 JVM 記憶體診斷、啟動引數與官方文件查核；未提供可執行 app.jar，未重現實際 heap 故障，也未測試 Tomcat 平台設定 2026-12-18：文件查核，未製造記憶體耗盡。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -2618,7 +2584,7 @@
       "https://www.itread01.com/content/1546150350.html",
       "https://www.itread01.com/content/1546839425.html"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:05:28+08:00",
     "presentationChanges": "整理 Java 先備條件與系列導覽。本次查核另見逐篇報告。",
     "audit": {
       "focus": "heap 診斷範圍與 JVM 參數",
@@ -2788,19 +2754,19 @@
     "title": "Java 入門 00：JDK 安裝與環境確認",
     "originalDraft": false,
     "originalDate": "2020-05-19T06:22:46+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：第一次在 Windows 安裝 JDK 的讀者。從下載 JDK 25 開始，完成後可在終端機編譯並執行 Java 程式。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "以 JDK 25 整理 Windows 安裝、版本確認、PATH 排錯與第一個編譯練習。 2026-12-18：移除要求先讀自己的先備條件。",
+    "changes": "以 JDK 25 整理 Windows 安裝、版本確認、PATH 排錯與第一個編譯練習。 2026-12-18：移除要求先讀自己的先備條件。 2026-12-22：改用 JDK 主版本與實際路徑判斷安裝結果，區分 JAVA_HOME 與 PATH。",
     "sources": [
       "https://docs.oracle.com/en/java/javase/25/install/overview-jdk-installation.html",
       "https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html",
       "https://docs.oracle.com/en/java/javase/21/install/overview-jdk-installation.html",
       "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html"
     ],
-    "verification": "JDK 25 原生編譯與執行（java 25.0.4.1／javac 25.0.4.1；1 個 class 均為版本 69），標準輸出與本文完全一致 2026-12-18：JDK 25 原生編譯與執行（java 25.0.5.1／javac 25.0.5.1；1 個 class 均為版本 69），標準輸出與本文完全一致",
+    "verification": "JDK 25 原生編譯與執行（java 25.0.4.1／javac 25.0.4.1；1 個 class 均為版本 69），標準輸出與本文完全一致 2026-12-18：JDK 25 原生編譯與執行（java 25.0.5.1／javac 25.0.5.1；1 個 class 均為版本 69），標準輸出與本文完全一致 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -2847,7 +2813,7 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:00:13+08:00",
     "presentationChanges": "移除要求先讀自己的先備條件。本次查核另見逐篇報告。",
     "verificationUpdatedAt": "2026-10-07T23:45:37+08:00",
     "runtimeEnvironment": {
@@ -3593,18 +3559,18 @@
     "title": "JavaScript JSON 下拉選單：解析、選項與選取結果",
     "originalDraft": true,
     "originalDate": "2021-03-16T10:04:40+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：支援ES2015以上的現代瀏覽器。HTML範例存成獨立檔案，以本地HTTP服務開啟；程式碼僅供讀者複製，不在部落格頁面執行。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "保留機構清單選取情境，補上 JSON 格式檢查、預設選項及安全渲染。 2026-12-18：串聯相關練習。 第二輪：更新動態表格教學連結。",
+    "changes": "保留機構清單選取情境，補上 JSON 格式檢查、預設選項及安全渲染。 2026-12-18：串聯相關練習。 第二輪：更新動態表格教學連結。 2026-12-22：補充必須保留前導零的原因，列出選單重設和資料錯誤時的檢查方式。",
     "sources": [
       "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
       "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select",
       "https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/selectedOptions"
     ],
-    "verification": "本文HTML直接於jsdom執行，核對DOM／事件與錯誤分支；列印只驗證print呼叫及樣式，紙張輸出未實機測試 2026-12-18：Node 22、26。本文HTML直接於jsdom執行，核對DOM／事件與錯誤分支；列印只驗證print呼叫及樣式，紙張輸出未實機測試",
+    "verification": "本文HTML直接於jsdom執行，核對DOM／事件與錯誤分支；列印只驗證print呼叫及樣式，紙張輸出未實機測試 2026-12-18：Node 22、26。本文HTML直接於jsdom執行，核對DOM／事件與錯誤分支；列印只驗證print呼叫及樣式，紙張輸出未實機測試 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -3645,7 +3611,7 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:07:04+08:00",
     "presentationChanges": "更新動態表格教學連結。",
     "audit": {
       "focus": "JSON 解析與選單錯誤處理",
@@ -3872,17 +3838,17 @@
     "title": "Linux 網路工具：ss、systemctl 與 firewalld",
     "originalDraft": false,
     "originalDate": "2021-04-07T09:54:34+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：使用 systemd 的 Linux；firewalld 是否安裝與啟用依發行版而異。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補齊網路與防火牆診斷，修正 firewalld state 和 zone 的混淆。 2026-12-18：串聯相關練習、具名參考來源。",
+    "changes": "補齊網路與防火牆診斷，修正 firewalld state 和 zone 的混淆。 2026-12-18：串聯相關練習、具名參考來源。 2026-12-22：明確查詢使用中介面所屬的防火牆區域，避免只看到預設規則。",
     "sources": [
       "https://firewalld.org/documentation/man-pages/firewall-cmd.html",
       "https://man7.org/linux/man-pages/man8/ss.8.html"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -3919,7 +3885,7 @@
     "originalReferences": [
       "https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-using-firewalld-on-centos-8"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:03:31+08:00",
     "presentationChanges": "串聯相關練習、具名參考來源。本次查核另見逐篇報告。",
     "audit": {
       "focus": "監聽埠與防火牆區域",
@@ -4301,18 +4267,18 @@
     "title": "Windows 網路排錯：IP、DNS、TCP 與程式",
     "originalDraft": false,
     "originalDate": "2021-01-10T18:04:51+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Windows10/11與PowerShell NetTCPIP；外部example.com只是可替換測試目的，不聲稱本次執行Windows指令。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "修正 Run 快捷鍵及混用 Linux netstat 引數，建立分層診斷順序。 2026-12-18：串聯相關練習、具名參考來源。",
+    "changes": "修正 Run 快捷鍵及混用 Linux netstat 引數，建立分層診斷順序。 2026-12-18：串聯相關練習、具名參考來源。 2026-12-22：將 PowerShell 專用指令的執行環境和連線判讀分開。標明舊來源回傳 HTTP 404。",
     "sources": [
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig",
       "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat",
       "https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -4357,7 +4323,7 @@
       "https://kknews.cc/zh-tw/code/o3jx8z5.html",
       "https://www.itread01.com/content/1550289784.html"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:05:28+08:00",
     "presentationChanges": "串聯相關練習、具名參考來源。本次查核另見逐篇報告。",
     "audit": {
       "focus": "DNS、TCP 與應用層排錯",
@@ -4371,18 +4337,18 @@
     "title": "Windows Nginx：靜態站、反向代理與設定檢查",
     "originalDraft": true,
     "originalDate": "2020-09-30T07:03:04+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Windows版Nginx本機測試；官方Windows版有功能／效能限制，正式服務按平臺需求評估。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補上完整 nginx.conf，保留 Windows 路徑與 reload 操作並說明平臺限制。 2026-12-18：串聯相關練習、具名參考來源。",
+    "changes": "補上完整 nginx.conf，保留 Windows 路徑與 reload 操作並說明平臺限制。 2026-12-18：串聯相關練習、具名參考來源。 2026-12-22：明列本機後端啟動方式與 Nginx 轉送路徑，修正先啟動又立即重載的流程。",
     "sources": [
       "https://nginx.org/en/docs/windows.html",
       "https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass",
       "https://nginx.org/en/docs/beginners_guide.html"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -4436,7 +4402,7 @@
       "https://docs.microsoft.com/zh-tw/aspnet/core/host-and-deploy/linux-nginx",
       "https://www.nginx.com/resources/wiki/start/topics/examples/full/"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:03:31+08:00",
     "presentationChanges": "串聯相關練習、具名參考來源。本次查核另見逐篇報告。",
     "audit": {
       "focus": "Windows Nginx 路徑與代理",
@@ -4518,18 +4484,19 @@
     "title": "高可用性架構：Active-Active、備援與故障測試",
     "originalDraft": false,
     "originalDate": "2021-04-18T15:42:33+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Web／資料庫服務的架構閱讀筆記；概念不能代替特定產品的支援拓撲。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "查核原 HA 說明，區分負載平衡、資料一致性、RTO/RPO 與單點故障。 2026-12-18：串聯相關練習。",
+    "changes": "查核原 HA 說明，區分負載平衡、資料一致性、RTO/RPO 與單點故障。 2026-12-18：串聯相關練習。 2026-12-22：以同一場中斷對照恢復服務與資料回退兩個時間目標。",
     "sources": [
       "https://sre.google/sre-book/availability-table/",
       "https://learn.microsoft.com/en-us/sql/sql-server/failover-clusters/high-availability-solutions-sql-server",
-      "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+      "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html",
+      "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_objective_defined_recovery.html"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -4576,7 +4543,7 @@
       "https://ithelp.ithome.com.tw/questions/10199789",
       "https://www.fansysoft.com/liferay-high-availability"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:01:56+08:00",
     "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
     "audit": {
       "focus": "故障範圍與復原指標",
@@ -4733,17 +4700,17 @@
     "title": "系統分析 SA：釐清需求與可驗收規格",
     "originalDraft": false,
     "originalDate": "2021-03-15T09:34:44+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：系統分析與軟體設計的工作分工；職稱和責任由團隊實際流程決定。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "將原對話摘要整理為需求分析流程，補上衝突需求、產物與驗收例子。 2026-12-18：釐清排除項目並銜接原型試驗。",
+    "changes": "將原對話摘要整理為需求分析流程，補上衝突需求、產物與驗收例子。 2026-12-18：釐清排除項目並銜接原型試驗。 2026-12-22：把標題限制轉為邊界測試，說明失敗時原資料不變。",
     "sources": [
       "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs",
       "https://scrumguides.org/scrum-guide.html"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -4778,7 +4745,7 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:01:56+08:00",
     "presentationChanges": "釐清排除項目並銜接原型試驗。本次查核另見逐篇報告。",
     "audit": {
       "focus": "需求範圍及驗收條件",
@@ -4792,17 +4759,17 @@
     "title": "技術提問：重現步驟、預期結果與診斷證據",
     "originalDraft": false,
     "originalDate": "2023-06-30T07:38:52+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-21",
     "context": "適用：向團隊、issue tracker與技術社群提問；先依對方的issue模板填寫。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "保留原提問與除錯主題，整理成可複製模板，移除難以辨識來源的個人經驗敘事。 2026-12-18：串聯相關練習。",
+    "changes": "保留原提問與除錯主題，整理成可複製模板，移除難以辨識來源的個人經驗敘事。 2026-12-18：串聯相關練習。 2026-12-21：把混用不同框架設定的提問改成可重現的 Vue Router 部署案例。",
     "sources": [
       "http://www.catb.org/~esr/faqs/smart-questions.html",
       "https://stackoverflow.com/help/minimal-reproducible-example"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -4839,7 +4806,7 @@
       "https://github.com/ryanhanwu/How-To-Ask-Questions-The-Smart-Way",
       "https://tw.alphacamp.co/blog/orid-objective-reflective-interpretive-decisional"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-21T23:34:59+08:00",
     "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
     "audit": {
       "focus": "最小重現與去識別化",
@@ -4853,19 +4820,19 @@
     "title": "技術閱讀清單：Spring、全端與 JavaScript 的選讀方式",
     "originalDraft": true,
     "originalDate": "2021-03-15T10:02:31+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：2021年原始待讀清單的整理；書籍內容可能使用舊框架，需搭配當前官方檔案。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "保留原待讀書單，補上主題、版本限制與閱讀產出，不假裝已完成閱讀。 2026-12-18：對齊選書摘要與書目內容、具名參考來源。",
+    "changes": "保留原待讀書單，補上主題、版本限制與閱讀產出，不假裝已完成閱讀。 2026-12-18：對齊選書摘要與書目內容、具名參考來源。 2026-12-22：保留書目和作者線索。標明舊來源回傳 HTTP 410。",
     "sources": [
       "https://www.manning.com/books/spring-boot-in-action",
       "https://www.manning.com/books/spring-in-action-sixth-edition",
       "https://es6.ruanyifeng.com/",
       "https://www.typescriptlang.org/docs/handbook/intro.html"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -4912,7 +4879,7 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:05:28+08:00",
     "presentationChanges": "對齊選書摘要與書目內容、具名參考來源。本次查核另見逐篇報告。",
     "audit": {
       "focus": "書目、版次及原教材入口",
@@ -5270,19 +5237,19 @@
     "title": "軟體與網路名詞：NAT、代理、加密與認證",
     "originalDraft": false,
     "originalDate": "2021-02-27T10:54:25+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：工程名詞閱讀與跨團隊溝通；具體產品實作以對應規格為準。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補齊原空白術語，修正 ping、Socket 與數位簽章的混淆。 2026-12-18：校訂繁中用語與排版。",
+    "changes": "補齊原空白術語，修正 ping、Socket 與數位簽章的混淆。 2026-12-18：校訂繁中用語與排版。 2026-12-22：區分 NAT 舊文和可用的參考入口。標明舊來源回傳 HTTP 404。",
     "sources": [
       "https://www.rfc-editor.org/rfc/rfc3022",
       "https://www.rfc-editor.org/rfc/rfc8446",
       "https://docs.openssl.org/master/man1/openssl-dgst/",
       "https://www.rfc-editor.org/rfc/rfc9293"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -5337,7 +5304,7 @@
       "https://www.design-hu.com/web-news/cms.html",
       "https://www.itread01.com/content/1533656342.html"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:05:28+08:00",
     "presentationChanges": "校訂繁中用語與排版。本次查核另見逐篇報告。",
     "audit": {
       "focus": "NAT、加密、雜湊與簽章",
@@ -5647,18 +5614,18 @@
     "title": "Redis 指令：鍵值、到期與資料結構",
     "originalDraft": true,
     "originalDate": "2021-04-06T10:15:58+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Redis 7.4，先依安裝篇啟動 `note-redis`，暫時跳過清理步驟。以下在容器內的 `redis-cli` 操作。完成後輸入 `QUIT`，再回到安裝篇停止並移除練習容器。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補齊原本空白的 SET/GET，提供可核對結果的本地練習及 SCAN 注意事項。 2026-12-18：補上安裝、退出與清理順序。",
+    "changes": "補齊原本空白的 SET/GET，提供可核對結果的本地練習及 SCAN 注意事項。 2026-12-18：補上安裝、退出與清理順序。 2026-12-22：釐清 SCAN 回空陣列時仍要查看游標，示範重複執行的清單結果。",
     "sources": [
       "https://redis.io/docs/latest/commands/set/",
       "https://redis.io/docs/latest/commands/scan/",
       "https://redis.io/docs/latest/develop/data-types/"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：Redis 7.4 文件與啟停順序檢視。未啟動 Redis。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：Redis 7.4 文件與啟停順序檢視。未啟動 Redis。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -5699,7 +5666,7 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:01:56+08:00",
     "presentationChanges": "補上安裝、退出與清理順序。本次查核另見逐篇報告。",
     "audit": {
       "focus": "鍵值、TTL 與 SCAN 游標",
@@ -6048,18 +6015,18 @@
     "title": "Spring Profile 與 Maven Profile：執行期和建置期",
     "originalDraft": true,
     "originalDate": "2023-07-06T11:48:00Z",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Spring Boot 3.5.16、JDK 25 與 Maven。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補上可比較的配置與啟動命令，說明 profile 不會自動在兩種工具間同步。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 2026-12-18：簡化共用先備條件。",
+    "changes": "補上可比較的配置與啟動命令，說明 profile 不會自動在兩種工具間同步。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 2026-12-18：簡化共用先備條件。 2026-12-22：增加預設與 dev 設定來源及生效時機的對照。",
     "sources": [
       "https://docs.spring.io/spring-boot/3.5/reference/features/profiles.html",
       "https://docs.spring.io/spring-boot/3.5/reference/features/external-config.html",
       "https://maven.apache.org/guides/introduction/introduction-to-profiles.html"
     ],
-    "verification": "JDK 25 原生編譯與執行（25.0.4.1；class 版本 69），Spring Boot 3.5.16／springdoc 2.8.9／H2 2.3.232；本文 BannerConfig 與 application-dev.properties 於 @ActiveProfiles(dev) context 執行，確認 notes.banner=development；Maven profile 未另設情境 2026-12-18：JDK 25、Boot 3.5.16、H2 2.3.232，六篇整合共 8 項通過，含測試輔助程式。",
+    "verification": "JDK 25 原生編譯與執行（25.0.4.1；class 版本 69），Spring Boot 3.5.16／springdoc 2.8.9／H2 2.3.232；本文 BannerConfig 與 application-dev.properties 於 @ActiveProfiles(dev) context 執行，確認 notes.banner=development；Maven profile 未另設情境 2026-12-18：JDK 25、Boot 3.5.16、H2 2.3.232，六篇整合共 8 項通過，含測試輔助程式。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -6106,7 +6073,7 @@
       "https://matthung0807.blogspot.com/2020/04/spring-boot-different-environment.html",
       "https://www.baeldung.com/spring-profiles"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:00:13+08:00",
     "presentationChanges": "簡化共用先備條件。本次查核另見逐篇報告。",
     "verificationUpdatedAt": "2026-10-07T23:45:37+08:00",
     "runtimeEnvironment": {
@@ -6199,12 +6166,12 @@
     "title": "Spring Boot 核心觀念：自動配置、設定與可驗證回答",
     "originalDraft": false,
     "originalDate": "2021-03-16T13:17:45+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：Spring Boot 3.5.16、JDK 25 與 Maven。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "查核原面試題中的過度簡化說法，補上共用練習專案與實際診斷方式。原二十題主題逐項對照並補上版本界線。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 2026-12-18：連至 Profile、JPA 與 API 文件。",
+    "changes": "查核原面試題中的過度簡化說法，補上共用練習專案與實際診斷方式。原二十題主題逐項對照並補上版本界線。 環境統一為 JDK 25，原生編譯並核對 class 版本 69 與輸出。 2026-12-18：連至 Profile、JPA 與 API 文件。 2026-12-22：以 class 版本說明編譯目標。標明舊來源回傳 HTTP 410。",
     "sources": [
       "https://docs.spring.io/spring-boot/3.5/system-requirements.html",
       "https://javadoc.io/static/org.mockito/mockito-core/5.17.0/org.mockito/org/mockito/Mockito.html#0.3",
@@ -6213,7 +6180,7 @@
       "https://docs.spring.io/spring-boot/3.5/reference/using/build-systems.html",
       "https://docs.spring.io/spring-boot/3.5/reference/features/external-config.html"
     ],
-    "verification": "JDK 25 原生編譯與執行（25.0.4.1；class 版本 69），Spring Boot 3.5.16／springdoc 2.8.9／H2 2.3.232；本文 NoteApplication 共用入口供 8 個測試使用；未測實際生產服務 2026-12-18：JDK 25、Boot 3.5.16、H2 2.3.232，六篇整合共 8 項通過，含測試輔助程式。",
+    "verification": "JDK 25 原生編譯與執行（25.0.4.1；class 版本 69），Spring Boot 3.5.16／springdoc 2.8.9／H2 2.3.232；本文 NoteApplication 共用入口供 8 個測試使用；未測實際生產服務 2026-12-18：JDK 25、Boot 3.5.16、H2 2.3.232，六篇整合共 8 項通過，含測試輔助程式。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -6287,7 +6254,7 @@
       "https://mp.weixin.qq.com/s/uv8jIztilO_QvGc7qGhSAA",
       "https://segmentfault.com/a/1190000016686735"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:05:28+08:00",
     "presentationChanges": "連至 Profile、JPA 與 API 文件。本次查核另見逐篇報告。",
     "verificationUpdatedAt": "2026-10-07T23:45:37+08:00",
     "runtimeEnvironment": {
@@ -6370,12 +6337,12 @@
     "title": "Spring Cloud Gateway：路由、過濾與 Actuator 邊界",
     "originalDraft": false,
     "originalDate": "2021-04-12T14:08:40+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：原 Boot2 的 WebFlux Gateway 歷史配置；新版替代線另列。外部服務以本地 HTTP 文字檔模擬，Gateway 本身未於本次實機啟動。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "整理舊 WebFlux Gateway 配置，補上本地後端、路徑改寫與安全的端點確認。 補上 JDK 25 適用環境與新版替代路線，保留未實測限制。 2026-12-18：標示 2025.0 維護狀態。 第二輪：依上下文校訂繁體中文技術用語。",
+    "changes": "整理舊 WebFlux Gateway 配置，補上本地後端、路徑改寫與安全的端點確認。 補上 JDK 25 適用環境與新版替代路線，保留未實測限制。 2026-12-18：標示 2025.0 維護狀態。 第二輪：依上下文校訂繁體中文技術用語。 2026-12-22：列出直接請求後端、經過 Gateway 及未匹配路徑三種檢查，區分健康檢查和路由清單。標明舊來源回傳 HTTP 404。",
     "sources": [
       "https://docs.spring.io/spring-cloud-gateway/reference/4.3/spring-cloud-gateway-server-webflux/configuration.html",
       "https://docs.spring.io/spring-cloud-gateway/reference/4.3/appendix.html",
@@ -6385,7 +6352,7 @@
       "https://spring.io/projects/spring-cloud#overview",
       "https://github.com/spring-cloud/spring-cloud-release/wiki/Supported-Versions"
     ],
-    "verification": "官方相容表與 Gateway／Eureka 文件查核，補上 Boot 3.5.16／JDK 25／Cloud 2025.0.x 的替代路線；未在本次編譯或啟動 Spring Cloud 服務／叢集 2026-12-18：比對支援表，2025.0 已超出開源支援，未啟動服務。",
+    "verification": "官方相容表與 Gateway／Eureka 文件查核，補上 Boot 3.5.16／JDK 25／Cloud 2025.0.x 的替代路線；未在本次編譯或啟動 Spring Cloud 服務／叢集 2026-12-18：比對支援表，2025.0 已超出開源支援，未啟動服務。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -6449,7 +6416,7 @@
       "https://docs.spring.io/spring-cloud-gateway/docs/current/reference/html/",
       "https://www.cnblogs.com/crazymakercircle/p/11704077.html"
     ],
-    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:05:28+08:00",
     "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "自動設定與共用專案",
@@ -6621,18 +6588,19 @@
     "title": "SQL Server T-SQL：建表、修改欄位與交易練習",
     "originalDraft": false,
     "originalDate": "2021-03-15T09:31:14+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：SQL Server2019/2022的T-SQL；在測試session操作#暫存表，不對正式資料庫做DDL。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "修正 SQL Server ADD COLUMN 說法，補上完整暫存表練習與預期查詢結果。 2026-12-18：校訂繁中用語與排版。",
+    "changes": "修正 SQL Server ADD COLUMN 說法，補上完整暫存表練習與預期查詢結果。 2026-12-18：校訂繁中用語與排版。 2026-12-22：分開建表、變更欄位與查詢的批次，說明同一連線及回滾後的結果。",
     "sources": [
       "https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql",
       "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/rollback-transaction-transact-sql",
-      "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql"
+      "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql",
+      "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/sql-server-utilities-statements-go"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：T-SQL 文件查核，未執行 SQL Server。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：T-SQL 文件查核，未執行 SQL Server。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -6676,7 +6644,7 @@
       "https://www.fooish.com/sql/alter-table.html",
       "https://www.fooish.com/sql/default-constraint.html"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:01:56+08:00",
     "presentationChanges": "校訂繁中用語與排版。本次查核另見逐篇報告。",
     "audit": {
       "focus": "暫存表與交易回復",
@@ -6690,19 +6658,20 @@
     "title": "SQL Server 許可權：Login、User 與最小角色",
     "originalDraft": false,
     "originalDate": "2021-08-02T22:03:19+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：SQL Server2019/2022測試資料庫，需由有相應管理許可權的帳號建立測試物件。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補上伺服器與資料庫身份差異，以無登入測試使用者驗證 SELECT 許可權。 2026-12-18：串聯相關練習。",
+    "changes": "補上伺服器與資料庫身份差異，以無登入測試使用者驗證 SELECT 許可權。 2026-12-18：串聯相關練習。 2026-12-22：加入有效權限查詢，在不改動資料的情況下比較 SELECT 和 UPDATE。",
     "sources": [
       "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-user-transact-sql",
       "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-login-transact-sql",
       "https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-object-permissions-transact-sql",
-      "https://learn.microsoft.com/en-us/sql/relational-databases/security/authentication-access/database-level-roles"
+      "https://learn.microsoft.com/en-us/sql/relational-databases/security/authentication-access/database-level-roles",
+      "https://learn.microsoft.com/en-us/sql/t-sql/functions/has-perms-by-name-transact-sql"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：T-SQL 文件查核，未執行 SQL Server。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：T-SQL 文件查核，未執行 SQL Server。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -6749,7 +6718,7 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:01:56+08:00",
     "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
     "audit": {
       "focus": "Login、User 與資料庫角色",
@@ -6763,18 +6732,18 @@
     "title": "VS Code Remote SSH：連線、遠端資料夾與 Vagrant",
     "originalDraft": false,
     "originalDate": "2021-02-08T11:11:01+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "context": "適用：VS Code Remote-SSH與受支援遠端OS；先能用標準SSH成功登入。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補齊原測試章節，以示例主機取代真實公網地址，說明遠端server與extension範圍。 2026-12-18：串聯相關練習。",
+    "changes": "補齊原測試章節，以示例主機取代真實公網地址，說明遠端server與extension範圍。 2026-12-18：串聯相關練習。 2026-12-22：修正 SSH 詳細日誌指令，加入不登入遠端就能確認別名設定的方法。",
     "sources": [
       "https://code.visualstudio.com/docs/remote/ssh",
       "https://code.visualstudio.com/docs/remote/troubleshooting",
       "https://developer.hashicorp.com/vagrant/docs/cli/ssh_config"
     ],
-    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。",
+    "verification": "官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 2026-12-18：文件與案例檢視，未操作外部平台或服務。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -6820,7 +6789,7 @@
       "https://code.visualstudio.com/docs/remote/troubleshooting#_installing-a-supported-ssh-client",
       "https://hackmd.io/@brick9450/vscode-remote"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-22T20:07:04+08:00",
     "presentationChanges": "串聯相關練習。本次查核另見逐篇報告。",
     "audit": {
       "focus": "SSH 連線與遠端目錄",
@@ -6834,18 +6803,18 @@
     "title": "Vue 教學 00：學習路線與共用練習環境",
     "originalDraft": true,
     "originalDate": "2026-03-22T20:00:00+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-21",
     "context": "適用：Vue 3 課程總覽。以下環境供全系列共用；不需要先有後端服務。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "建立可重現的 Vue 3 練習專案，依基礎、元件、路由、狀態管理與工程化循序完成 31 個主題。 2026-12-18：依五階段重建 29 個主題的目錄。",
+    "changes": "建立可重現的 Vue 3 練習專案，依基礎、元件、路由、狀態管理與工程化循序完成 31 個主題。 2026-12-18：依五階段重建 29 個主題的目錄。 2026-12-21：補上切換範例前要還原的入口檔和路由表。",
     "sources": [
       "https://vuejs.org/guide/quick-start.html",
       "https://vite.dev/guide/",
       "https://vuex.vuejs.org/"
     ],
-    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。",
+    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -6886,7 +6855,7 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-21T23:36:32+08:00",
     "presentationChanges": "依五階段重建 29 個主題的目錄。本次查核另見逐篇報告。",
     "audit": {
       "focus": "學習路線與共用練習環境",
@@ -7197,17 +7166,17 @@
     "title": "Vue 教學 06：生命週期與資源釋放",
     "originalDraft": true,
     "originalDate": "2026-03-22T20:06:00+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-21",
     "context": "適用：Vue 3.5 的單檔元件與 Composition API。先依[第 00 章]({{< ref \"/post/vue/vue-00-學習路線總整理.md\" >}})建立 Vite 專案；除另有指定，範例取代 `src/App.vue`。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "以計時器示範掛載、更新與解除安裝，確保元件移除後不留下背景工作。補上主要 hook、KeepAlive 與 SSR 時機對照。 第二輪：依上下文校訂繁體中文技術用語。",
+    "changes": "以計時器示範掛載、更新與解除安裝，確保元件移除後不留下背景工作。補上主要 hook、KeepAlive 與 SSR 時機對照。 第二輪：依上下文校訂繁體中文技術用語。 2026-12-21：用停用與卸載的實驗取代重複的版本說明和不存在的紀錄連結。",
     "sources": [
       "https://vuejs.org/guide/essentials/lifecycle.html",
       "https://vuejs.org/api/composition-api-lifecycle.html"
     ],
-    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。",
+    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -7244,7 +7213,7 @@
     "originalReferences": [
       "https://www.notion.so/98b881454a694080a84fb7988c2b3d8a"
     ],
-    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationUpdatedAt": "2026-12-21T23:36:32+08:00",
     "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "生命週期與資源釋放",
@@ -7258,16 +7227,16 @@
     "title": "Vue 教學 07：自訂 composable 與可重用狀態",
     "originalDraft": true,
     "originalDate": "2026-03-22T20:07:00+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-21",
     "context": "適用：Vue 3.5 的單檔元件與 Composition API。先依[第 00 章]({{< ref \"/post/vue/vue-00-學習路線總整理.md\" >}})建立 Vite 專案；除另有指定，範例取代 `src/App.vue`。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "把計數器邏輯抽成 useCounter，辨識每次呼叫獨立的狀態與共用單例。 第二輪：依上下文校訂繁體中文技術用語。",
+    "changes": "把計數器邏輯抽成 useCounter，辨識每次呼叫獨立的狀態與共用單例。 第二輪：依上下文校訂繁體中文技術用語。 2026-12-21：加入兩個獨立計數器的對照操作，取代編輯歷程。",
     "sources": [
       "https://vuejs.org/guide/reusability/composables.html"
     ],
-    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證；本文store/composable直接匯入測試狀態、action與錯誤分支 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。另測 store 或 composable。",
+    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證；本文store/composable直接匯入測試狀態、action與錯誤分支 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。另測 store 或 composable。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -7298,7 +7267,7 @@
     "originalReferences": [
       "https://www.notion.so/98b881454a694080a84fb7988c2b3d8a"
     ],
-    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "presentationUpdatedAt": "2026-12-21T23:36:32+08:00",
     "presentationChanges": "依上下文校訂繁體中文技術用語。",
     "audit": {
       "focus": "自訂 composable 與可重用狀態",
@@ -7371,18 +7340,18 @@
     "title": "Vue 教學 09：元件拆分、props 與事件",
     "originalDraft": true,
     "originalDate": "2026-03-22T20:09:00+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-21",
     "context": "適用：Vue 3.5 的單檔元件與 Composition API。先依第 00 章建立 Vite 專案；除另有指定，範例取代 `src/App.vue`。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "完成可刪除的待辦元件，讓父元件持有資料、子元件回報操作。 2026-12-18：更新跨章引用。",
+    "changes": "完成可刪除的待辦元件，讓父元件持有資料、子元件回報操作。 2026-12-18：更新跨章引用。 2026-12-21：補上取消刪除時父元件與子元件的責任邊界。",
     "sources": [
       "https://vuejs.org/guide/essentials/component-basics.html",
       "https://vuejs.org/guide/components/props.html",
       "https://vuejs.org/guide/components/events.html"
     ],
-    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。",
+    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -7423,7 +7392,7 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-21T23:36:32+08:00",
     "presentationChanges": "更新跨章引用。本次查核另見逐篇報告。",
     "audit": {
       "focus": "元件拆分、props 與事件",
@@ -7766,18 +7735,18 @@
     "title": "Vue 教學 15：匹配、重新導向與找不到頁面",
     "originalDraft": true,
     "originalDate": "2026-03-22T20:16:00+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-21",
     "context": "適用：Vue 3.5 與 Vue Router 4。先完成第 00 章環境與第 14 章的路由骨架，後續範例依指定檔案替換。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "在共用骨架加入任務頁、重新導向與 404，檢查路由匹配的完整行為。 2026-12-18：更新章次與導覽。",
+    "changes": "在共用骨架加入任務頁、重新導向與 404，檢查路由匹配的完整行為。 2026-12-18：更新章次與導覽。 2026-12-21：修正尚未建立任務頁的摘要，釐清精確匹配與 query 的關係。",
     "sources": [
       "https://router.vuejs.org/guide/essentials/redirect-and-alias.html",
       "https://router.vuejs.org/guide/essentials/route-matching-syntax.html",
       "https://router.vuejs.org/guide/essentials/active-links.html"
     ],
-    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。",
+    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -7820,7 +7789,7 @@
     "originalReferences": [
       "https://www.notion.so/98b881454a694080a84fb7988c2b3d8a"
     ],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-21T23:36:32+08:00",
     "presentationChanges": "更新章次與導覽。本次查核另見逐篇報告。",
     "audit": {
       "focus": "匹配、重新導向與找不到頁面",
@@ -7893,18 +7862,18 @@
     "title": "Vue 教學 17：history、hash 與部署基底",
     "originalDraft": true,
     "originalDate": "2026-03-22T20:18:00+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-21",
     "context": "適用：Vue 3.5 與 Vue Router 4。先完成第 00 章環境與第 14 章的路由骨架，後續範例依指定檔案替換。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "說明兩種網址模式、子目錄部署與重新整理 404 的修正方式。 2026-12-18：更新章次與導覽。",
+    "changes": "說明兩種網址模式、子目錄部署與重新整理 404 的修正方式。 2026-12-18：更新章次與導覽。 2026-12-21：將靜態資源和頁面回退分開，增加不存在的腳本應回 404 的檢查。",
     "sources": [
       "https://router.vuejs.org/guide/essentials/history-mode.html",
       "https://vite.dev/guide/build.html#public-base-path",
       "https://nginx.org/en/docs/http/ngx_http_core_module.html#try_files"
     ],
-    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。",
+    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -7945,7 +7914,7 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-21T23:36:32+08:00",
     "presentationChanges": "更新章次與導覽。本次查核另見逐篇報告。",
     "audit": {
       "focus": "history、hash 與部署基底",
@@ -8445,19 +8414,19 @@
     "title": "Vue 教學 26：Vite 建置、環境變數與資源路徑",
     "originalDraft": true,
     "originalDate": "2026-03-22T20:28:00+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-21",
     "context": "適用：Vue 3.5 的單檔元件與 Composition API。先依第 00 章建立 Vite 專案；除另有指定，範例取代 `src/App.vue`。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "補齊 Vite 專案設定，區分開發服務、正式建置與公開環境變數。 2026-12-18：更新章次與導覽。",
+    "changes": "補齊 Vite 專案設定，區分開發服務、正式建置與公開環境變數。 2026-12-18：更新章次與導覽。 2026-12-21：提供可直接替換的 Vite 設定，區分環境變數顯示值與代理實際匹配的路徑。",
     "sources": [
       "https://vite.dev/guide/",
       "https://vite.dev/guide/env-and-mode.html",
       "https://vite.dev/guide/build.html",
       "https://vite.dev/config/server-options.html#server-proxy"
     ],
-    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。",
+    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -8504,7 +8473,7 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-21T23:36:32+08:00",
     "presentationChanges": "更新章次與導覽。本次查核另見逐篇報告。",
     "audit": {
       "focus": "Vite 建置、環境變數與資源路徑",
@@ -8643,18 +8612,18 @@
     "title": "Vue 教學 29：電影目錄實作與本地模擬資料",
     "originalDraft": true,
     "originalDate": "2026-03-22T20:31:00+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-21",
     "context": "適用：Vue 3.5 的單檔元件與 Composition API。先依第 00 章建立 Vite 專案；除另有指定，範例取代 `src/App.vue`。",
     "issues": [
       "缺少摘要"
     ],
-    "changes": "保留豆瓣電影專案的搜尋與列表情境，以本地 JSON 完成可重現的載入、錯誤與篩選流程。 2026-12-18：更新章次與導覽。",
+    "changes": "保留豆瓣電影專案的搜尋與列表情境，以本地 JSON 完成可重現的載入、錯誤與篩選流程。 2026-12-18：更新章次與導覽。 2026-12-21：檢查空資料列和重複識別碼，區分 HTTP 錯誤、HTML 回退與電影資料格式錯誤。",
     "sources": [
       "https://vuejs.org/guide/essentials/lifecycle.html",
       "https://vite.dev/guide/assets.html",
       "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
     ],
-    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。",
+    "verification": "SFC/script/template編譯與隔離Vite正式建置通過；非完整瀏覽器互動驗證 2026-12-18：Vue 3.5，Vite 7 與 8 隔離建置通過。未逐章操作。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "originalIssues": {
@@ -8695,7 +8664,7 @@
       "validationScopeRecorded": true
     },
     "originalReferences": [],
-    "presentationUpdatedAt": "2026-12-18T20:39:48+08:00",
+    "presentationUpdatedAt": "2026-12-21T23:36:32+08:00",
     "presentationChanges": "更新章次與導覽。本次查核另見逐篇報告。",
     "audit": {
       "focus": "電影目錄實作與本地模擬資料",
@@ -8806,10 +8775,10 @@
     "title": "AI Skills",
     "originalDraft": false,
     "originalDate": "2026-10-25T00:17:31+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-21",
     "context": "適用：需要在專案與個人環境管理 AI Coding 工具技能、規則及提示模板的開發者；原文完整保留，現行官方文件差異另設補充。",
     "issues": [],
-    "changes": "保留使用者全文、標題、章節順序與三個範例；只轉換 Markdown 表格、標題與程式碼格式。新增獨立官方文件補充與來源，設為首頁第一篇精選。 啟用文章專用 wideTables 寬表格，保留目錄字串並以表格內水平捲動改善手機閱讀。 依使用者確認改名為「AI Skills：專案與全域技能目錄」；新增 Skills 定義、三個用途例子與載入流程，兩表補 OpenAI Codex，另註記舊 ~/.codex/skills 路徑。原稿快照與其餘原文、原始發布日期保留。 曾改題為「SKILL.md 放哪裡？各工具的技能載入路徑」。依使用者要求將標題簡化為「AI Skills」。 更新置頂卡片與搜尋結果共用的文章摘要。 2026-12-18：保留原稿，補充文件搬遷與技能清單。",
+    "changes": "保留使用者全文、標題、章節順序與三個範例；只轉換 Markdown 表格、標題與程式碼格式。新增獨立官方文件補充與來源，設為首頁第一篇精選。 啟用文章專用 wideTables 寬表格，保留目錄字串並以表格內水平捲動改善手機閱讀。 依使用者確認改名為「AI Skills：專案與全域技能目錄」；新增 Skills 定義、三個用途例子與載入流程，兩表補 OpenAI Codex，另註記舊 ~/.codex/skills 路徑。原稿快照與其餘原文、原始發布日期保留。 曾改題為「SKILL.md 放哪裡？各工具的技能載入路徑」。依使用者要求將標題簡化為「AI Skills」。 更新置頂卡片與搜尋結果共用的文章摘要。 2026-12-18：保留原稿，補充文件搬遷與技能清單。 2026-12-21：整併兩份互相矛盾的技能路徑表，修正 Copilot 入口、提示模板呼叫與技能名稱，保護既有連結。",
     "sources": [
       "https://learn.chatgpt.com/docs/build-skills",
       "https://developers.openai.com/blog/eval-skills",
@@ -8824,7 +8793,7 @@
       "https://code.visualstudio.com/docs/agent-customization/custom-instructions",
       "https://code.visualstudio.com/docs/agent-customization/prompt-files"
     ],
-    "verification": "本輪原稿快照、三個 code block、date 與置頂順序保留；去掉明確新增內容後原文相同，132 筆其他文章紀錄與前輪既有變更不動。OpenAI 官方文件查核、網站 9 項檢查、1440／390px 瀏覽器、新標題搜尋與 Codex 兩表驗收通過。未建立、安裝或實測產品技能載入；CI 固定版本未重現。完整證據見 docs/harness/2026-10-25-ai-skills-codex-update.md。 2026-12-18：核對規格與來源搬遷，未安裝外部技能。",
+    "verification": "本輪原稿快照、三個 code block、date 與置頂順序保留；去掉明確新增內容後原文相同，132 筆其他文章紀錄與前輪既有變更不動。OpenAI 官方文件查核、網站 9 項檢查、1440／390px 瀏覽器、新標題搜尋與 Codex 兩表驗收通過。未建立、安裝或實測產品技能載入；CI 固定版本未重現。完整證據見 docs/harness/2026-10-25-ai-skills-codex-update.md。 2026-12-18：核對規格與來源搬遷，未安裝外部技能。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "verificationType": "source-import-and-documentation",
@@ -9355,10 +9324,10 @@
     "title": "AI 專案目錄",
     "originalDraft": false,
     "originalDate": "2026-11-20T00:00:00+08:00",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-21",
     "context": "供團隊安排 AI 協作規則、角色、技能與文件。前端章節以 Vue、TypeScript 與 Vite 示範，另附 GitHub Copilot 目錄。",
     "issues": [],
-    "changes": "改題為〈AI 專案目錄〉，先展開共用文件目錄，再展開前端程式與測試目錄。補上技能路徑的站內延伸閱讀與前端頁面的修改位置，將 Copilot 簡例移至文末。列為首頁第三篇置頂精選。 更新置頂卡片與搜尋結果共用的文章摘要。補充 docs 文件用途、頁面與觸發動作的 API 對照、直接與間接外部依賴，以及有日期、方案取捨與驗收邊界的功能 ADR。 2026-12-18：串聯相關練習。",
+    "changes": "改題為〈AI 專案目錄〉，先展開共用文件目錄，再展開前端程式與測試目錄。補上技能路徑的站內延伸閱讀與前端頁面的修改位置，將 Copilot 簡例移至文末。列為首頁第三篇置頂精選。 更新置頂卡片與搜尋結果共用的文章摘要。補充 docs 文件用途、頁面與觸發動作的 API 對照、直接與間接外部依賴，以及有日期、方案取捨與驗收邊界的功能 ADR。 2026-12-18：串聯相關練習。 2026-12-21：用可搜尋的章節名稱區分共用規則與 Vue 專案範例。",
     "sources": [
       "https://openai.com/index/harness-engineering/",
       "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
@@ -9371,7 +9340,7 @@
       "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy",
       "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
     ],
-    "verification": "2026-11-20 以 OpenAI、Anthropic、GitHub、VS Code 與 Vue 官方資料核對。目錄與前端驗證是文件範例，未建立 Vue 專案或啟動 Copilot。網站證據見 docs/harness/2026-11-20-frontend-ai-workspace.md。2026-12-03 參照 MDN 同源定義與 Michael Nygard 的 ADR 原文；頁面與 API 以登入、首頁、帳號設定示範，端點與事件為教學假例。 2026-12-18：核對目錄與技能分工，未安裝各工具。",
+    "verification": "2026-11-20 以 OpenAI、Anthropic、GitHub、VS Code 與 Vue 官方資料核對。目錄與前端驗證是文件範例，未建立 Vue 專案或啟動 Copilot。網站證據見 docs/harness/2026-11-20-frontend-ai-workspace.md。2026-12-03 參照 MDN 同源定義與 Michael Nygard 的 ADR 原文；頁面與 API 以登入、首頁、帳號設定示範，端點與事件為教學假例。 2026-12-18：核對目錄與技能分工，未安裝各工具。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "verificationType": "documentation",
@@ -9385,12 +9354,12 @@
   },
   {
     "path": "content/post/resources/developer-bookmarks.md",
-    "title": "關注網站",
+    "title": "開發者常用網站：程式學習、Spring Boot 面試、網路維運與開源探索",
     "originalDraft": false,
     "originalDate": "2026-12-08T00:00:00+08:00",
     "context": "依程式學習、Spring Boot 面試、網路維運與開源探索分類。",
     "issues": [],
-    "changes": "將原稿精簡為依用途排列的七筆站名與完整網址。 2026-12-18：補上面試題來源的站內替代閱讀。 第二輪：依四種用途補上七個網站的閱讀建議。",
+    "changes": "將原稿精簡為依用途排列的七筆站名與完整網址。 2026-12-18：補上面試題來源的站內替代閱讀。 第二輪：依四種用途補上七個網站的閱讀建議。 2026-12-22：明列網站用途，面試練習改從站內 Spring Boot 專案開始。標明舊來源回傳 HTTP 404。",
     "sources": [
       "https://pdai.tech/",
       "https://ddkk.com/",
@@ -9409,13 +9378,13 @@
       "https://www.interviewbit.com/spring-boot-interview-questions/",
       "https://github.com/trending"
     ],
-    "verification": "核對原站頁面、原站搜尋摘錄及 pdai 作者的網站說明。網站驗收與查核範圍見 docs/harness/2026-12-08-developer-bookmarks.md。 2026-12-18：逐站查核，InterviewBit 本輪 404。 第二輪：保留七個網址，Chromium 156 檢查書籤表與分組導讀，未重測外部網站。",
+    "verification": "核對原站頁面、原站搜尋摘錄及 pdai 作者的網站說明。網站驗收與查核範圍見 docs/harness/2026-12-08-developer-bookmarks.md。 2026-12-18：逐站查核，InterviewBit 本輪 404。 第二輪：保留七個網址，Chromium 156 檢查書籤表與分組導讀，未重測外部網站。 本輪逐篇證據及實測限制見 docs/verification/reports/2026-12-21-articles.md。",
     "status": "complete",
     "published": true,
     "verificationType": "documentation",
     "reviewedAt": "2026-12-18",
-    "lastmod": "2026-12-18",
-    "presentationUpdatedAt": "2026-12-18T23:49:52+08:00",
+    "lastmod": "2026-12-22",
+    "presentationUpdatedAt": "2026-12-22T20:05:28+08:00",
     "presentationChanges": "依四種用途補上七個網站的閱讀建議。",
     "audit": {
       "focus": "七個站點與替代學習入口",

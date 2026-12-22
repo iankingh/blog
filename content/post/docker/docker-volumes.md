@@ -8,7 +8,7 @@ tags:
 toc: true
 draft: false
 description: "容器重建後，資料還在嗎？比較 volume、主機目錄與唯讀掛載，練習寫入、備份和還原。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:05:28+08:00
 ---
 
 容器重建後，資料還在嗎？比較 volume、主機目錄與唯讀掛載，練習寫入、備份和還原。
@@ -66,7 +66,7 @@ docker run --rm --mount type=volume,src=note-restored,dst=/data,readonly alpine:
 - [Volumes](https://docs.docker.com/engine/storage/volumes/)
 - [Bind mounts](https://docs.docker.com/engine/storage/bind-mounts/)
 - [儲存方式](https://docs.docker.com/engine/storage/)
-- [**Understanding Volumes in Docker**](http://container-solutions.com/2014/12/understanding-volumes-docker/)
+- [**Understanding Volumes in Docker**（舊連結回傳 404）](http://container-solutions.com/2014/12/understanding-volumes-docker/)
 - [**https://docs.docker.com/userguide/dockervolumes/**](https://docs.docker.com/userguide/dockervolumes/)
 - [docker學習筆記18：Dockerfile 指令 VOLUME 介紹](https://www.cnblogs.com/51kata/p/5266626.html)
 - [Docker 實戰系列（二）：在 DockerHub 上分享自己的 image](https://larrylu.blog/share-image-on-dockerhub-ccb7d9b26fa8)

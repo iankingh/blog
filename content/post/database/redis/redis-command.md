@@ -8,7 +8,7 @@ tags:
  - "Redis"
 toc: true
 description: "從 SET 和 GET 開始，在本機試驗鍵值到期、Hash 與 List，了解用 SCAN 逐批查詢時的限制。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:01:56+08:00
 ---
 
 從 SET 和 GET 開始，在本機試驗鍵值到期、Hash 與 List，了解用 SCAN 逐批查詢時的限制。
@@ -45,7 +45,9 @@ TYPE note:hero
 DEL note:session
 ```
 
-HGET 應為 Ian；LPUSH 從左加入，列表順序 test、read。SCAN 回 cursor 與部分鍵，持續以上次 cursor 查詢直到 0 才算遍歷完成；COUNT 是提示，回傳不保證 20 筆，過程可能重複看到鍵。TYPE 為 hash，DEL 回被刪除數量。
+`HGET` 應回傳 Ian，`TYPE note:hero` 應回傳 hash。空清單第一次執行 `LPUSH` 後，順序是 test、read。再執行一次則變成 test、read、test、read，因為每次都從左邊加入兩筆。`DEL` 回傳實際刪除的鍵數，如果 session 已經過期，結果就是 0。
+
+`SCAN` 回傳游標和一批鍵。假設游標是 12，下一次就輸入 `SCAN 12 MATCH note:* COUNT 20`。即使這一批沒有符合的鍵，也要等游標回到 0 才算完成。`COUNT` 只提示每次要做多少工作，並不保證回傳 20 筆，掃描時也可能重複看到同一個鍵。
 
 ## 排錯與限制
 

@@ -7,11 +7,11 @@ categories:
 tags:
  - "hugo"
 toc: true
-description: "說明原 Prism 整合方式與現行 Hugo 高亮選擇，避免雙重包裝同一段程式碼。"
-lastmod: 2026-12-18T20:39:48+08:00
+description: "在 Hugo 選擇 Chroma 或 Prism 高亮程式碼，確認語言標記與樣式，避免同一段程式碼被處理兩次。"
+lastmod: 2026-12-22T20:05:28+08:00
 ---
 
-說明原 Prism 整合方式與現行 Hugo 高亮選擇，避免雙重包裝同一段程式碼。
+在 Hugo 選擇 Chroma 或 Prism 高亮程式碼，確認語言標記與樣式，避免同一段程式碼被處理兩次。
 
 <!--more-->
 
@@ -58,4 +58,4 @@ Prism 加上執行期 JS 成本；Chroma 在建置時處理，語言支援與樣
 - [Prism官方](https://prismjs.com/)
 - [Hugo资源雜湊](https://gohugo.io/functions/resources/fingerprint/)
 - [Hugo / 如何在 Hugo 中用 Prism.js 提供程式碼色彩標註 | sujj blog](https://sujingjhong.com/posts/how-to-add-prismjs-into-hugo/)
-- [漂亮的程式碼語法高亮外掛Prism.js簡單使用檔案 - 嚴穎專欄 -SegmentFault 思否](https://segmentfault.com/a/1190000009122617)
+- [漂亮的程式碼語法高亮外掛Prism.js簡單使用檔案 - 嚴穎專欄 -SegmentFault 思否（舊連結回傳 410）](https://segmentfault.com/a/1190000009122617)

@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "以計時器示範掛載、更新與卸載，確保元件移除後不留下背景工作。"
-lastmod: 2026-12-18T23:49:52+08:00
+lastmod: 2026-12-21T23:36:32+08:00
 ---
 
 以計時器示範掛載、更新與卸載，確保元件移除後不留下背景工作。
@@ -67,7 +67,7 @@ Vue 2 的 `beforeDestroy` / `destroyed` 在 Vue 3 Options API 對應 `beforeUnmo
 | `onErrorCaptured` | 處理子元件錯誤，回傳 false 可停止繼續向上傳播，需保留可診斷資訊 |
 | `onServerPrefetch` | SSR 取得本次請求所需資料；不把不同使用者資料放全域共享狀態 |
 
-原 Vue 2 的 beforeDestroy／destroyed 在 Vue 3 改名為 beforeUnmount／unmounted；Composition API hooks 要在 setup 的同步執行期註冊，不能等任意 await 結束後才建立。SSR 不執行 mounted，瀏覽器專屬功能仍需分開處理。上表的全部 hook 未逐項以瀏覽器實機測試，本篇實際測試範圍仍以下方紀錄為準。
+試著用 `<KeepAlive>` 包住帶有 `v-if` 的 `Clock`。關閉時元件會進入停用狀態，再次開啟時仍保有原本的數值。如果希望隱藏期間暫停計時，在 `onDeactivated` 停止計時，並在 `onActivated` 恢復。注意首次掛載也會觸發 `onActivated`，不要啟動兩個計時器。
 
 ## 章節導覽
 

@@ -20,6 +20,8 @@
 
 ## 文章查核與驗證證據
 
+[七批逐篇審查](verification/reports/2026-12-21-articles.md)列出 139 篇原文的處理理由與去向，合併後保留 138 篇。另見[範例及瀏覽器驗收](harness/2026-12-21-article-review.md)和[外部連結查核](verification/reports/2026-12-21-links.md)。
+
 [文章品質改善紀錄](harness/2026-12-18-article-quality.md)說明表格教學合併、Vue 路由調整與 139 篇文章的驗收結果。下列檔案保留在本目錄，供文章維護、驗證腳本及發布說明引用。
 
 - [整理與驗證報告](note-review.md) 和[逐篇檢核清單](note-review.json) 記錄文章修訂、原始日期與查核範圍。

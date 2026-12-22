@@ -160,11 +160,47 @@ for(const name of domFiles){
   dom.window.close();
   continue;
  }
- if(name==='select-JsonList.md'){const select=document.querySelector('select');select.value='002';select.dispatchEvent(new Event('change'));assert.equal(document.querySelector('#result').textContent,'已選：002 山城機構');const bad=new JSDOM(doc.replace("const raw = '[{", "const raw = '[{"),{runScripts:'outside-only'}); // invalid and malformed cases checked separately below
- for(const raw of ['{}','INVALID']){const modified=doc.replace(/const raw = '[^']*';/,`const raw = ${JSON.stringify(raw)};`);const fail=new JSDOM(modified,{runScripts:'dangerously'});assert(fail.window.document.querySelector('select').disabled);assert(fail.window.document.querySelector('#result').textContent);fail.window.close();}}
+ if(name==='select-JsonList.md'){const select=document.querySelector('select');select.value='002';select.dispatchEvent(new Event('change'));assert.equal(document.querySelector('#result').textContent,'已選：002 山城機構');
+ select.value = '';
+ select.dispatchEvent(new Event('change'));
+ assert.equal(document.querySelector('#result').textContent, '尚未選擇');
+ for(const raw of ['{}','INVALID','[{"code":2,"name":"山城機構"}]']){const modified=doc.replace(/const raw = '[^']*';/,`const raw = ${JSON.stringify(raw)};`);const fail=new JSDOM(modified,{runScripts:'dangerously'});assert(fail.window.document.querySelector('select').disabled);assert(fail.window.document.querySelector('#result').textContent);fail.window.close();}}
  if(name==='Hide-Button-when-printing.md'){document.querySelector('button').click();assert.equal(prints,1);assert(document.querySelector('style').textContent.includes('@media print'));}
  results['content/post/javascript/'+name]='本文HTML直接於jsdom執行，核對DOM／事件與錯誤分支；列印只驗證print呼叫及樣式，紙張輸出未實機測試';dom.window.close();
 }
 for(const name of ['joinWillJavaScriptCourse.md']){const b=blocks(get('javascript/'+name));write(dir,'js-output.cjs',b.find(b=>b.lang==='javascript').code);const out=spawnSync(process.execPath,[dir+'/js-output.cjs'],{encoding:'utf8'});assert.equal(out.stdout.trim(),b.find(b=>b.lang==='text').code.trim());results['content/post/javascript/'+name]='Node實際執行，輸出與本文一致';}
+// Exercise the movie loader from chapter 29 with controlled HTTP responses.
+const movieScript = parse(extracted[29].find(b => b.lang === 'vue').code).descriptor.scriptSetup.content;
+const loader = movieScript.slice(movieScript.indexOf('async function load()'), movieScript.lastIndexOf('onMounted(load)'));
+assert.ok(loader.includes('response.json()'));
+write(dir, 'movie-loader.mjs', `export async function runMovieLoad(fetch, movies, loading, error) {
+  ${loader.replace('import.meta.env.BASE_URL', "'/demo/'")}
+  return load();
+}`);
+const {runMovieLoad} = await import('./movie-loader.mjs');
+for (const [body, type, status, message] of [
+  ['', 'text/plain', 404, 'HTTP 404'],
+  ['<html>', 'text/html', 200, '預期收到 JSON，請檢查 movies.json 的路徑'],
+  ['[null]', 'application/json', 200, '電影資料格式不正確'],
+  ['{}', 'application/json', 200, '電影資料格式不正確'],
+  ['[]', 'application/json', 200, ''],
+]) {
+  const movies = ref([]), loading = ref(false), error = ref('previous');
+  await runMovieLoad(url => {
+    assert.equal(url, '/demo/movies.json');
+    return new Response(body, { status, headers: { 'Content-Type': type } });
+  }, movies, loading, error);
+  assert.equal(loading.value, false);
+  assert.equal(error.value, message);
+}
+const sampleMovies = JSON.parse(extracted[29].find(b => b.lang === 'json').code);
+const movieRows = ref([]), movieError = ref(''), busy = ref(false);
+await runMovieLoad(() => Response.json([sampleMovies[0], sampleMovies[0]]), movieRows, busy, movieError);
+assert.equal(movieError.value, '電影編號重複');
+await runMovieLoad(() => Response.json(sampleMovies), movieRows, busy, movieError);
+assert.equal(movieError.value, '');
+assert.deepEqual(movieRows.value, sampleMovies);
+console.log('PASS movie response type, HTTP errors, invalid data, duplicate IDs and retry');
+results['content/post/vue/'+files[29]]+='；模擬電影清單回應、錯誤與重試';
 fs.writeFileSync(process.env.BLOG_RESULTS || '/tmp/blog-example-results.json',JSON.stringify(results,null,2));
 console.log('PASS JavaScript DOM and exact stdout');

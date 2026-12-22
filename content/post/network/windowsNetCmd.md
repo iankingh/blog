@@ -9,18 +9,18 @@ tags:
  - "Cmd"
 toc: true
 description: "Windows 無法連線時，從 IP、DNS 和 TCP 逐層檢查，最後找出占用連接埠的程式。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:05:28+08:00
 ---
 
 Windows 無法連線時，從 IP、DNS 和 TCP 逐層檢查，最後找出占用連接埠的程式。
 
 <!--more-->
 
-適用：Windows10/11 與 PowerShell NetTCPIP；外部 example.com 只是可替換測試目的，不聲稱本次執行 Windows 指令。
+適用於 Windows 10、11 的 PowerShell 環境。將範例的 `example.com` 換成你要診斷的服務名稱。
 
 ## 開啟與資訊
 
-Win+R 輸入 cmd 或 PowerShell，不是 Ctrl+R。先查配置：
+按 Win+R，輸入 `powershell` 後按 Enter。下面的 `Resolve-DnsName` 和 `Test-NetConnection` 是 PowerShell 命令，無法直接貼進傳統的 cmd.exe 執行。
 
 ```powershell
 ipconfig /all
@@ -55,6 +55,6 @@ ipconfig /release、/renew 等會影響連線，不當每次排錯的第一步�
 - [netstat](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat)
 - [Test-NetConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection)
 - [檢視哪些程式佔用了埠 - zhuxiongxian的挨踢部落格 - CSDN部落格](https://blog.csdn.net/cryhelyxx/article/details/17919897)
-- [ping、telnet、tracert簡介與使用 - IT閱讀](https://www.itread01.com/content/1550289784.html)
+- [ping、telnet、tracert簡介與使用 - IT閱讀（舊連結回傳 404）](https://www.itread01.com/content/1550289784.html)
 - [windows網路命令：ping、ipconfig、tracert、netstat、arp - 每日頭條](https://kknews.cc/zh-tw/code/o3jx8z5.html)
 - [Carter Tsai：用 PowerShell 的 Test-NetConnection 排查網路](https://medium.com/@CarterTsai/%E5%88%A9%E7%94%A8powershell%E7%9A%84test-netconnection%E4%BE%86%E5%8F%96%E4%BB%A3telnet%E4%BE%86%E6%AA%A2%E6%9F%A5%E7%B6%B2%E7%AB%99%E7%9A%84port%E6%9C%89%E6%B2%92%E6%9C%89%E8%A2%AB%E9%96%8B%E5%95%9F-5bc18909ce67)

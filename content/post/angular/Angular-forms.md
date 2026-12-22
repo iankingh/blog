@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "先用 ngModel 做一個姓名表單，再用有型別的 FormGroup 驗證姓名與電子郵件。比較兩種做法的欄位狀態、送出與重設行為。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T19:58:26+08:00
 ---
 
 先用 ngModel 做一個姓名表單，再用有型別的 FormGroup 驗證姓名與電子郵件。比較兩種做法的欄位狀態、送出與重設行為。
@@ -71,13 +71,19 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
   selector: 'app-root', standalone: true, imports: [ReactiveFormsModule],
   template: `<form [formGroup]="form" (ngSubmit)="submit()">
     <label>名稱 <input formControlName="name"></label>
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      <p>名稱至少要有一個非空白字元</p>
+    }
     <label>Email <input formControlName="email" type="email"></label>
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <p>請輸入有效的電子郵件地址</p>
+    }
     <button [disabled]="form.invalid">送出</button>
   </form><p>{{ result }}</p>`
 })
 export class AppComponent {
   form = new FormGroup({
-    name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    name: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.pattern(/\S/)] }),
     email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] })
   });
   result = '';
@@ -89,7 +95,7 @@ export class AppComponent {
 }
 ```
 
-空表單不能送出。輸入 `Ian` 與 `bad`，檢查電子郵件欄位的錯誤。改為 `ian@example.test` 後送出，應看到包含姓名與信箱的 JSON。格式正確仍需另外確認信箱歸屬。
+空表單不能送出。先輸入幾個空格，再移開焦點，確認姓名欄有錯誤提示。`required` 檢查空值，`pattern(/\S/)` 則要求至少一個非空白字元。輸入 `Ian` 與 `bad` 後移開焦點，確認電子郵件欄的提示。改為 `ian@example.test` 後送出，應看到包含姓名與信箱的 JSON。格式正確仍需另外確認信箱歸屬。
 
 `nonNullable` 讓 `reset()` 回到初始字串。`getRawValue()` 也包含停用的欄位，選用前要確定哪些資料應該送出。`setValue` 要求完整結構，只更新部分欄位可用 `patchValue`。
 

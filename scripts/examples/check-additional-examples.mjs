@@ -8,4 +8,31 @@ const hd=new JSDOM(h.find(x=>x.lang==='html').code,{runScripts:'outside-only'});
 const input=hd.window.document.querySelector('#file');Object.defineProperty(input,'files',{value:[new hd.window.File(['fake'],'test.heic')],configurable:true});
 async function change(){input.dispatchEvent(new hd.window.Event('change'));await new Promise(resolve=>setTimeout(resolve,0));}
 converted=new hd.window.Blob(['jpeg'],{type:'image/jpeg'});await change();assert.match(hd.window.document.querySelector('#status').textContent,/JPEG 4 bytes/);converted=[converted];await change();assert.deepEqual(revoked,['blob:mock-1']);failed=true;await change();assert.match(hd.window.document.querySelector('#status').textContent,/模擬解碼錯誤/);assert.equal(input.disabled,false);hd.window.dispatchEvent(new hd.window.Event('pagehide'));assert(revoked.includes('blob:mock-2'));results[heic]='本文事件流程以假 Blob／轉換器測單張、陣列、錯誤、input 恢復與 URL 清理；未提供 HEIC 樣本，未驗證真實解碼、方向、色彩或 metadata';hd.window.close();
+// Run the documented HTTP handler without opening a port or connecting to Redis.
+const compose = 'content/post/docker/docker-compose.md';
+const app = blocks(text(compose)).find(block => block.lang === 'javascript').code;
+const handler = app.slice(app.indexOf('createServer(async'), app.indexOf('}).listen(') + 2);
+assert.ok(handler.startsWith('createServer(async'));
+fs.writeFileSync('compose-handler.mjs', `export const register = (createServer, cache) => ${handler};`);
+const {register} = await import('./compose-handler.mjs');
+let counter = 0;
+const serve = register(callback => callback, {
+  incr(key) {
+    assert.equal(key, 'note:hits');
+    return ++counter;
+  }
+});
+for (const [method, url, status, body] of [
+  ['GET', '/', 200, '瀏覽 1 次'],
+  ['GET', '/favicon.ico', 404, 'Not found'],
+  ['POST', '/', 404, 'Not found'],
+  ['GET', '/', 200, '瀏覽 2 次'],
+]) {
+  const response = {writeHead(code) { this.code = code; }, end(message) { this.body = message.trim(); }};
+  await serve({method, url}, response);
+  assert.equal(response.code, status);
+  assert.equal(response.body, body);
+}
+results[compose]='抽出 Node 請求處理函式，模擬 Redis 計數，確認首頁、圖示和非 GET 請求。未啟動容器。';
+console.log('PASS Compose HTTP counter with mock Redis');
 fs.writeFileSync(process.env.BLOG_RESULTS || '/tmp/blog-example-results.json',JSON.stringify(results,null,2));console.log('PASS money stdout, media-query fixture and HEIC workflow (mock decoder)');

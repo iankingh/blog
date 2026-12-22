@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "比較 ES module、allowJs、型別提示與全域 scripts，確認 JavaScript 在 Angular 中的載入方式。"
-lastmod: 2026-12-18T23:49:52+08:00
+lastmod: 2026-12-22T19:58:26+08:00
 ---
 
 比較 ES module、allowJs、型別提示與全域 scripts，確認 JavaScript 在 Angular 中的載入方式。
@@ -46,7 +46,7 @@ export const example = greeting('Ian');
 
 window／document 不存在於 Node SSR，browser-only 庫要限制在瀏覽器流程初始化，並於元件銷毀時移除事件監聽器。全域指令碼難以 tree-shake 與測試，逐步包裝成明確 service 或 module；先保留原行為測試再替換。
 
-確認方式是 build 成功、問候輸出符合預期且 script 只載入一次。原合併衝突標記與重複 compilerOptions 範本已經移除。
+確認方式是 build 成功、問候輸出符合預期且 script 只載入一次。若同一個按鈕按一次卻觸發兩次事件，檢查 `angular.json` 的 `scripts` 和元件的 `import` 是否同時載入相同程式。
 
 ## 延伸閱讀
 

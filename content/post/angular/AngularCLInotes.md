@@ -9,7 +9,7 @@ tags:
  - "FrontEnd"
 toc: true
 description: "用專案內的 Angular CLI 啟動服務、產生元件、執行測試與建置，從 outputPath 找到部署檔案。"
-lastmod: 2026-12-18T23:49:52+08:00
+lastmod: 2026-12-22T19:58:26+08:00
 ---
 
 用專案內的 Angular CLI 啟動服務、產生元件、執行測試與建置，從 outputPath 找到部署檔案。
@@ -47,7 +47,7 @@ npx ng build --configuration production
 
 ## 延伸閱讀
 
-- [按功能整理元件與目錄]({{< ref "/post/angular/AngularFileStructure.md" >}})
+- [按功能整理元件與目錄]({{< ref "/post/angular/AngularBsN02.md" >}}#features)
 
 ## 參考資料
 

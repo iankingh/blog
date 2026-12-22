@@ -8,7 +8,7 @@ tags:
 toc: true
 draft: false
 description: "用單節點 Docker Swarm 建立服務、調整副本數和環境變數，從 task 狀態檢查更新結果。"
-lastmod: 2026-12-18T23:49:52+08:00
+lastmod: 2026-12-22T20:03:31+08:00
 ---
 
 用單節點 Docker Swarm 建立服務、調整副本數和環境變數，從 task 狀態檢查更新結果。
@@ -19,7 +19,9 @@ lastmod: 2026-12-18T23:49:52+08:00
 
 ## 單節點練習
 
-需在獨立 Linux VM 或未加入其他 Swarm 的 Docker 上操作。多網路介面卡時需指定可被其他節點連到的 advertise 地址。
+請使用隔離的 Linux 練習 VM，確認它沒有加入其他 Swarm。若有多張網卡，先選定節點間可通訊的位址，再用 `--advertise-addr` 指定。
+
+**先確認 8082 的對外存取範圍。** 範例中的 `--publish` 會透過 Swarm 的 routing mesh 在節點發布連接埠。雖然下方從 `127.0.0.1` 測試，其他能連到節點的主機也可能存取服務。請先在練習網路限制外部連入。
 
 ```bash
 docker swarm init

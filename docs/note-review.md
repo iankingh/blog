@@ -1,5 +1,7 @@
 # 全部筆記整理與驗證報告
 
+> [2026 年 12 月七批審查](verification/reports/2026-12-21-articles.md)列出 139 篇原文的處理結果。Angular 功能目錄已納入專案結構篇，合併後為 138 篇。
+
 > [第二輪整理紀錄](harness/2026-12-18-article-quality.md)涵蓋合併後的 139 篇筆記。下表保留當時的篇名與驗證結果，兩篇 JavaScript 表格教學都連到現行整合版。
 
 > 此頁保留 2026 年 10 月的驗證結果。合併與重編章次後的連結指向現行文章，第一輪逐篇查核見[2026 年 12 月逐篇審查](verification/reports/2026-12-18-articles.md)。
@@ -43,7 +45,7 @@ Windows／IE11、CentOS／Docker daemon、Redis、Tomcat、Nginx、Eclipse、And
 | 8 | [Angular CLI：開發、產生程式碼與建置](../content/post/angular/AngularCLInotes.md) | 公開 → 修訂 | 整理 serve、generate、build、test 與 update，補上本機 CLI 和 outputPath 確認。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 9 | [Angular 小抄：模板、生命週期、DI 與路由](../content/post/angular/AngularCheatSheet.md) | 草稿 → 公開 | 重整過時 API 與不完整範例，提供核心概念對照及完整路由接線。 | Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器 |
 | 10 | [Angular 部署 Tomcat：base href、靜態檔與子路徑](../content/post/angular/AngularDeployTomcat.md) | 公開 → 修訂 | 補上建置輸出與部署驗證，區分 SPA fallback、hash 路由與 API 404。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
-| 11 | [Angular 目錄設計：依功能分組與共用邊界](../content/post/angular/AngularFileStructure.md) | 公開 → 修訂 | 保留小型與多模組專案的比較，將目錄範例整理為可依需求擴充的功能架構。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
+| 11 | [Angular 目錄設計：依功能分組與共用邊界（已併入專案結構篇）](../content/post/angular/AngularBsN02.md) | 公開 → 修訂 | 保留小型與多模組專案的比較，將目錄範例整理為可依需求擴充的功能架構。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 12 | [Angular 與 IE11：歷史相容維護及遷移](../content/post/angular/AngularOnIE11.md) | 公開 → 修訂 | 標示 IE11 支援終止的版本界線，移除過時 beta shim 的直接套用建議。 | 官方文件／原廠入口與規格查核，程式碼和內部連結完成靜態檢查；需特定平台、帳號、服務或叢集的步驟未實機執行，文內列出讀者確認方式 |
 | 13 | [Compodoc：產生 Angular 檔案與檢查輸出](../content/post/angular/AngularUseCompodoc.md) | 公開 → 修訂 | 修正 CLI 選項與註解範例，補上輸入 tsconfig、版本固定及檔案範圍。 | Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器 |
 | 14 | [Angular 引入 JavaScript：ES module 與全域 script](../content/post/angular/AngularUseJavaScript.md) | 公開 → 修訂 | 清除原合併衝突與重複段落，區分 allowJs、型別宣告與 angular.json scripts。 | Angular 20.3 ngc strict／strictTemplates 編譯通過；輔助路由元件為本地最小 fixture，未跑完整 CLI／瀏覽器；執行表單驗證／提交、pipe 方法、圖片無效尺寸或 JS 匯入對應分支（沒有驗證 Canvas 畫素輸出） |

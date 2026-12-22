@@ -8,7 +8,7 @@ tags:
  - "書單"
 toc: true
 description: "想學 Spring、全端開發或 JavaScript，可以先選哪一本書？這份待讀清單列出各書主題、版本差異和練習方向。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:05:28+08:00
 ---
 
 想學 Spring、全端開發或 JavaScript，可以先選哪一本書？這份待讀清單列出各書主題、版本差異和練習方向。
@@ -51,7 +51,7 @@ Spring 官方 guide、Vue／Angular 版本表與 TypeScript Handbook 用於查�
 - [ES6作者教材](https://es6.ruanyifeng.com/)
 - [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html)
 - [天瓏：《Spring Boot 實戰》](https://www.tenlong.com.tw/products/9787115433145)
-- [《Spring Boot 開發實戰》與 Kotlin](https://segmentfault.com/a/1190000009310174)
+- [《Spring Boot 開發實戰》與 Kotlin（舊連結回傳 410）](https://segmentfault.com/a/1190000009310174)
 - [天瓏：《Spring 實戰》第五版](https://www.tenlong.com.tw/products/9787115527929?list_name=b-r30-zh_cn)
 - [Spring in Action 第五版閱讀筆記](https://potoyang.gitbook.io/spring-in-action-v5/)
 - [天瓏：《Spring Boot 開發實戰》](https://www.tenlong.com.tw/products/9787111603337)

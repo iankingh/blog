@@ -47,6 +47,23 @@ class TutorialSeriesTests(unittest.TestCase):
         for url in row['sources'] + row['originalReferences']:
             self.assertIn(url, article)
 
+    def test_angular_structure_merge(self):
+        rows = json.loads((ROOT / 'docs/note-review.json').read_text())
+        main = 'content/post/angular/AngularBsN02.md'
+        retired = 'content/post/angular/AngularFileStructure.md'
+        row, = [r for r in rows if r['path'] == main]
+        self.assertEqual({item['path']: item['originalDate'] for item in row['mergedFrom']}, {
+            main: '2020-07-05T19:02:31+08:00',
+            retired: '2020-08-03T09:18:12+08:00',
+        })
+        self.assertFalse((ROOT / retired).exists())
+        article = (ROOT / main).read_text()
+        self.assertNotIn('\naliases:', article)
+        self.assertIn('{#features}', article)
+        self.assertIn('https://angular.dev/style-guide', article)
+        for name in ('AngularCLInotes.md', 'AngularUseCompodoc.md'):
+            self.assertIn('AngularBsN02.md" >}}#features', (POST / 'angular' / name).read_text())
+
     def test_merged_lessons(self):
         rows = json.loads((ROOT / 'docs/note-review.json').read_text())
         merged = [r for r in rows if r.get('mergedFrom')]

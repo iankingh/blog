@@ -9,7 +9,7 @@ tags:
  - "Spring Boot"
 toc: true
 description: "將 Spring Boot 核心觀念對照可觀察的配置與測試，釐清舊版面試題和現代專案的差異。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:05:28+08:00
 ---
 
 將 Spring Boot 核心觀念對照可觀察的配置與測試，釐清舊版面試題和現代專案的差異。
@@ -62,7 +62,7 @@ public class NoteApplication {
 
 執行`mvn test`、`mvn spring-boot:run`，初始沒有 Controller 所以首頁 404 是預期，不是啟動失敗；後續可接著練習[JPA 查詢]({{< ref "/post/spring/spring-data-Jpa-Notes.md" >}})與[API 文件]({{< ref "/post/spring/boot/spring-boot-Swagger2.md" >}})。
 
-先以 `java -version`、`javac -version` 與 `mvn -version` 確認均使用 JDK 25。本次使用 OpenJDK 25.0.4.1；Maven 編譯目標為 25，產生的 class major version 為 69。
+先以 `java -version`、`javac -version` 與 `mvn -version` 確認均使用 JDK 25。Maven 的編譯目標為 Java 25，產生的 class major version 應為 69。
 
 測試依賴中的 Mockito 需要 instrumentation。上面的 dependency plugin 取得實際 mockito-core JAR 路徑，再由 Surefire 以 `-javaagent` 載入；不依賴 JVM 自行附加 agent，也不需填入本機絕對路徑。此設定只影響測試 JVM。
 
@@ -107,7 +107,7 @@ public class NoteApplication {
 - [Auto configuration](https://docs.spring.io/spring-boot/3.5/reference/using/auto-configuration.html)
 - [Build systems](https://docs.spring.io/spring-boot/3.5/reference/using/build-systems.html)
 - [External config](https://docs.spring.io/spring-boot/3.5/reference/features/external-config.html)
-- [吐血整理 20 道 Spring Boot 面試題，我經常拿來面試別人！ - Java技術棧 - SegmentFault 思否](https://segmentfault.com/a/1190000016686735)
+- [吐血整理 20 道 Spring Boot 面試題，我經常拿來面試別人！ - Java技術棧 - SegmentFault 思否（舊連結回傳 410）](https://segmentfault.com/a/1190000016686735)
 - [什麼是Spring Boot?](https://mp.weixin.qq.com/s/jWLcPxTg9bH3D9_7qbYbfw)
 - [Spring Boot 核心設定檔詳解](https://mp.weixin.qq.com/s/BzXNfBzq-2TOCbiHG3xcsQ)
 - [Spring Boot 配置載入順序詳解](https://mp.weixin.qq.com/s/tFrRMM25LVE_2AG23lK5qQ)

@@ -2,7 +2,7 @@
 title: "AI 專案目錄"
 description: "接手一個 Vue 專案時，先去哪裡找開發規則？以登入服務中斷時的錯誤提示為例，從 AGENTS.md 找到架構決策、程式碼和測試。"
 date: 2026-11-20T00:00:00+08:00
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-21T23:34:59+08:00
 featuredSummary: "用 Vue 登入錯誤示範如何追查規格與測試。"
 featuredOrder: 3
 categories: ["筆記"]
@@ -15,7 +15,7 @@ draft: false
 
 <!--more-->
 
-## ＡＩ專案用
+## 團隊共用的 AI 開發規則與文件
 
 `AGENTS.md` 記錄團隊共用規則與開工順序，`agents/` 放自訂角色，`skills/` 放可重用的任務流程，`docs/` 則保存架構、決策與驗證紀錄。根目錄的 `agents/` 和 `skills/` 是本例的整理方式。各工具實際會從哪裡載入技能，見[〈AI Skills〉]({{< relref "post/ai/ai-skills-directories.md" >}})。
 
@@ -107,7 +107,7 @@ project-root/
 
 將實作 PR 與驗證結果連回 ADR。日後若新增其他登入方式或調整錯誤提示，另寫新 ADR，舊紀錄標上取代日期與新編號，讓接手者查得到每次改變的原因。
 
-## 前端專案用
+## Vue 前端專案的目錄與測試
 
 Vue 專案沿用上一節的協作規則與文件。修改頁面時，可從 `src/views/` 找到畫面，沿著 `composables/`、`services/` 和 `api/` 追查資料來源，再依修改範圍到 `tests/` 找對應案例。
 

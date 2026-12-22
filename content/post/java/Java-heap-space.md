@@ -9,7 +9,7 @@ tags:
 - "JDK"
 toc: true
 description: "遇到 Java heap space 時，從 GC 和 heap dump 查記憶體用在哪裡，再核對 Tomcat 的 JVM 設定與資源釋放。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:05:28+08:00
 ---
 
 遇到 Java heap space 時，從 GC 和 heap dump 查記憶體用在哪裡，再核對 Tomcat 的 JVM 設定與資源釋放。
@@ -32,10 +32,15 @@ lastmod: 2026-12-18T20:39:48+08:00
 以下是啟動已存在的應用 `app.jar` 的引數示意，不是本文提供的可執行 app：
 
 ```bash
-java -Xms256m -Xmx512m -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=./diagnostics -Xlog:gc*:file=gc.log:time,level,tags -jar app.jar
+mkdir -p diagnostics
+java -Xms256m -Xmx512m -XX:+HeapDumpOnOutOfMemoryError \
+  -XX:HeapDumpPath=./diagnostics '-Xlog:gc*:file=gc.log:time,level,tags' \
+  -jar app.jar
 ```
 
-先建立 diagnostics、確認有足夠磁碟，dump 可能含個資與秘密，應限制權限。`-Xlog` 是 Java 9 以上寫法；Java 8 使用該版 GC 日誌引數。提高 Xmx 需為執行緒堆疊、metaspace、direct buffer 與 OS 留餘裕。
+在 Bash 或 zsh 中，把含 `*` 的參數用單引號包住，避免被當成檔名樣式。只想確認 JVM 接受設定時，將最後一行的 `-jar app.jar` 換成 `-version`，檢查版本輸出和 `gc.log` 是否產生。這一步不會觸發 heap dump。
+
+啟動應用前先確認 `diagnostics` 有足夠空間，且只有負責診斷的人可以讀取。記憶體快照可能包含使用者資料和密碼。`-Xlog` 是 Java 9 以上寫法；Java 8 使用該版 GC 日誌引數。提高 Xmx 需為執行緒堆疊、metaspace、direct buffer 與 OS 留餘裕。
 
 Tomcat shell 啟動在 `CATALINA_BASE/bin/setenv.sh` 設 CATALINA_OPTS；Windows 服務由服務管理器設定，不一定讀取 setenv.bat，見[環境設定]({{< ref "/post/server/tomcat/tomcatSetEnvironment.md" >}})。JAVA_OPTS 並非所有 Java 程式都會自動辨識。
 
@@ -59,8 +64,8 @@ Tomcat shell 啟動在 `CATALINA_BASE/bin/setenv.sh` 設 CATALINA_OPTS；Windows
 - [Java 啟動參數（Java 21 歷史參考）](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html)
 - [若系統執行一段時間後無法連線，且tomcat或jboss的log裡出現java.lang.OutOfMemoryError: Java heap space，應如何避免此狀況?　(2008/11/25) | TAIR User Group](http://ir.org.tw/node/78)
 - [讀寫檔案時記憶體溢位問題思考（OutOfMemoryError: Java heap space）_WolfShadow的部落格-CSDN部落格](https://blog.csdn.net/u010188178/article/details/83183321)
-- [JAVA遇到大批資料處理時會出現Java heap space的報錯的解決方案 - IT閱讀](https://www.itread01.com/content/1546150350.html)
-- [tomcat記憶體溢位設定JAVA_OPTS - IT閱讀](https://www.itread01.com/content/1546839425.html)
+- [JAVA遇到大批資料處理時會出現Java heap space的報錯的解決方案 - IT閱讀（舊連結回傳 404）](https://www.itread01.com/content/1546150350.html)
+- [tomcat記憶體溢位設定JAVA_OPTS - IT閱讀（舊連結回傳 404）](https://www.itread01.com/content/1546839425.html)
 - [How to Change JVM Heap Setting (-Xms -Xmx) of Tomcat - Configure setenv.sh file - Run catalina.sh • Crunchify](https://crunchify.com/how-to-change-jvm-heap-setting-xms-xmx-of-tomcat/)
 - [How To Increase The Java Heap size in Tomcat Application Server | Aprentis](https://aprentis.net/how-to-increase-the-java-heap-size-in-tomcat-application-server/)
 - [OutofMemory while reading JPEG file Using IMAGEIO (Performance forum at Coderanch)](https://coderanch.com/t/604430/java/OutofMemory-reading-JPEG-file-IMAGEIO)

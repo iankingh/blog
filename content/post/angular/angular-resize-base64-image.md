@@ -9,7 +9,7 @@ tags:
 toc: true
 draft: false
 description: "在瀏覽器等比例縮小 Base64 圖片，練習計算寬高、處理圖片載入失敗與 Canvas 無法取得繪圖環境的情況。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T19:58:26+08:00
 ---
 
 在瀏覽器等比例縮小 Base64 圖片，練習計算寬高、處理圖片載入失敗與 Canvas 無法取得繪圖環境的情況。
@@ -27,23 +27,27 @@ import { Injectable } from '@angular/core';
 @Injectable({ providedIn: 'root' })
 export class ImageService {
   resize(src: string, maxWidth: number, maxHeight: number): Promise<string> {
-    if (!(Number.isFinite(maxWidth) && Number.isFinite(maxHeight) && maxWidth > 0 && maxHeight > 0)) {
-      return Promise.reject(new Error('尺寸必須為正數'));
+    if (!(Number.isSafeInteger(maxWidth) && Number.isSafeInteger(maxHeight) && maxWidth > 0 && maxHeight > 0)) {
+      return Promise.reject(new Error('尺寸必須為正數，且為整數像素'));
     }
     return new Promise((resolve, reject) => {
       const image = new Image();
       image.onload = () => {
         try {
-          const ratio = Math.min(maxWidth / image.width, maxHeight / image.height, 1);
+          const { naturalWidth: width, naturalHeight: height } = image;
+          if (!width || !height) throw new Error('圖片沒有有效尺寸');
+          const ratio = Math.min(maxWidth / width, maxHeight / height, 1);
           const canvas = document.createElement('canvas');
-          canvas.width = Math.max(1, Math.round(image.width * ratio));
-          canvas.height = Math.max(1, Math.round(image.height * ratio));
+          canvas.width = Math.max(1, Math.round(width * ratio));
+          canvas.height = Math.max(1, Math.round(height * ratio));
           const context = canvas.getContext('2d');
           if (!context) throw new Error('無法建立Canvas');
           context.fillStyle = '#fff';
           context.fillRect(0, 0, canvas.width, canvas.height);
           context.drawImage(image, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL('image/jpeg', 0.85));
+          const url = canvas.toDataURL('image/jpeg', 0.85);
+          if (!url.startsWith('data:image/jpeg;base64,')) throw new Error('無法輸出 JPEG');
+          resolve(url);
         } catch (error) { reject(error); }
       };
       image.onerror = () => reject(new Error('圖片載入失敗'));
@@ -53,7 +57,7 @@ export class ImageService {
 }
 ```
 
-注入 service 後 await resize(dataUrl,100,100)，將結果給 img 的 src 並 catch 錯誤。以 200×100 圖測試應為 100×50，50×50 圖保持 50×50；此例不放大。JPEG 不支援透明，先鋪白底。
+注入 `ImageService` 後，用 `await service.resize(dataUrl, 100, 100)` 取得圖片網址，指定給 `img.src`。最大寬高以正整數像素表示，傳入 0 或 0.5 時應進入 `catch`。以 200×100 圖測試應為 100×50，50×50 圖保持 50×50；此例不放大。JPEG 不支援透明，先鋪白底。
 
 ## 限制與確認
 

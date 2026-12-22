@@ -8,7 +8,7 @@ tags:
 toc: true
 draft: false
 description: "在 Windows 上用 Nginx 提供靜態頁面與反向代理，從 nginx.conf 語法檢查到重新載入，逐步確認設定。"
-lastmod: 2026-12-18T20:39:48+08:00
+lastmod: 2026-12-22T20:03:31+08:00
 ---
 
 在 Windows 上用 Nginx 提供靜態頁面與反向代理，從 nginx.conf 語法檢查到重新載入，逐步確認設定。
@@ -39,19 +39,28 @@ http {
 }
 ```
 
-html/index.html 放一段自製文字；另起本機 8085 後端，例如在有 hello.txt 的目錄使用 Python http.server。PowerShell：
+在 `html/index.html` 放入「靜態首頁」。另建一個空目錄，放入內容為「後端回應」的 `hello.txt`。在這個目錄打開 PowerShell，使用已安裝的 Python 3 執行 `py -3 -m http.server 8085 --bind 127.0.0.1`。
+
+保持後端執行，另開 PowerShell 回到 Nginx 目錄。檢查設定成功後再啟動。
 
 ```powershell
 .\nginx.exe -t
-Start-Process .\nginx.exe
-.\nginx.exe -s reload
+if ($LASTEXITCODE -eq 0) { Start-Process .\nginx.exe }
 ```
 
-8087 首頁顯示本地 HTML，`/api/hello.txt`傳至後端`/hello.txt`。proxy_pass 末尾斜線影響匹配 prefix 替換，不帶斜線會有不同路徑行為，需以實際後端請求確認。
+依序開啟三個網址，對照頁面和 Python 終端機的請求紀錄。
+
+| 網址 | 預期結果 |
+| --- | --- |
+| `http://127.0.0.1:8087/` | 靜態首頁，Python 沒有收到這次請求 |
+| `http://127.0.0.1:8085/hello.txt` | 直接讀到後端回應 |
+| `http://127.0.0.1:8087/api/hello.txt` | 後端同樣收到 `GET /hello.txt` |
+
+`proxy_pass http://note_backend/;` 末尾的斜線把匹配到的 `/api/` 換成 `/`。拿掉斜線後再測，後端會收到 `/api/hello.txt`，若沒有這個檔案就會回 404。
 
 ## 管理與診斷
 
-quit 優雅結束，stop 快速結束，reopen 重開日誌，reload 載入配置；修改前先-t 確認。命令必須在正確 prefix 目錄或明確-p/-c，不能因找到 nginx.exe 就假設讀到預期 conf。logs/error.log 看啟動、port 衝突與 upstream 錯。
+quit 優雅結束，stop 快速結束，reopen 重開日誌，reload 載入配置；修改設定後先用 `.\nginx.exe -t` 檢查，通過後才執行 `.\nginx.exe -s reload`。命令必須在正確 prefix 目錄或明確-p/-c，不能因找到 nginx.exe 就假設讀到預期 conf。logs/error.log 看啟動、port 衝突與 upstream 錯。
 
 ## 反向代理與負載
 
