@@ -168,13 +168,13 @@ Windows／IE11、CentOS／Docker daemon、Redis、Tomcat、Nginx、Eclipse、And
 
 ## 重跑與原始紀錄
 
-- [整體驗證結果](validation-results.json)。
-- [64 篇範例驗證範圍](example-results.json)。
+- [整體驗證結果](../verification/validation-results.json)。
+- [64 篇範例驗證範圍](../verification/example-results.json)。
 
-- [逐篇 JSON 檢核清單](note-review.json) 包含原始日期、版本情境、原缺漏、來源與 HTTP 結果。
-- [來源 URL 結果](source-checks.json)。
+- [逐篇 JSON 檢核清單](../verification/note-review.json) 包含原始日期、版本情境、原缺漏、來源與 HTTP 結果。
+- [來源 URL 結果](../verification/source-checks.json)。
 - [隔離測試工具與鎖定版本](verification/README.md)。
-- [本地 UI 抽查紀錄](preview-checks.json)。
+- [本地 UI 抽查紀錄](../verification/preview-checks.json)。
 
 上述數據記錄 2026-10-07 的內容整理與技術驗證，不代表每次部署都重跑全部範例。該版本後續已提交及部署；個別部署狀態以 GitHub Actions 與 Release 為準。
 
@@ -216,7 +216,7 @@ Windows／IE11、CentOS／Docker daemon、Redis、Tomcat、Nginx、Eclipse、And
 - 兩篇互相以 Hugo ref 連結，移除 Obsidian callout／wikilink、私人 Notion 入口與個人練習追蹤。來源檔案未修改，JSON 保留來源檔名、SHA-256 與實際驗證限制。
 - 原筆記的影片時間連結沿用，未重看完整影片或取得新逐字稿；另查閱 Redis、Node.js、k6 與 SOLID 原始文件，工程補充與講者筆記分開說明。
 - 檢查器改為核對全部檢核紀錄的唯一覆蓋，從筆數推導搜尋及分頁；132 篇預期 14 頁，尾頁 2 篇。新增測試覆蓋漏登、重複、錯誤搜尋筆數／網址、錯誤尾頁、缺頁與舊頁殘留，未跳過原先的來源／日期／連結檢查。
-- 範例結果：[fred-examples-results-2026-10-20.json](verification/reports/fred-examples-results-2026-10-20.json)；本輪任務與網站驗證證據見 [任務紀錄](harness/2026-10-20-fred-notes-to-blog.md)。
+- 範例結果：[fred-examples-results-2026-10-20.json](../verification/reports/fred-examples-results-2026-10-20.json)；本輪任務與網站驗證證據見 [任務紀錄](harness/2026-10-20-fred-notes-to-blog.md)。
 
 ## 2026-10-26：Markdown 與 Mermaid 分篇
 
@@ -226,7 +226,7 @@ Windows／IE11、CentOS／Docker daemon、Redis、Tomcat、Nginx、Eclipse、And
 
 Mermaid 新增說明已對照官方簡介與 flowchart 文件；原查核資料保留，新增來源查核日期為 2026-10-26。網站與本機瀏覽器驗證結果及限制見[本輪任務紀錄](harness/2026-10-26-markdown-mermaid-separation.md)，不沿用先前網站綠燈，也不宣稱已操作外部 Live Editor 或匯出 SVG／PNG。
 
-本機修正後的網站基準 9 項檢查及 28 個對應案例通過；瀏覽器確認兩篇新頁、目錄、搜尋與舊網址 404。Mermaid 範例原先被主題特殊 hook 以一般文字呈現，現僅將展示語言改為 `text`，保留圖表原始碼並恢復逐行顯示。證據見[對應案例](verification/reports/markdown-mermaid-acceptance-2026-10-26.json)與[瀏覽器紀錄](verification/reports/markdown-mermaid-browser-2026-10-26.json)；文件收尾後的最終來源以任務紀錄所列 report 為準。
+本機修正後的網站基準 9 項檢查及 28 個對應案例通過；瀏覽器確認兩篇新頁、目錄、搜尋與舊網址 404。Mermaid 範例原先被主題特殊 hook 以一般文字呈現，現僅將展示語言改為 `text`，保留圖表原始碼並恢復逐行顯示。證據見[對應案例](../verification/reports/markdown-mermaid-acceptance-2026-10-26.json)與[瀏覽器紀錄](../verification/reports/markdown-mermaid-browser-2026-10-26.json)；文件收尾後的最終來源以任務紀錄所列 report 為準。
 
 ## 2026-10-26：Pele 與 Obsidian 使用文章、網站圖表整合
 
@@ -236,7 +236,7 @@ Mermaid 新增說明已對照官方簡介與 flowchart 文件；原查核資料�
 
 驗收涵蓋文章圖表來源、固定資源完整性、多圖識別、個別語法錯誤隔離、函式庫載入失敗時的來源退路、實際瀏覽器與網站基準；實際結果見[本輪紀錄](harness/2026-10-26-pele-obsidian.md)。Obsidian 端依官方文件說明，未升級應用程式或實測其內建 Pele。
 
-修正後的網站預覽基準 10 項（含 7 個圖表回歸測試）、17 個整合／來源案例與實際瀏覽器驗收通過。證據：[整合案例](verification/reports/pele-integration-2026-10-26.json)、[瀏覽器紀錄](verification/reports/pele-browser-2026-10-26.json)。最終來源與各步日誌以任務紀錄所列最終 report 為準。
+修正後的網站預覽基準 10 項（含 7 個圖表回歸測試）、17 個整合／來源案例與實際瀏覽器驗收通過。證據：[整合案例](../verification/reports/pele-integration-2026-10-26.json)、[瀏覽器紀錄](../verification/reports/pele-browser-2026-10-26.json)。最終來源與各步日誌以任務紀錄所列最終 report 為準。
 
 ## 2026-10-26：補上 Pele 文章的影片緣由
 
@@ -248,7 +248,7 @@ Mermaid 新增說明已對照官方簡介與 flowchart 文件；原查核資料�
 
 新增 [npm 設定筆記：omit-lockfile-registry-resolved](../content/post/node/npm-omit-lockfile-registry-resolved.md)，總數由 134 增為 135 篇。依使用者提供的設定與 npm 官方文件成文，涵蓋 `.npmrc`、欄位前後差異、更新既有鎖檔、`npm ci`、registry 換源情境及限制；本站 npm 設定與鎖檔未修改。
 
-使用 Node.js 26.13.0／npm 11.20.0 對臨時本機 registry 執行安裝，驗證 registry 來源欄位省略、版本與完整性保留、直接 URL 邊界、換源安裝及錯誤雜湊被拒絕；未連公司代理、驗證認證、Git 依賴或量測效能。案例結果見 [npm 隔離證據](verification/reports/npm-omit-lockfile-results-2026-10-30.json)，網站結果、日誌及環境限制見 [任務紀錄](harness/2026-10-30-npm-omit-lockfile-registry-resolved.md)。未更動前輪的 Pele 內容與查核紀錄。
+使用 Node.js 26.13.0／npm 11.20.0 對臨時本機 registry 執行安裝，驗證 registry 來源欄位省略、版本與完整性保留、直接 URL 邊界、換源安裝及錯誤雜湊被拒絕；未連公司代理、驗證認證、Git 依賴或量測效能。案例結果見 [npm 隔離證據](../verification/reports/npm-omit-lockfile-results-2026-10-30.json)，網站結果、日誌及環境限制見 [任務紀錄](harness/2026-10-30-npm-omit-lockfile-registry-resolved.md)。未更動前輪的 Pele 內容與查核紀錄。
 
 ## 2026-10-31：AI 工具清單擴充學習資源
 
@@ -264,7 +264,7 @@ Mermaid 新增說明已對照官方簡介與 flowchart 文件；原查核資料�
 
 教學依上游 README、Skill 與官方指南整理；特別區分 Dryer 預設 0.82 與 ub-mode 的 0.8 政策，並補充 pstack Claude Code 命令前綴。兩項外部收藏維持待試用，未安裝或執行產品。來源、網站與瀏覽器驗收及限制見 [本輪任務紀錄](harness/2026-10-31-ai-skills-collection.md)。
 
-本輪修正後的網站基準 10 項檢查及 44 項來源／生成內容／安裝片段案例通過；IAB 完成 1440px 與 390px 瀏覽器驗收，手機表格改用既有 wideTables 設定，表格與程式碼已實際鍵盤橫向捲動。證據見 [內容案例](verification/reports/ai-skills-acceptance-2026-10-31.json) 與 [瀏覽器紀錄](verification/reports/ai-skills-browser-2026-10-31.json)；最終來源以任務紀錄所列收尾 report 為準。
+本輪修正後的網站基準 10 項檢查及 44 項來源／生成內容／安裝片段案例通過；IAB 完成 1440px 與 390px 瀏覽器驗收，手機表格改用既有 wideTables 設定，表格與程式碼已實際鍵盤橫向捲動。證據見 [內容案例](../verification/reports/ai-skills-acceptance-2026-10-31.json) 與 [瀏覽器紀錄](../verification/reports/ai-skills-browser-2026-10-31.json)；最終來源以任務紀錄所列收尾 report 為準。
 
 ## 2026-11-01：Node 26 LTS 與 Pele 版本同步
 

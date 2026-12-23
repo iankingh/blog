@@ -1,4 +1,6 @@
 {{- $dest := .Destination -}}
-{{- $external := and site.Params.exturl.enable (or (strings.HasPrefix $dest "http://") (strings.HasPrefix $dest "https://")) -}}
-<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} rel="noopener external nofollow noreferrer" target="_blank" class="exturl"{{ end }}>{{ .Text | safeHTML }}{{ if $external }}{{ partialCached "rpg/external-mark.html" "external" | strings.TrimSpace | safeHTML }}{{ end }}</a>
+{{- $base := site.BaseURL | strings.TrimSuffix "/" -}}
+{{- $sameSite := and (ne $base "") (or (eq $dest $base) (strings.HasPrefix $dest (printf "%s/" $base)) (strings.HasPrefix $dest (printf "%s?" $base)) (strings.HasPrefix $dest (printf "%s#" $base))) -}}
+{{- $external := and site.Params.exturl.enable (or (strings.HasPrefix $dest "http://") (strings.HasPrefix $dest "https://")) (not $sameSite) -}}
+<a href="{{ $dest }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} rel="noopener external nofollow noreferrer" target="_blank" class="exturl"{{ end }}>{{ .Text | safeHTML }}{{ if $external }}{{ partialCached "rpg/external-mark.html" "external" | strings.TrimSpace | safeHTML }}{{ end }}</a>
 {{- /* Trailing newline intentionally trimmed so links stay inline. */ -}}

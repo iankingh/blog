@@ -1,6 +1,6 @@
 # 隔離範例驗證
 
-[範例驗證工具與獨立鎖檔](../../scripts/examples/)、[測試資料](../../tests/fixtures/)與[歷史報告](reports/)分開保存。執行下列命令前請切換到儲存庫根目錄。逐篇結果見 [`../note-review.json`](../note-review.json)。測試直接抽取 Markdown 程式碼；路由骨架與平台替代資料另有明確 fixture。
+[範例驗證工具與獨立鎖檔](../../scripts/examples/)、[測試資料](../../tests/fixtures/)與[歷史報告](reports/)分開保存。執行下列命令前請切換到儲存庫根目錄。逐篇結果見 [`verification/note-review.json`](../../verification/note-review.json)。測試直接抽取 Markdown 程式碼；路由骨架與平台替代資料另有明確 fixture。
 
 ## Java、Python、Git
 
@@ -88,4 +88,4 @@ python3 scripts/checks/check-site-security.py /tmp/blog-review-output
 python3 scripts/examples/check-fred-examples.py --results /tmp/blog-fred-results.json
 ```
 
-直接抽取新文章的 Java 與 JavaScript 程式碼，在隔離暫存目錄執行。Java 要求原生 JDK 25、確認 class 69 並比較輸出；Node 核對區間邊界、無效輸入與全部 10000 個索引的權重計數。Redis Lua 僅作文件查核，沒有本機 Redis、叢集或活動壓測；沒有連線 S3。結果見 [`fred-examples-results-2026-10-20.json`](reports/fred-examples-results-2026-10-20.json)。本命令不由一般網站驗證自動執行。
+直接抽取新文章的 Java 與 JavaScript 程式碼，在隔離暫存目錄執行。Java 要求原生 JDK 25、確認 class 69 並比較輸出；Node 核對區間邊界、無效輸入與全部 10000 個索引的權重計數。Redis Lua 僅作文件查核，沒有本機 Redis、叢集或活動壓測；沒有連線 S3。結果見 [`fred-examples-results-2026-10-20.json`](../../verification/reports/fred-examples-results-2026-10-20.json)。本命令不由一般網站驗證自動執行。

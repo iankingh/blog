@@ -157,7 +157,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--site', type=Path)
     args = parser.parse_args()
-    rows = json.loads((ROOT / 'docs/note-review.json').read_text())
+    rows = json.loads((ROOT / 'verification/note-review.json').read_text())
     actual = {str(p.relative_to(ROOT)) for p in (ROOT / 'content/post').rglob('*.md')}
     validate_manifest_paths(rows, actual)
     for row in rows:

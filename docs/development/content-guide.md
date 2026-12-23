@@ -6,7 +6,7 @@
 
 1. 在儲存庫根目錄執行 `hugo new content/post/java/my-note.md`，將分類與檔名換成文章主題。新檔預設為草稿，用 `hugo server -D` 預覽。
 2. 填妥標題、摘要（`description`）、分類、標籤、適用情境、正文與參考資料。站內文章連結使用 Hugo `ref` 或 `relref`。
-3. 在 [逐篇檢核清單](../note-review.json) 新增一筆。用 `path`、`title`、`originalDate` 對應文章路徑、標題與原始 `date`，並填寫 `context`、`sources` 與 `verification`，記下實際查核範圍。首次發布時，文章與清單都省略 `lastmod`。日後實際修訂時，保留 `date`，在文章填寫 `lastmod`，並將同一天以 `YYYY-MM-DD` 記入清單。
+3. 在 [逐篇檢核清單](../../verification/note-review.json) 新增一筆。用 `path`、`title`、`originalDate` 對應文章路徑、標題與原始 `date`，並填寫 `context`、`sources` 與 `verification`，記下實際查核範圍。首次發布時，文章與清單都省略 `lastmod`。日後實際修訂時，保留 `date`，在文章填寫 `lastmod`，並將同一天以 `YYYY-MM-DD` 記入清單。
 4. 完成適用的教學驗證後，把文章設為 `draft: false`，清單設為 `published: true`、`status: "complete"`，再執行[整站驗證](deployment.md)。PR 與部署會檢查 `content/post/` 的每篇筆記，留有草稿或缺少清單紀錄都會失敗。
 
 ## 目錄與標籤
@@ -33,9 +33,9 @@ Java 技能卡依序收錄多型、HikariPool 與 DecimalFormat。三篇的範�
 
 ## 全部筆記的內容維護
 
-- [逐篇檢核清單](../note-review.json)：原公開狀態、原發布日期、缺漏、修訂項目、版本情境、來源與實際驗證範圍。
+- [逐篇檢核清單](../../verification/note-review.json)：原公開狀態、原發布日期、缺漏、修訂項目、版本情境、來源與實際驗證範圍。
 - [整理與驗證報告](../note-review.md)：歷次整理的篇數、實測結果與平台限制。
-- [來源網址檢查](../source-checks.json)：記錄 HTTP 狀態。成功開啟只證明入口可讀，不能取代技術內容查核；保留的失效／逾時來源明確列於報告。
+- [來源網址檢查](../../verification/source-checks.json)：記錄 HTTP 狀態。成功開啟只證明入口可讀，不能取代技術內容查核；保留的失效／逾時來源明確列於報告。
 - [隔離範例重跑方式](../verification/README.md)：固定 npm 鎖檔、Java／Python／Git 及 Spring 測試。
 
 修改文章時先確認技術版本與原情境，增加官方來源與可觀察的結果，舊版另標替代路線。程式碼註明語言，不保留空白範例、合併衝突或待補標題。文章間連結使用 Hugo `ref`，草稿完成內容及可適用的驗證後才改 `draft: false`；平台未實測時如實標記，不把模擬當成實機。文章只保留與操作相關的限制；制式查核範圍留在內部紀錄。參考資料統一為單一區塊，官方文件在前，再列其他來源；合併相同網址並保留說明。

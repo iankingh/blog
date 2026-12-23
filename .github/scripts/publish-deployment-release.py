@@ -112,9 +112,9 @@ Hugo 正式建置、筆記結構與內部連結、搜尋互動、網站安全，
 ## 既有技術查核紀錄
 
 - [完整查核報告]({blob}/docs/note-review.md)
-- [逐篇查核清單]({blob}/docs/note-review.json)
-- [範例驗證證據]({blob}/docs/example-results.json)
-- [來源查核證據]({blob}/docs/source-checks.json)
+- [逐篇查核清單]({blob}/verification/note-review.json)
+- [範例驗證證據]({blob}/verification/example-results.json)
+- [來源查核證據]({blob}/verification/source-checks.json)
 
 以上紀錄固定於本次來源提交；技術驗證日期與範圍依紀錄為準。
 每次部署不會自動重跑所有 Java、Vue、Angular、Spring 或平台範例。

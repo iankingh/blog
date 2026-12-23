@@ -24,8 +24,8 @@ Hugo Extended 版本以 `.github/workflows/deploy.yml` 為準。
 
 ## 必須保留的專案限制
 
-- 文章路徑與原始 `date` 保留；內容實際修訂才更新 `lastmod`，並同步 `docs/note-review.json`。
-- 文章內部連結使用 Hugo `ref`／`relref`；保留來源，查核紀錄留在 `docs/`。
+- 文章路徑與原始 `date` 保留；內容實際修訂才更新 `lastmod`，並同步 `verification/note-review.json`。
+- 文章內部連結使用 Hugo `ref`／`relref`；保留來源，查核紀錄留在 `docs/` 與 `verification/`。
 - Goldmark 原始 HTML 保持關閉；保留既有 CSP，不用放寬限制來修復功能。
 - 保留留言板的 `disqusIdentifier`，避免分離既有討論。
 - 站點在 `/blog/` 路徑，資源與內部連結要以實際建置結果確認。

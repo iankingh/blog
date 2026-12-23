@@ -12,9 +12,9 @@
 
 | 案例（正常／錯誤／邊界） | 預期結果 | 實際證據 | 狀態 |
 | --- | --- | --- | --- |
-| 新文章與版本說明 | 正確說明 Obsidian 1.15.0 early access 已內建 Pele，保留官方來源，不將 npm 套件說成社群外掛 | 官方文件與[整合案例](../verification/reports/pele-integration-2026-10-26.json)；新文搜尋完整標題命中 1 篇 | 通過 |
+| 新文章與版本說明 | 正確說明 Obsidian 1.15.0 early access 已內建 Pele，保留官方來源，不將 npm 套件說成社群外掛 | 官方文件與[整合案例](../../verification/reports/pele-integration-2026-10-26.json)；新文搜尋完整標題命中 1 篇 | 通過 |
 | 固定安裝與可重現資源 | npm lock 固定版本、保留授權，可從 npm ci 重建同源資源 | 安裝 Pele 1.10.0；離線 npm ci 與 vendor 重建成功，版本、lock 與 SHA-256 一致 | 通過 |
-| 正常與多圖 | Mermaid 範例可繪成 SVG；多圖識別碼不衝突，來源可展開且逐字保留 | 7 個 Node 測試與[瀏覽器紀錄](../verification/reports/pele-browser-2026-10-26.json)；同頁 3 張成功圖 SVG ID 無重複，原始碼以 Enter 開關 | 通過 |
+| 正常與多圖 | Mermaid 範例可繪成 SVG；多圖識別碼不衝突，來源可展開且逐字保留 | 7 個 Node 測試與[瀏覽器紀錄](../../verification/reports/pele-browser-2026-10-26.json)；同頁 3 張成功圖 SVG ID 無重複，原始碼以 Enter 開關 | 通過 |
 | 語法錯誤／資源不可用 | 個別圖表失敗不影響其他圖；錯誤以文字顯示，來源仍可閱讀 | 瀏覽器 4 個 fixture 圖依序 rendered／error／rendered／rendered；缺 library 為 unavailable 且保留來源；移除圖表腳本也保留來源 | 通過 |
 | 安全與資源範圍 | 原 CSP／unsafe 不變、無 CDN、無內嵌腳本；只有圖表文章載入 Pele | 17 個整合案例與生成安全檢查；只有 Mermaid 與 Pele 兩篇載入函式庫，惡意標籤未產生 script／image／a 或事件屬性 | 通過 |
 | 主題與窄螢幕 | 深淺色圖文清楚；窄螢幕無頁面橫向溢位；來源可鍵盤操作 | 1440×1000／390×844；390 的 pageWidth 為 390、圖表寬 196，來源 summary 高 44；暗色文字 rgb(236,232,220)、底色 rgb(26,33,28) | 通過 |
@@ -38,8 +38,8 @@
 
 ## 證據、修正與預覽
 
-- [17 個整合／來源案例](../verification/reports/pele-integration-2026-10-26.json)：新文、版本、前輪未提交工作、日期與來源保留、條件載入資源、初始靜態來源退路、搜尋及新舊網址。
-- [實際瀏覽器紀錄](../verification/reports/pele-browser-2026-10-26.json)：新文章與既有 Mermaid 圖表、搜尋、SVG title／desc、主題、390px、來源鍵盤操作、多圖與失敗退路。預覽頁無 console warning／error。
+- [17 個整合／來源案例](../../verification/reports/pele-integration-2026-10-26.json)：新文、版本、前輪未提交工作、日期與來源保留、條件載入資源、初始靜態來源退路、搜尋及新舊網址。
+- [實際瀏覽器紀錄](../../verification/reports/pele-browser-2026-10-26.json)：新文章與既有 Mermaid 圖表、搜尋、SVG title／desc、主題、390px、來源鍵盤操作、多圖與失敗退路。預覽頁無 console warning／error。
 - 可見畫面已透過瀏覽器工具實看：預設 620×909 閱讀區中的圖表、來源入口與旁邊說明清楚。1440／390 測試後已清除臨時 viewport 設定，主題還原為 light。另存 JPEG 在本機圖片檢視中呈空白，不列為有效截圖證據；瀏覽器 JSON 保留實際 DOM、主題、寬度與操作結果，也明確記錄此工具限制。
 - 測試 fixture 只放在 `/tmp/blog-markdown-mermaid-webroot-20261026/fixtures/`，不寫入內容目錄或發布產物；涵蓋多圖、無 library 與無圖表腳本三頁。
 - npm 查詢最初因 sandbox DNS 回 ENOTFOUND；取得執行權限後從官方 registry 安裝成功。沒有將初次失敗視為安裝成功。

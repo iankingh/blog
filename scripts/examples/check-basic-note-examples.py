@@ -49,7 +49,7 @@ with tempfile.TemporaryDirectory(prefix='git-export-review-') as tmp:
  git('commit', '-m', 'only delete')
  for name in ('changed', 'deleted'):
   attempt = subprocess.run([sys.executable, str(script), target, 'HEAD', str(d/name)],
-                           cwd=d, capture_output=True)
+                           cwd=d, capture_output=True, check=False)
   assert (attempt.returncode == 0) == (name == 'deleted'), attempt.stderr
  assert json.loads((d/'changed/deleted.json').read_text()) == ['delete.txt']
  assert json.loads((d/'deleted/deleted.json').read_text()) == ['report1.txt']

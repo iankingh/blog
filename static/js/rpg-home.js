@@ -325,7 +325,7 @@
       }
       return;
     }
-    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target.closest('input, textarea, select, [contenteditable]')) {
+    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target?.closest?.('input, textarea, select, [contenteditable]')) {
       event.preventDefault();
       openSearch();
     }

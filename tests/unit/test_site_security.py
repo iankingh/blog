@@ -47,6 +47,19 @@ class LinkAffordanceTests(unittest.TestCase):
     def test_same_window_external_link_may_use_mark(self):
         self.assertEqual(errors_for('<a href="https://disqus.com/x">公開留言板 ↗</a>'), [])
 
+    def test_same_site_base_url_is_treated_as_internal(self):
+        self.assertEqual(errors_for('<a href="https://iankingh.github.io/blog/post/a/">筆記</a>'), [])
+        self.assertEqual(errors_for('<a href="https://iankingh.github.io/blog">首頁</a>'), [])
+        self.assertTrue(errors_for('<a href="https://iankingh.github.io/blog/post/a/">筆記 ↗</a>'))
+        self.assertTrue(errors_for(
+            '<a href="https://iankingh.github.io/blog/post/a/" target="_blank" rel="noopener">'
+            '筆記<span aria-hidden="true">↗</span><span class="sr-only">（另開新視窗）</span></a>'))
+
+    def test_data_urls_in_href_and_action_are_rejected(self):
+        self.assertIn('executable URL', errors_for('<a href="data:text/html,<script>alert(1)</script>">x</a>'))
+        self.assertIn('executable URL', errors_for('<form action="data:text/html,hi"></form>'))
+        self.assertEqual(errors_for('<img src="data:image/svg+xml,<svg/>" alt="">'), [])
+
 
 if __name__ == '__main__':
     unittest.main()
