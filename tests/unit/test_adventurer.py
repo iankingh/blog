@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+@unittest.skipUnless(shutil.which("hugo"), "hugo not installed")
 class AdventurerTests(unittest.TestCase):
     def fixture(self):
         temporary = tempfile.TemporaryDirectory(prefix="blog-abilities-")

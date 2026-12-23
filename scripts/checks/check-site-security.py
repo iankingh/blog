@@ -7,6 +7,19 @@ from urllib.parse import urlsplit
 
 EXTERNAL_MARK = "↗"
 NEW_WINDOW_NOTE = "另開新視窗"
+SITE_HOST = "iankingh.github.io"
+SITE_PATH = "/blog"
+
+
+def is_internal_url(href):
+    parsed = urlsplit(href)
+    if not parsed.scheme and not parsed.netloc:
+        return True
+    return (
+        parsed.scheme.lower() in ("http", "https")
+        and parsed.netloc.lower() == SITE_HOST
+        and (parsed.path == SITE_PATH or parsed.path.startswith(SITE_PATH + "/"))
+    )
 
 
 class Page(HTMLParser):
@@ -32,7 +45,7 @@ class Page(HTMLParser):
                 self.errors.append("new-window link without rel=noopener")
             if NEW_WINDOW_NOTE not in (anchor["label"].strip() or text):
                 self.errors.append(f"new-window link without notice: {href}")
-        elif EXTERNAL_MARK in text and not urlsplit(href).scheme:
+        if EXTERNAL_MARK in text and is_internal_url(href):
             self.errors.append(f"internal link uses external mark: {href}")
 
     def handle_starttag(self, tag, attrs):
@@ -56,9 +69,12 @@ class Page(HTMLParser):
         for name, value in attrs:
             if name.startswith("on"):
                 self.errors.append(f"inline event handler: {name}")
-            if (name in ("href", "src", "action") and value
-                    and urlsplit(value).scheme.lower() in ("javascript", "vbscript")):
-                self.errors.append("executable URL")
+            if name in ("href", "src", "action") and value:
+                scheme = urlsplit(value).scheme.lower()
+                if scheme in ("javascript", "vbscript") or (
+                    name in ("href", "action") and scheme == "data"
+                ):
+                    self.errors.append("executable URL")
         if tag == "script":
             source = attributes.get("src")
             if not source and attributes.get("type", "").lower() not in (

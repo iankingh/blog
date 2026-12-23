@@ -57,7 +57,7 @@ hugo --minify --destination .local-public
 
 ## 新增文章
 
-執行 `hugo new content/post/java/my-note.md`，依主題調整目錄與檔名。完成正文、來源與[逐篇檢核清單](docs/note-review.json)後，依[文章指南](docs/development/content-guide.md)確認發布狀態。
+執行 `hugo new content/post/java/my-note.md`，依主題調整目錄與檔名。完成正文、來源與[逐篇檢核清單](verification/note-review.json)後，依[文章指南](docs/development/content-guide.md)確認發布狀態。
 
 ## 驗證網站
 
@@ -101,4 +101,4 @@ npm run test:diagrams --prefix scripts
 | 引文、轉錄、第三方程式碼、圖片與截圖 | 請查閱各項素材附帶的聲明及原始來源。本站的 MIT 與文章授權僅及於作者有權授權的部分；未另行標示的圖像，請向權利人確認使用條件。 |
 
 - 隨站散布的 Pele 保留[上游 MIT 授權](static/lib/pele/LICENSE)。
-- XML 索引模板沿用 [Hugo NexT v4.8.3](https://github.com/hugo-next/hugo-theme-next/blob/c9624feed2861f65baf8116250b5aeaccbf15f40/layouts/list.localindexes.xml)，授權見 [MIT 授權全文](docs/licenses/hugo-next-MIT.txt)。
+- XML 索引模板沿用 [Hugo NexT v4.8.3](https://github.com/hugo-next/hugo-theme-next/blob/c9624feed2861f65baf8116250b5aeaccbf15f40/layouts/list.localindexes.xml)，授權見 [MIT 授權全文](docs/licenses/hugo-next-MIT.md)。

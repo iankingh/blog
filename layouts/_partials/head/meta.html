@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="{{ $faviconMedium | absURL }}">
 {{ with .Site.Params.favicon.svg }}<link rel="icon" type="image/svg+xml" sizes="any" href="{{ . | strings.TrimPrefix "/" | absURL }}">{{ end }}
 <link rel="apple-touch-icon" sizes="180x180" href="{{ $faviconApple | absURL }}">
-<meta itemprop="name" content="{{ .Title }}" />
+<meta itemprop="name" content="{{ .Scratch.Get "metaTitle" | default .Title | default .Site.Title }}" />
 {{- $description := partial "rpg/meta-description.html" . -}}
 {{- .Scratch.Set "metaDescription" $description -}}
 <meta name="description" content="{{ $description }}" />

@@ -12,9 +12,9 @@
 
 | 案例（正常／錯誤／邊界） | 預期結果 | 實際證據 | 狀態 |
 | --- | --- | --- | --- |
-| 內容分工 | Markdown 不含 Mermaid／sequence／seq 教學；Mermaid 原範例集中保留 | [28 個對應案例](../verification/reports/markdown-mermaid-acceptance-2026-10-26.json)，來源與 article-body 比對通過 | 通過 |
+| 內容分工 | Markdown 不含 Mermaid／sequence／seq 教學；Mermaid 原範例集中保留 | [28 個對應案例](../../verification/reports/markdown-mermaid-acceptance-2026-10-26.json)，來源與 article-body 比對通過 | 通過 |
 | 原始內容保留 | 原始日期、檔名、程式碼與來源網址保留 | 同上；各 2／1 個程式碼區塊內容、全部原來源、日期與既有 sourceChecks 保留；Mermaid fence 展示語言改為 text | 通過 |
-| 新網址／舊網址 | 兩個新頁各一份；舊頁不產生、不轉址 | 乾淨建置對應案例與[瀏覽器紀錄](../verification/reports/markdown-mermaid-browser-2026-10-26.json)；新頁正常、舊頁 404 且 URL 未轉向 | 通過 |
+| 新網址／舊網址 | 兩個新頁各一份；舊頁不產生、不轉址 | 乾淨建置對應案例與[瀏覽器紀錄](../../verification/reports/markdown-mermaid-browser-2026-10-26.json)；新頁正常、舊頁 404 且 URL 未轉向 | 通過 |
 | 搜尋與連結 | 133 篇唯一筆記；僅收錄新網址，Mermaid 搜尋只命中專文 | 對應案例與瀏覽器實際輸入；Mermaid 與 Markdown 完整標題各命中 1 篇，href 使用新網址 | 通過 |
 | 本機閱讀 | 兩篇目錄與正文可閱讀，Mermaid 維持程式碼顯示 | 1280×720 瀏覽器；目錄定位成功，pre 的 white-space 為 pre，7 行來源正確、語法表格 2 欄無破裂、頁面寬度等於 viewport | 通過 |
 | 網站基準 | 既有內容、搜尋、建置、安全與單元測試全部通過 | 修正後 `blog-markdown-mermaid-fixed-20261026/report.json` 為 passed，9 項通過且來源未變；最終來源見下列命令 | 通過，最終收尾以 report 為準 |
@@ -35,8 +35,8 @@
 
 - 第一輪：`blog-markdown-mermaid-preview-20261026/report.json`，9 項網站檢查通過；同目錄 `acceptance.json` 保留程式碼展示驗收失敗，不能將該輪對應案例記為通過。
 - 修正後：`blog-markdown-mermaid-fixed-20261026/report.json`；對應案例為同目錄 `acceptance.json`，28 項通過。腳本保存在 `/tmp/check-blog-markdown-mermaid-20261026.py`，對照來源 commit 與當輪建置輸出。
-- 來源與建置證據：[對應案例 JSON](../verification/reports/markdown-mermaid-acceptance-2026-10-26.json)。
-- 實際瀏覽器證據：[瀏覽器 JSON](../verification/reports/markdown-mermaid-browser-2026-10-26.json)。預設 viewport 為 1280×720，未設定或更動使用者的視窗尺寸。
+- 來源與建置證據：[對應案例 JSON](../../verification/reports/markdown-mermaid-acceptance-2026-10-26.json)。
+- 實際瀏覽器證據：[瀏覽器 JSON](../../verification/reports/markdown-mermaid-browser-2026-10-26.json)。預設 viewport 為 1280×720，未設定或更動使用者的視窗尺寸。
 - 截圖：`/tmp/blog-markdown-mermaid-code-20261026.jpg`、`/tmp/blog-markdown-mermaid-search-20261026.jpg`、`/tmp/blog-markdown-basics-desktop-20261026.jpg`。
 - 本機預覽僅綁定 loopback：`http://127.0.0.1:1327/blog/post/other/markdown-basics/` 與 `http://127.0.0.1:1327/blog/post/other/mermaid-flowchart/`。靜態伺服器的 webroot 為 `/tmp/blog-markdown-mermaid-webroot-20261026/`，`blog` 連至本輪驗證的 site 產物；未對外發布。
 - 伺服器首次在 sandbox 綁定 loopback 時遇到 PermissionError；經執行權限審核後正常啟動。曾有一次瀏覽器在伺服器啟動前出現連線拒絕，啟動後已完成全部頁面驗收。

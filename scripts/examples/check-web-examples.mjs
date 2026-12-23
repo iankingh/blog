@@ -130,7 +130,7 @@ console.log('PASS nested route reload, named task, edit/read props and fixed sam
 const ssrCode=extracted[28].find(b=>b.lang==='javascript').code.split('const server =')[0];write(dir,'ssr-check.mjs',ssrCode);const {createPage}=await import('./ssr-check.mjs');const rendered=await renderToString(createPage('<SSR>'));assert(rendered.includes('&lt;SSR&gt;'));assert(rendered.includes('由伺服器產生 HTML'));results['content/post/vue/'+files[28]]='直接匯入本文createPage，SSR renderToString輸出及文字轉義通過；HTTP與hydration非此測試範圍';
 console.log('PASS reactive stores, memory router and SSR');
 // JSON/YAML code fence syntax across all articles.
-const review=JSON.parse(fs.readFileSync(path.join(root,'docs/note-review.json'),'utf8'));
+const review=JSON.parse(fs.readFileSync(path.join(root,'verification/note-review.json'),'utf8'));
 let configs=0;
 for(const row of review){for(const b of blocks(fs.readFileSync(path.join(root,row.path),'utf8'))){if(b.lang==='json'){JSON.parse(b.code);configs++;}if(['yaml','yml'].includes(b.lang)){YAML.parse(b.code);configs++;}}}
 console.log('PASS',configs,'JSON/YAML blocks');
