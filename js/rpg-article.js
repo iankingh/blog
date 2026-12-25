@@ -4,6 +4,7 @@
     if (window.matchMedia?.('(max-width: 820px)').matches) toc.open = false;
     const summary = toc.querySelector('summary');
     const body = document.querySelector('.article-body');
+    if (!body) return;
     const back = document.createElement('button');
     back.type = 'button';
     back.className = 'back-to-toc';
