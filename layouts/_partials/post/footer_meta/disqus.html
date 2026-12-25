@@ -5,6 +5,6 @@
   <button type="button" class="button-secondary{{ if $guestbook }} guestbook-retry{{ end }}" data-comment-load hidden>載入 Disqus 留言</button>
   <div id="disqus_thread" aria-busy="false"></div>
   <noscript>請啟用 JavaScript 以讀取留言。</noscript>
-  {{ if $guestbook }}<a class="guestbook-public-link" href="{{ .Site.Params.guestbookURL }}" hidden>前往公開留言板 ↗</a>{{ end }}
+  {{ if $guestbook }}<a class="guestbook-public-link" href="{{ .Site.Params.guestbookURL }}" hidden>前往公開留言板</a>{{ end }}
 </div>
 <script src="{{ partialCached "rpg/asset-url.html" "js/rpg-comments.js" "js/rpg-comments.js" }}" defer></script>
